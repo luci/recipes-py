@@ -4,10 +4,16 @@
 
 from __future__ import annotations
 
+import base64
+from collections.abc import Callable
 from collections.abc import Iterator
+from collections.abc import Mapping
+import json
+import zlib
 from recipe_engine import recipe_test_api
 
 from recipe_engine import post_process
+from recipe_engine import post_process_inputs
 
 from PB.go.chromium.org.luci.common.proto.findings import (
   findings as findings_pb,
@@ -50,50 +56,65 @@ def GenTests(api: TEST_DEPS) -> Iterator[recipe_test_api.TestData]:
     change=123456,
     patchset=7,
   )
+
+  def check_gzip_output(
+    check: Callable[..., bool],
+    steps: Mapping[str, post_process_inputs.Step],
+    expected_findings: findings_pb.Findings,
+  ) -> None:
+    step = steps['upload 1 findings to ResultDB.upload_invocation_artifacts']
+    req = json.loads(step.stdin)
+    raw = base64.b64decode(req['requests'][0]['artifact']['contents'])
+    # RFC 1952 header: magic, deflate, flags=0, mtime=0, xfl=2, os=3 (Linux).
+    check(raw[:10] == b'\x1f\x8b\x08\x00\x00\x00\x00\x00\x02\x03')
+    parsed = findings_pb.Findings()
+    parsed.ParseFromString(zlib.decompress(raw, wbits=31))
+    check(parsed == expected_findings)
+
+  basic_findings = findings_pb.Findings(
+    findings=[
+      findings_pb.Finding(
+        category='SpellChecker',
+        location=findings_pb.Location(
+          gerrit_change_ref=gerrit_change_ref,
+          file_path='test-file-path',
+          range=findings_pb.Location.Range(
+            start_line=1,
+            start_column=2,
+            end_line=1,
+            end_column=6,
+          ),
+        ),
+        message='This is a typo',
+        severity_level=findings_pb.Finding.SEVERITY_LEVEL_INFO,
+        fixes=[
+          findings_pb.Fix(
+            description='fix desc',
+            replacements=[
+              findings_pb.Fix.Replacement(
+                location=findings_pb.Location(
+                  gerrit_change_ref=gerrit_change_ref,
+                  file_path='test-file-path',
+                  range=findings_pb.Location.Range(
+                    start_line=1,
+                    start_column=2,
+                    end_line=1,
+                    end_column=6,
+                  ),
+                ),
+                new_content='typo',
+              ),
+            ],
+          )
+        ],
+      )
+    ]
+  )
   yield (
     api.test('basic')
     + api.buildbucket.try_build(project='infra')
-    + api.properties(
-      findings_pb.Findings(
-        findings=[
-          findings_pb.Finding(
-            category='SpellChecker',
-            location=findings_pb.Location(
-              gerrit_change_ref=gerrit_change_ref,
-              file_path='test-file-path',
-              range=findings_pb.Location.Range(
-                start_line=1,
-                start_column=2,
-                end_line=1,
-                end_column=6,
-              ),
-            ),
-            message='This is a typo',
-            severity_level=findings_pb.Finding.SEVERITY_LEVEL_INFO,
-            fixes=[
-              findings_pb.Fix(
-                description='fix desc',
-                replacements=[
-                  findings_pb.Fix.Replacement(
-                    location=findings_pb.Location(
-                      gerrit_change_ref=gerrit_change_ref,
-                      file_path='test-file-path',
-                      range=findings_pb.Location.Range(
-                        start_line=1,
-                        start_column=2,
-                        end_line=1,
-                        end_column=6,
-                      ),
-                    ),
-                    new_content='typo',
-                  ),
-                ],
-              )
-            ],
-          )
-        ]
-      )
-    )
+    + api.properties(basic_findings)
+    + api.post_process(check_gzip_output, basic_findings)
   )
 
   yield (

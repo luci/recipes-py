@@ -4,20 +4,19 @@
 
 from __future__ import annotations
 
-from typing import Any
-
-from collections.abc import Sequence
-import gzip
 import os
 import struct
+import zlib
+from collections.abc import Sequence
+from typing import Any
 from typing import TYPE_CHECKING
-
-from recipe_engine import recipe_api
 
 from PB.go.chromium.org.luci.buildbucket.proto import common as common_pb2
 from PB.go.chromium.org.luci.common.proto.findings import (
   findings as findings_pb,
 )
+
+from recipe_engine import recipe_api
 
 if TYPE_CHECKING:  # pragma: no cover
   from RECIPE_MODULES.recipe_engine import findings
@@ -71,15 +70,15 @@ class FindingsAPI(recipe_api.RecipeApi):
           ]
         )
         self._tagged_current_build = True
-      findings = findings_pb.Findings(findings=findings)
+      findings_proto = findings_pb.Findings(findings=findings)
       artifact_id = f'findings-{self.m.uuid.random()}'
       presentation.step_text = f'artifact_id: {artifact_id}'
       presentation.logs['findings.json'] = self.m.proto.encode(
-        findings, 'JSONPB'
+        findings_proto, 'JSONPB'
       )
-      # TODO: from Py 3.14 onwards, `mtime=0` becomes default and no longer
-      # needs to be set explicitly. It's set to ensure reproducible output.
-      contents = gzip.compress(self.m.proto.encode(findings, 'BINARY'), mtime=0)
+      encoded = self.m.proto.encode(findings_proto, 'BINARY')
+      assert isinstance(encoded, bytes)
+      contents = self._gzip_compress_deterministic(encoded)
       self.m.resultdb.upload_invocation_artifacts(
         {
           artifact_id: {
@@ -88,6 +87,26 @@ class FindingsAPI(recipe_api.RecipeApi):
           }
         },
       )
+
+  @staticmethod
+  def _gzip_compress_deterministic(data: bytes) -> bytes:
+    """Compresses data with gzip deterministically across platforms.
+
+    Python's `gzip.compress(..., mtime=0)` delegates to zlib on Python 3.11,
+    which embeds the host OS into the gzip header OS byte (making outputs
+    non-deterministic across platforms), and uses 255 (unknown) on newer Python
+    versions. Constructing the RFC 1952 header and trailer directly around a
+    raw deflate stream with mtime=0 and OS=3 (Unix/Linux) ensures identical
+    output across platforms and Python versions while matching existing
+    Linux-trained expectations.
+    """
+    # RFC 1952 10-byte gzip header: ID1=0x1f, ID2=0x8b, CM=8 (deflate), FLG=0,
+    # MTIME=0, XFL=2 (max compression, level 9), OS=3 (Unix/Linux).
+    header = struct.pack('<BBBBLBB', 0x1F, 0x8B, 8, 0, 0, 2, 3)
+    # wbits=-15 produces a raw deflate stream without a zlib/gzip header.
+    compressed = zlib.compress(data, level=9, wbits=-15)
+    trailer = struct.pack('<LL', zlib.crc32(data), len(data) & 0xFFFFFFFF)
+    return header + compressed + trailer
 
   def _validate_finding(self, finding: findings_pb.Finding) -> None:
     # TODO: yiwzhang - use https://github.com/bufbuild/protovalidate to
