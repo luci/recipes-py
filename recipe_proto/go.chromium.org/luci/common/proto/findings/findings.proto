@@ -1,4 +1,4 @@
-// Copyright 2024 The LUCI Authors
+// Copyright 2024 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -53,6 +53,13 @@ message Finding {
   //
   // For example, the Buildbucket build that generates this finding.
   string url = 6;
+  // Whether to display this finding in code review UIs (e.g. Gerrit) even if
+  // its location range falls on unchanged lines of a modified file.
+  //
+  // By default (false), code review integrations may filter out ranged
+  // findings that do not fall within modified diff hunks. Set this to true for
+  // findings that legitimately apply to untouched lines of a modified file.
+  bool show_on_unchanged_lines = 7;
 }
 
 // Location describes a location in the source code.
