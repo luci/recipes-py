@@ -6,13 +6,13 @@
 
 from __future__ import annotations
 
-import argparse
+import argparse  # noqa: F401
 from collections.abc import Iterable, Mapping, Sequence
 import enum
-import io
+import io  # noqa: F401
 import json
 import os
-import re
+import re  # noqa: F401
 from typing import Any
 from unittest import mock
 
@@ -22,7 +22,7 @@ from google.protobuf import json_format as jsonpb
 import test_env
 
 from PB.recipe_engine.internal.test import runner as runner_pb
-from recipe_engine.internal.commands import test as test_parser
+from recipe_engine.internal.commands import test as test_parser  # noqa: F401
 from recipe_engine.internal.commands.test import test_name
 
 # pylint: disable=missing-docstring
@@ -132,7 +132,7 @@ class Common(test_env.RecipeEngineUnitTest):
     if per_test is None:
       per_test = {'foo.basic': []}
 
-    for test_name, outcome_types in (per_test or {}).items():
+    for test_name, outcome_types in (per_test or {}).items():  # noqa: F402
       results = ret.test_results[test_name]
       for type_ in outcome_types:
         if type_ == self.OutcomeType.diff:

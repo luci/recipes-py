@@ -150,7 +150,7 @@ def CreateExpectedFinding(
 
 
 def RunSteps(api: DEPS, props: add_comment_pb.InputProperties) -> None:
-  filename = 'path/to/file'
+  filename = 'path/to/file'  # noqa: F841
   if props.trigger_type_error:
     COMMENT_2['start_line'] = str(COMMENT_2['start_line'])
 

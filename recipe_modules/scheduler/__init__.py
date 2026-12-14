@@ -4,10 +4,10 @@
 
 from __future__ import annotations
 
-from past.builtins import basestring
+from past.builtins import basestring  # noqa: F401
 
-from recipe_engine.recipe_api import Property
-from recipe_engine.config import ConfigGroup, List, Single
+from recipe_engine.recipe_api import Property  # noqa: F401
+from recipe_engine.config import ConfigGroup, List, Single  # noqa: F401
 
 from PB.recipe_modules.recipe_engine.scheduler import (
   properties as properties_pb,
@@ -37,5 +37,5 @@ class DEPS(RecipeScriptApi):
 
 PROPERTIES = properties_pb.InputProperties
 
-from .api import SchedulerApi as API
-from .test_api import SchedulerTestApi as TEST_API
+from .api import SchedulerApi as API  # noqa: E402, F401
+from .test_api import SchedulerTestApi as TEST_API  # noqa: E402, F401

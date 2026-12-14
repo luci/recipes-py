@@ -10,7 +10,7 @@ from typing import Any
 from collections.abc import Iterator
 from recipe_engine import recipe_test_api
 
-from recipe_engine import config_types, post_process, recipe_api
+from recipe_engine import config_types, post_process, recipe_api  # noqa: F401
 
 from dataclasses import dataclass
 from recipe_engine.recipe_api import RecipeScriptApi

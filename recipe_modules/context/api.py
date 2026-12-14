@@ -35,10 +35,10 @@ from google.protobuf import message
 from RECIPE_MODULES.recipe_engine import context
 
 import collections
-from collections.abc import Mapping
+from collections.abc import Mapping  # noqa: F811
 import contextlib
 import copy
-from typing import Sequence
+from typing import Sequence  # noqa: F811
 
 from google.protobuf import json_format as jsonpb
 

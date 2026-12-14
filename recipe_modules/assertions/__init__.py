@@ -4,4 +4,4 @@
 
 from __future__ import annotations
 
-from .api import AssertionsApi as API
+from .api import AssertionsApi as API  # noqa: F401

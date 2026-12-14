@@ -77,7 +77,7 @@ except ImportError:
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT_DIR)
 
-from recipe_engine.internal import debugger
+from recipe_engine.internal import debugger  # noqa: E402
 
 debugger.engage_debugger()
 if debugger.PROTOCOL == 'pdb' and not debugger.IMPLICIT_BREAKPOINTS:
@@ -89,7 +89,7 @@ if debugger.PROTOCOL == 'pdb' and not debugger.IMPLICIT_BREAKPOINTS:
   # early in the recipe engine. Manually add any additional breakpoints.
   # It is recommended to use a remote debugger (see doc/user_guide.md).
 
-from recipe_engine.internal import commands
+from recipe_engine.internal import commands  # noqa: E402
 
 
 def _strip_virtualenv() -> None:

@@ -580,7 +580,7 @@ def VerifySubset(a: Any, b: Any) -> str | None:
     elif len(a) == 1:
       a = collections.OrderedDict(a)
 
-  if type(a) != type(b):
+  if type(a) != type(b):  # noqa: E721
     return ': type mismatch: %r v %r' % (type(a).__name__, type(b).__name__)
 
   if isinstance(a, collections.OrderedDict):

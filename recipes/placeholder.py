@@ -47,11 +47,11 @@ class TEST_DEPS(RecipeTestApi):
   properties: properties.TEST_API
 
 
-from google.protobuf import json_format
-from google.protobuf.struct_pb2 import Struct
+from google.protobuf import json_format  # noqa: E402
+from google.protobuf.struct_pb2 import Struct  # noqa: E402
 
-from PB.recipe_engine import result as result_pb2
-from PB.recipes.recipe_engine.placeholder import (
+from PB.recipe_engine import result as result_pb2  # noqa: E402
+from PB.recipes.recipe_engine.placeholder import (  # noqa: E402
   InputProps,
   Step,
   FakeStep,
@@ -63,21 +63,21 @@ from PB.recipes.recipe_engine.placeholder import (
   TurboCIQuery,
   TurboCIWrites,
 )
-from PB.go.chromium.org.luci.buildbucket.proto.builder_common import BuilderID
-from PB.go.chromium.org.luci.buildbucket.proto.common import Status
+from PB.go.chromium.org.luci.buildbucket.proto.builder_common import BuilderID  # noqa: E402
+from PB.go.chromium.org.luci.buildbucket.proto.common import Status  # noqa: E402
 
-from PB.turboci.data.gerrit.v1.gob_source_check_options import (
+from PB.turboci.data.gerrit.v1.gob_source_check_options import (  # noqa: E402
   GobSourceCheckOptions,
 )
-from PB.turboci.data.gerrit.v1.gob_source_check_results import (
+from PB.turboci.data.gerrit.v1.gob_source_check_results import (  # noqa: E402
   GobSourceCheckResults,
 )
-from PB.turboci.data.gerrit.v1.gerrit_change_info import GerritChangeInfo
-from PB.turboci.graph.orchestrator.v1.query import Query
+from PB.turboci.data.gerrit.v1.gerrit_change_info import GerritChangeInfo  # noqa: E402
+from PB.turboci.graph.orchestrator.v1.query import Query  # noqa: E402
 
-from recipe_engine import post_process
+from recipe_engine import post_process  # noqa: E402
 
-from recipe_engine import turboci
+from recipe_engine import turboci  # noqa: E402
 
 PROPERTIES = InputProps
 
@@ -205,7 +205,7 @@ def RunSteps(api: DEPS, properties: InputProps) -> result_pb2.RawResult:
         pres.logs['response'] = str(rawRsp)
       except turboci.TurboCIException as ex:
         pres.status = api.step.EXCEPTION
-        pres.step_text = f'turboci.write_nodes failed'
+        pres.step_text = 'turboci.write_nodes failed'
         pres.logs['exception'] = f'{type(ex).__name__}: {ex}'
 
   def TurboCIWrites(step_name: str, req: TurboCIWrites) -> None:
@@ -259,7 +259,7 @@ def RunSteps(api: DEPS, properties: InputProps) -> result_pb2.RawResult:
         pres.logs['response'] = json_format.MessageToJson(workplan)
       except Exception as ex:
         pres.status = api.step.EXCEPTION
-        pres.step_text = f'turboci.query failed'
+        pres.step_text = 'turboci.query failed'
         pres.logs['exception'] = f'{type(ex).__name__}: {ex}'
 
   if not (properties.status and properties.status & Status.ENDED_MASK):

@@ -24,7 +24,7 @@ class DEPS(RecipeScriptApi):
   step: step.API
 
 
-from PB.go.chromium.org.luci.buildbucket.proto.build import Build
+from PB.go.chromium.org.luci.buildbucket.proto.build import Build  # noqa: E402, F401
 
 
 def RunSteps(api: DEPS) -> None:

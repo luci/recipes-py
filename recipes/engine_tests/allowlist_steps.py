@@ -16,7 +16,7 @@ from PB.recipes.recipe_engine.engine_tests import (
 )
 
 from recipe_engine import post_process
-from recipe_engine.recipe_api import Property
+from recipe_engine.recipe_api import Property  # noqa: F401
 from recipe_engine.post_process import Filter, DoesNotRun, MustRun
 
 from dataclasses import dataclass

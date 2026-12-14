@@ -22,4 +22,4 @@ class DEPS(RecipeScriptApi):
 
 PROPERTIES = properties.InputProperties
 
-from .api import CasInputApi as API
+from .api import CasInputApi as API  # noqa: E402, F401

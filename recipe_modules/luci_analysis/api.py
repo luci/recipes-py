@@ -23,7 +23,7 @@ from PB.go.chromium.org.luci.analysis.proto.v1 import (
 from RECIPE_MODULES.recipe_engine import luci_analysis
 
 import re
-import attr
+import attr  # noqa: F401
 
 from google.protobuf import json_format
 from recipe_engine import recipe_api

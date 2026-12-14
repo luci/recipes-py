@@ -36,5 +36,5 @@ class DEPS(RecipeScriptApi):
 
 ENV_PROPERTIES = properties.EnvProperties
 
-from .api import SwarmingApi as API
-from .test_api import SwarmingTestApi as TEST_API
+from .api import SwarmingApi as API  # noqa: E402, F401
+from .test_api import SwarmingTestApi as TEST_API  # noqa: E402, F401

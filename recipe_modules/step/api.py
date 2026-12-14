@@ -10,11 +10,11 @@ from typing import Any, Literal, TypeVar
 
 from RECIPE_MODULES.recipe_engine import step
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Sequence  # noqa: F811
 import contextlib
 from datetime import timedelta
 import sys
-from typing import Literal
+from typing import Literal  # noqa: F811
 
 from builtins import int
 from past.builtins import basestring

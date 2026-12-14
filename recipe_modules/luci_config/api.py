@@ -8,7 +8,7 @@ from typing import Any
 
 from RECIPE_MODULES.recipe_engine import luci_config
 
-import base64
+import base64  # noqa: F401
 from typing import TypeVar
 
 from google.protobuf import text_format as textpb
@@ -21,7 +21,7 @@ from PB.go.chromium.org.luci.scheduler.appengine.messages import (
 from PB.go.chromium.org.luci.config_service.proto import (
   config_service as config_service_pb2,
 )
-from recipe_engine import config_types, recipe_api, recipe_test_api, step_data
+from recipe_engine import config_types, recipe_api, recipe_test_api, step_data  # noqa: F401
 
 
 class LuciConfigApi(recipe_api.RecipeApi):

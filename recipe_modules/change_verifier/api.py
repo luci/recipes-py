@@ -27,15 +27,15 @@ from google.protobuf import message
 
 _MsgT = TypeVar('_MsgT', bound=message.Message)
 
-from google.protobuf import json_format
+from google.protobuf import json_format  # noqa: E402, F401
 
-from PB.go.chromium.org.luci.cv.api.v0 import (
+from PB.go.chromium.org.luci.cv.api.v0 import (  # noqa: E402
   run as run_pb,
   service_runs as service_runs_pb,
 )
 
-from recipe_engine import recipe_api
-from RECIPE_MODULES.recipe_engine.cv import api as cv_api
+from recipe_engine import recipe_api  # noqa: E402
+from RECIPE_MODULES.recipe_engine.cv import api as cv_api  # noqa: E402
 
 # Take revision from
 # https://ci.chromium.org/p/infra-internal/g/infra-packagers/console
@@ -125,7 +125,7 @@ class ChangeVerifierApi(recipe_api.RecipeApi):
           step_name="request page %d" % page,
         )
         runs.extend(response.runs)
-        page_token = response.next_page_token
+        page_token = response.next_page_token  # noqa: F841
         if not response.next_page_token:
           break
         input_data.page_token = response.next_page_token
@@ -177,7 +177,7 @@ class ChangeVerifierApi(recipe_api.RecipeApi):
     return DEFAULT_CIPD_VERSION  # pragma: no cover
 
   @property
-  def _luci_cv(self) -> config_types.Path:
+  def _luci_cv(self) -> config_types.Path:  # noqa: F821
     return self.m.cipd.ensure_tool(
       'infra/tools/luci-cv/${platform}', self._version
     )

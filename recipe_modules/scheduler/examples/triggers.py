@@ -9,7 +9,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from recipe_engine import recipe_test_api
 
-import json
+import json  # noqa: F401
 
 from google.protobuf import json_format
 

@@ -84,9 +84,9 @@ class LegacyAnnotationApi(recipe_api.RecipeApi):
     cmd = [run_annotations_luciexe, '--'] + list(cmd)
     if step_test_data:
       _step_test_data = step_test_data
-      step_test_data = lambda: self.test_api.success_step + _step_test_data()
+      step_test_data = lambda: self.test_api.success_step + _step_test_data()  # noqa: E731
     else:  # pragma: no cover
-      step_test_data = lambda: self.test_api.success_step
+      step_test_data = lambda: self.test_api.success_step  # noqa: E731
     ret = self.m.step.sub_build(
       name,
       cmd,

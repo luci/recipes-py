@@ -8,8 +8,8 @@ from collections.abc import Iterator
 from recipe_engine import recipe_test_api
 
 from recipe_engine import post_process
-from recipe_engine.config import List, Single, ConfigList, ConfigGroup
-from recipe_engine.recipe_api import Property
+from recipe_engine.config import List, Single, ConfigList, ConfigGroup  # noqa: F401
+from recipe_engine.recipe_api import Property  # noqa: F401
 
 from dataclasses import dataclass
 from recipe_engine.recipe_api import RecipeScriptApi

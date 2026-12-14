@@ -22,4 +22,4 @@ class DEPS(RecipeScriptApi):
   platform: platform.API
 
 
-from .api import GolangApi as API
+from .api import GolangApi as API  # noqa: E402, F401

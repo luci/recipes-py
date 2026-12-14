@@ -279,7 +279,7 @@ class RecipeEngine:
         return
 
       self._step_stack.pop().close()
-    except:
+    except:  # noqa: E722
       _log_crash(self._stream_engine, "close_non_parent_step()")
       raise exceptions.CrashEngine("Closing non-parent step failed.")
 
@@ -361,7 +361,7 @@ class RecipeEngine:
         dedup_name = name + ' (%d)' % (cur_count + 1)
       cur_state[name] += 1
       return namespace + (dedup_name,)
-    except:
+    except:  # noqa: E722
       _log_crash(self._stream_engine, "_record_step_name(%r)" % (name,))
       raise exceptions.CrashEngine(
         "Getting name tokens for %r failed." % (name,)
@@ -422,7 +422,7 @@ class RecipeEngine:
       )
       active_step.step_stream.mark_running()
       self._step_stack.append(active_step)
-    except:
+    except:  # noqa: E722
       _log_crash(self._stream_engine, "parent_step(%r)" % (name_tokens))
       raise exceptions.CrashEngine(
         "Prepping parent step %r failed." % (name_tokens)
@@ -434,7 +434,7 @@ class RecipeEngine:
       try:
         self.close_non_parent_step()
         self._step_stack.pop().close()
-      except:
+      except:  # noqa: E722
         _log_crash(
           self._stream_engine, "parent_step.close(%r)" % (name_tokens,)
         )

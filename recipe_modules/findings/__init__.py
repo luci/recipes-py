@@ -24,4 +24,4 @@ class DEPS(RecipeScriptApi):
   uuid: uuid.API
 
 
-from .api import FindingsAPI as API
+from .api import FindingsAPI as API  # noqa: E402, F401

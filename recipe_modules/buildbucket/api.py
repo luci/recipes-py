@@ -31,7 +31,7 @@ from PB.go.chromium.org.luci.buildbucket.proto import (
   build as build_pb2,
   builds_service as builds_service_pb2,
   common as common_pb2,
-  task as task_pb2,
+  task as task_pb2,  # noqa: F401
 )
 from PB.recipe_modules.recipe_engine.buildbucket import properties
 
@@ -748,7 +748,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
 
   def _report_build_maybe(
     self,
-    step_result: step_data.StepData,
+    step_result: step_data.StepData,  # noqa: F821
     build: build_pb2.Build,
     url_title_fn: UrlTitleFunction | None = None,
   ) -> None:
@@ -942,7 +942,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
 
     step_test_data = None
     if test_data:
-      step_test_data = lambda: (
+      step_test_data = lambda: (  # noqa: E731
         self.m.buildbucket.test_api.simulated_search_result_data(test_data)
       )
 
@@ -1027,7 +1027,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
     step_name: str | None = None,
     fields: Set[str] = DEFAULT_FIELDS,
     test_data: Sequence[build_pb2.Build] | None = None,
-  ) -> tuple[step_data.StepData, dict[int, build_pb2.Build]]:
+  ) -> tuple[step_data.StepData, dict[int, build_pb2.Build]]:  # noqa: F821
     """Gets multiple builds.
 
     Args:
@@ -1052,7 +1052,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
     step_name: str | None,
     fields: Set[str],
     test_data: Sequence[build_pb2.Build] | None = None,
-  ) -> tuple[step_data.StepData, dict[int, build_pb2.Build]]:
+  ) -> tuple[step_data.StepData, dict[int, build_pb2.Build]]:  # noqa: F821
     """Implements get_multi, but also returns StepData."""
     batch_req = builds_service_pb2.BatchRequest(
       requests=[
@@ -1228,7 +1228,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
     request: builds_service_pb2.BatchRequest,
     test_response: builds_service_pb2.BatchResponse,
     timeout: int | None = None,
-  ) -> tuple[step_data.StepData, builds_service_pb2.BatchResponse, bool]:
+  ) -> tuple[step_data.StepData, builds_service_pb2.BatchResponse, bool]:  # noqa: F821
     """Makes a Builds.Batch request.
 
     Returns (StepData, BatchResponse, has_errors) tuple.
@@ -1296,10 +1296,10 @@ class BuildbucketApi(recipe_api.RecipeApi):
     args: Sequence[str] | None = None,
     stdin: config_types.Path | recipe_api.Placeholder | None = None,
     stdout: config_types.Path | recipe_api.Placeholder | None = None,
-    step_test_data: Callable[[], recipe_test_api.StepTestData] | None = None,
+    step_test_data: Callable[[], recipe_test_api.StepTestData] | None = None,  # noqa: F821
     timeout: int | None = None,
     cost: engine_types.ResourceCost | None = None,
-  ) -> step_data.StepData:
+  ) -> step_data.StepData:  # noqa: F821
     cmdline = [
       'bb',
       subcommand,

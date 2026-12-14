@@ -15,7 +15,7 @@ from google.protobuf import struct_pb2
 from google.protobuf import timestamp_pb2
 
 import test_env
-import turboci_test_helper
+import turboci_test_helper  # noqa: F401
 
 from PB.turboci.graph.ids.v1 import identifier as identifier_pb
 from PB.turboci.graph.orchestrator.v1 import check_kind as check_kind_pb
@@ -32,7 +32,7 @@ from PB.turboci.graph.orchestrator.v1 import value_write as value_write_pb
 from PB.turboci.graph.orchestrator.v1 import (
   write_nodes_request as write_nodes_request_pb,
 )
-from turboci.utils import value
+from turboci.utils import value  # noqa: F401
 
 from recipe_engine import turboci
 from recipe_engine.internal.turboci import common

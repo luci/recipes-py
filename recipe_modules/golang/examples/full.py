@@ -35,5 +35,5 @@ def RunSteps(api: DEPS) -> None:
 
 
 def GenTests(api: TEST_DEPS) -> Iterator[recipe_test_api.TestData]:
-  for platform in ('linux', 'mac', 'win'):
+  for platform in ('linux', 'mac', 'win'):  # noqa: F402
     yield (api.test(platform) + api.platform.name(platform))

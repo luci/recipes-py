@@ -29,12 +29,12 @@ class TEST_DEPS(RecipeTestApi):
   properties: properties.TEST_API
 
 
-from PB.recipe_modules.recipe_engine.cas_input.properties import (
+from PB.recipe_modules.recipe_engine.cas_input.properties import (  # noqa: E402
   InputProperties,
   CasCache,
 )
 
-from recipe_engine.post_process import (
+from recipe_engine.post_process import (  # noqa: E402
   StepSuccess,
   StepCommandContains,
   DropExpectation,
@@ -52,7 +52,7 @@ def RunSteps(api: DEPS) -> None:
 def GenTests(api: TEST_DEPS) -> Iterator[recipe_test_api.TestData]:
 
   def cas_props(
-    input_properties: CasInputProperties,
+    input_properties: CasInputProperties,  # noqa: F821
     download_dir: str | None = None,
   ) -> recipe_test_api.TestData:
     props = {

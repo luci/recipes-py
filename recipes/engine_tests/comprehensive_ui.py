@@ -34,10 +34,10 @@ class TEST_DEPS(RecipeTestApi):
   raw_io: raw_io.TEST_API
 
 
-from builtins import range
+from builtins import range  # noqa: E402
 
-from PB.recipe_engine import result as result_pb2
-from PB.go.chromium.org.luci.buildbucket.proto import common as common_pb2
+from PB.recipe_engine import result as result_pb2  # noqa: E402
+from PB.go.chromium.org.luci.buildbucket.proto import common as common_pb2  # noqa: E402
 
 
 def named_step(api: DEPS, name: str) -> step_data.StepData:

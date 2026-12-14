@@ -40,7 +40,7 @@ def RunSteps(api: DEPS) -> None:
     presentation.logs['rules'] = api.json.dumps(rules)
 
 
-from recipe_engine import post_process
+from recipe_engine import post_process  # noqa: E402
 
 
 def GenTests(api: TEST_DEPS) -> Iterator[recipe_test_api.TestData]:

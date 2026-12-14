@@ -34,4 +34,4 @@ class DEPS(RecipeScriptApi):
 
 ENV_PROPERTIES = properties.EnvProperties
 
-from .api import CasApi as API
+from .api import CasApi as API  # noqa: E402, F401

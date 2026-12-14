@@ -30,7 +30,7 @@ if TYPE_CHECKING:
   from PB.go.chromium.org.luci.buildbucket.proto import common as common_pb
 
   LogDataType = common_pb.Log | str | bytes | Iterable[str | bytes]
-  StoredLogDataType = common_pb.Log | str | _StringSequence
+  StoredLogDataType = common_pb.Log | str | _StringSequence  # noqa: F821
 
 # Maximum size, in bytes of UTF-8, of a build's summary_markdown.
 MAX_SUMMARY_MARKDOWN_SIZE = 4000
@@ -208,7 +208,7 @@ class _StringSequence(collections.UserList[str]):
     self.data.insert(i, _fix_stringlike(item))
 
   def extend(self, other: Iterable[str | bytes]) -> None:
-    self.data.extend(_fix_stringlike(l) for l in other)
+    self.data.extend(_fix_stringlike(l) for l in other)  # noqa: E741
 
 
 class _OrderedDictString(collections.OrderedDict[str, 'StoredLogDataType']):
@@ -417,7 +417,7 @@ class StepPresentation:
 
     self._logs: _OrderedDictString | None = _OrderedDictString()
     self._links: collections.OrderedDict[str, str] = collections.OrderedDict()
-    self._status: Status = None
+    self._status: Status = None  # noqa: F821
     self._had_timeout: bool = False
     self._was_cancelled: bool = False
     self._step_summary_text: str | Sequence[str] | None = ''

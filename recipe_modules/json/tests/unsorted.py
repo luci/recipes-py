@@ -16,10 +16,10 @@ import string
 BACKWARDS = ''.join(reversed(string.ascii_lowercase))
 
 
-from dataclasses import dataclass
-from recipe_engine.recipe_api import RecipeScriptApi
-from recipe_engine.recipe_test_api import RecipeTestApi
-from RECIPE_MODULES.recipe_engine import (
+from dataclasses import dataclass  # noqa: E402
+from recipe_engine.recipe_api import RecipeScriptApi  # noqa: E402
+from recipe_engine.recipe_test_api import RecipeTestApi  # noqa: E402
+from RECIPE_MODULES.recipe_engine import (  # noqa: E402
   json,
   step,
 )
@@ -50,7 +50,7 @@ def GenTests(api: TEST_DEPS) -> Iterator[recipe_test_api.TestData]:
   # reverse order. If python is randomizing dictionary order (which it does not
   # after python 3.7), then this test should catch it.
   def check_order(
-    check: post_process.Checker,
+    check: post_process.Checker,  # noqa: F821
     steps: post_process_inputs.StepOrderedDict,
     stepname: str,
     alphabet: str,

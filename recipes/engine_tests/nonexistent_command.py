@@ -28,7 +28,7 @@ class TEST_DEPS(RecipeTestApi):
 def RunSteps(api: DEPS) -> None:
   try:
     api.step('normal step', ['missing_cmd0'])
-  except:
+  except:  # noqa: E722
     step_text = api.step.active_result.presentation.step_text
     assert step_text == "cmd0 'missing_cmd0' not found", step_text
   else:
@@ -36,7 +36,7 @@ def RunSteps(api: DEPS) -> None:
 
   try:
     api.step.sub_build('merge step', ['missing_luciexe'], build_pb2.Build())
-  except:
+  except:  # noqa: E722
     step_text = api.step.active_result.presentation.step_text
     assert step_text == "cmd0 'missing_luciexe' not found", step_text
   else:

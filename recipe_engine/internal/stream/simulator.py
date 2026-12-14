@@ -85,7 +85,7 @@ class _SimulationStepStream(stream_mod.StreamEngine.StepStream):
           if not lines:
             logs[log_name] = empty_log.EMPTY_LOG
           else:
-            logs[log_name] = '\n'.join(stream_mod.encode_str(l) for l in lines)
+            logs[log_name] = '\n'.join(stream_mod.encode_str(l) for l in lines)  # noqa: E741
 
     return LogStream()
 

@@ -11,9 +11,9 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import os
+import os  # noqa: F401
 import sys
-import time
+import time  # noqa: F401
 
 import requests
 import requests.adapters

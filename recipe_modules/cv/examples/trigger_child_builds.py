@@ -12,7 +12,7 @@ from recipe_engine import recipe_test_api
 
 from recipe_engine import post_process
 
-from PB.go.chromium.org.luci.buildbucket.proto import common as common_pb2
+from PB.go.chromium.org.luci.buildbucket.proto import common as common_pb2  # noqa: F401
 
 from dataclasses import dataclass
 from recipe_engine.recipe_api import RecipeScriptApi

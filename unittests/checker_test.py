@@ -75,7 +75,7 @@ class TestChecker(test_env.RecipeEngineUnitTest):
     c = magic_check_fn.Checker(HOOK_CONTEXT)
 
     def body(check):
-      falsey = lambda: False
+      falsey = lambda: False  # noqa: E731
       check(True is falsey())
 
     body(c)
@@ -91,7 +91,7 @@ class TestChecker(test_env.RecipeEngineUnitTest):
 
     def body(check):
       other = 'thing'
-      falsey = lambda: False
+      falsey = lambda: False  # noqa: E731
       check(True is falsey())
       other  # pylint: disable=pointless-statement
 
@@ -108,7 +108,7 @@ class TestChecker(test_env.RecipeEngineUnitTest):
 
     def body(check):
       other = 'thing'
-      falsey = lambda: False
+      falsey = lambda: False  # noqa: E731
       if True:
         while True:
           try:
@@ -765,11 +765,11 @@ class TestPostProcessHooks(test_env.RecipeEngineUnitTest):
     d = collections.OrderedDict([('x', {'name': 'x'})])
 
     def body(check, steps):
-      foo = steps['x'].env['foo']
+      foo = steps['x'].env['foo']  # noqa: F841
 
     test_data = self.mkApi().post_process(body)
     results = runner_pb.Outcome.Results()
-    expectations = magic_check_fn.post_process(results, d, test_data)
+    expectations = magic_check_fn.post_process(results, d, test_data)  # noqa: F841
     self.assertEqual(len(results.check), 1)
     self.assertHas(
       results.check[0],
@@ -782,7 +782,7 @@ class TestPostProcessHooks(test_env.RecipeEngineUnitTest):
     d = collections.OrderedDict([('x', {'name': 'x'})])
 
     def body(check, steps):
-      foo = steps['y'].env['foo']
+      foo = steps['y'].env['foo']  # noqa: F841
 
     test_data = self.mkApi().post_process(body)
     results = runner_pb.Outcome.Results()
@@ -800,11 +800,11 @@ class TestPostProcessHooks(test_env.RecipeEngineUnitTest):
 
     def body(check, steps):
       d2 = {}
-      foo = steps[d2['x']].env['foo']
+      foo = steps[d2['x']].env['foo']  # noqa: F841
 
     test_data = self.mkApi().post_process(body)
     results = runner_pb.Outcome.Results()
-    expectations = magic_check_fn.post_process(results, d, test_data)
+    expectations = magic_check_fn.post_process(results, d, test_data)  # noqa: F841
     self.assertEqual(len(results.check), 1)
     self.assertHas(
       results.check[0],

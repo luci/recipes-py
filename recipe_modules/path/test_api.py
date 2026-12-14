@@ -12,7 +12,7 @@ from recipe_engine.config_types import CheckoutBasePath, Path, ResolvedBasePath
 
 # Avoid circular import.
 if TYPE_CHECKING:
-  from .api import NamedBasePathsType
+  from .api import NamedBasePathsType  # noqa: F401
 
 
 @dataclass(frozen=True)

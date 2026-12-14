@@ -11,7 +11,7 @@ from PB.go.chromium.org.luci.resultdb.proto.v1 import (
 from PB.go.chromium.org.luci.resultdb.proto.v1 import recorder
 from PB.go.chromium.org.luci.resultdb.proto.v1 import resultdb
 
-import json
+import json  # noqa: F401
 
 from google.protobuf import json_format
 

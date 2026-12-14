@@ -11,8 +11,8 @@ from collections.abc import Mapping, Sequence
 from typing import Literal
 
 from recipe_engine import post_process
-from recipe_engine.config import List, Single, ConfigList, ConfigGroup
-from recipe_engine.recipe_api import Property
+from recipe_engine.config import List, Single, ConfigList, ConfigGroup  # noqa: F401
+from recipe_engine.recipe_api import Property  # noqa: F401
 
 from PB.recipe_modules.recipe_engine.cipd.examples import full as full_pb
 

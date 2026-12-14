@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(__file__))
 sys.path.append(
   os.path.join(ROOT, '.recipe_deps', '_pb%d' % sys.version_info[0])
 )
-from PB.go.chromium.org.luci.buildbucket.proto.build import Build
+from PB.go.chromium.org.luci.buildbucket.proto.build import Build  # noqa: E402
 
 sys.stdout.buffer.write(
   jsonpb.Parse(sys.stdin.read(), Build()).SerializeToString()

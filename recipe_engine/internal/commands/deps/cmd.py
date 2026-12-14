@@ -38,7 +38,7 @@ def load_recipes_modules(
     recipes = list(rd.main_repo.recipes.values())
     for mod in rd.main_repo.modules.values():
       recipes.extend(mod.recipes.values())
-    mod_name = set(rd.main_repo.modules.keys())
+    mod_name = set(rd.main_repo.modules.keys())  # noqa: F841
   else:
     is_module = False
     if '::' in target:

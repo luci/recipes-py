@@ -10,9 +10,9 @@ from collections.abc import Iterator
 from recipe_engine import recipe_test_api
 
 from recipe_engine import post_process
-from recipe_engine.config_types import Path
+from recipe_engine.config_types import Path  # noqa: F401
 
-from google.protobuf import json_format as jsonpb
+from google.protobuf import json_format as jsonpb  # noqa: F401
 from google.protobuf import timestamp_pb2
 
 from PB.recipe_modules.recipe_engine.step.tests import (

@@ -319,7 +319,7 @@ class RecipeRepo:
   recipes: dict[str, Recipe] = attr.ib(converter=engine_types.freeze)
 
   @recipes.validator
-  def check(self, attrib: Any, value: Any) -> None:
+  def check(self, attrib: Any, value: Any) -> None:  # noqa: F811
     # This is a separate function (as opposed to the `validator=` kwarg),
     # to avoid need for forward declaration of `Recipe`.
     attr_util.attr_type(engine_types.FrozenDict)(self, attrib, value)

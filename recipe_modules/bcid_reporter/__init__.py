@@ -28,5 +28,5 @@ class DEPS(RecipeScriptApi):
   time: time.API
 
 
-from .api import BcidReporterApi as API
-from .test_api import BcidReporterTestApi as TEST_API
+from .api import BcidReporterApi as API  # noqa: E402, F401
+from .test_api import BcidReporterTestApi as TEST_API  # noqa: E402, F401

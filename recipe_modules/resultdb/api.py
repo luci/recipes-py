@@ -22,16 +22,16 @@ from PB.go.chromium.org.luci.resultdb.proto.v1 import (
 
 from RECIPE_MODULES.recipe_engine import resultdb as resultdb_mod
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping, Sequence  # noqa: F811
 from typing import Any
 
 from google.protobuf import field_mask_pb2
 from google.protobuf import json_format
-from google.protobuf import timestamp_pb2
+from google.protobuf import timestamp_pb2  # noqa: F401
 from recipe_engine import recipe_api
 
 from PB.go.chromium.org.luci.resultdb.proto.v1 import artifact
-from PB.go.chromium.org.luci.resultdb.proto.v1 import common as common_v1
+from PB.go.chromium.org.luci.resultdb.proto.v1 import common as common_v1  # noqa: F401
 from PB.go.chromium.org.luci.resultdb.proto.v1 import (
   invocation as invocation_pb2,
 )
@@ -114,7 +114,7 @@ class ResultDBAPI(recipe_api.RecipeApi):
       # Nothing to do.
       return
 
-    names = lambda ids: ['invocations/%s' % id for id in ids or []]
+    names = lambda ids: ['invocations/%s' % id for id in ids or []]  # noqa: E731
     req = recorder.UpdateIncludedInvocationsRequest(
       including_invocation=self.current_invocation,
       add_invocations=names(add_invocations),

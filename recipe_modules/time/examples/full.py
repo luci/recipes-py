@@ -82,7 +82,7 @@ def RunSteps(api: DEPS) -> None:
 
     try:
       test_retries()
-    except:
+    except:  # noqa: E722
       pass
 
   if api.properties.get('use_exponential_retry_from_api_no_raise_failure'):
@@ -129,20 +129,20 @@ def RunSteps(api: DEPS) -> None:
 
     try:
       test_retries()
-    except:
+    except:  # noqa: E722
       pass
 
   if api.properties.get("use_exponential_retry_from_import_on_class_method"):
     t = TestClass(api)
     try:
       t.myFunction()
-    except:
+    except:  # noqa: E722
       pass
 
   if api.properties.get("use_exponential_retry_from_import_on_helper_fn"):
     try:
       helper_fn_that_needs_retries(api)
-    except:
+    except:  # noqa: E722
       pass
 
   if api.properties.get(

@@ -33,7 +33,7 @@ class NoMoreExpectatedCalls(ValueError):
 def multi(
   *side_effect_funcs: Callable[..., Any],
 ) -> Callable[..., Any]:
-  l = len(side_effect_funcs)
+  l = len(side_effect_funcs)  # noqa: E741
   it = iter(side_effect_funcs)
 
   def _inner(*args: Any, **kwargs: Any) -> Any:

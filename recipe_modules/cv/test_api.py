@@ -48,7 +48,7 @@ class CVTestApi(recipe_test_api.RecipeTestApi):
 
   def __call__(self, *args: Any, **kwargs: Any) -> recipe_test_api.TestData:
     return self.m.properties(
-      **{f'$recipe_engine/cv': self.input_props(*args, **kwargs)}
+      **{'$recipe_engine/cv': self.input_props(*args, **kwargs)}
     )
 
   def check_triggered_build_ids(

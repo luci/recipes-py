@@ -118,7 +118,7 @@ def main():
   except:
     try:
       os.remove(output)
-    except:  # pylint: disable=bare-except
+    except:  # pylint: disable=bare-except  # noqa: E722
       pass
     raise
 

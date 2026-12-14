@@ -36,7 +36,7 @@ class TEST_DEPS(RecipeTestApi):
   pass
 
 
-from PB.recipes.recipe_engine.engine_tests import early_termination
+from PB.recipes.recipe_engine.engine_tests import early_termination  # noqa: E402
 
 PROPERTIES = early_termination.InputProperties
 

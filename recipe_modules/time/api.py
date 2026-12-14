@@ -15,7 +15,7 @@ from RECIPE_MODULES.recipe_engine import time as time_mod
 import datetime
 import functools
 import time
-from typing import TypeVar
+from typing import TypeVar  # noqa: F811
 
 import gevent
 from recipe_engine import recipe_api
@@ -277,7 +277,7 @@ class TimeApi(recipe_api.RecipeApi):
 
   def timeout(
     self, seconds: float | int | datetime.timedelta
-  ) -> contextlib.AbstractContextManager[None]:
+  ) -> contextlib.AbstractContextManager[None]:  # noqa: F821
     """Provides a context that times out after the given time.
 
     Usage:

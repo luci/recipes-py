@@ -377,7 +377,7 @@ class GitBackend(Backend):
         ref: csum
         for csum, ref in (
           l.split()
-          for l in self._git('ls-remote', source, refspec).splitlines()
+          for l in self._git('ls-remote', source, refspec).splitlines()  # noqa: E741
         )
       }
       rslt = mapping[refspec]

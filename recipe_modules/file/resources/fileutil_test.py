@@ -8,7 +8,7 @@
 from __future__ import annotations
 
 import logging
-import os
+import os  # noqa: F401
 import sys
 import unittest
 from unittest import mock

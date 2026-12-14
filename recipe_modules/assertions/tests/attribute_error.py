@@ -29,7 +29,7 @@ class DEPS(RecipeScriptApi):
 def RunSteps(api: DEPS) -> None:
   try:
     api.assertions.assertEquals(0, 1)
-  except AttributeError as e:
+  except AttributeError:
     api.step('AttributeError', [])
 
 

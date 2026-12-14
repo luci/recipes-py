@@ -45,6 +45,10 @@ def CheckPatchFormatted(input_api, output_api):
   )
 
 
+def CheckRuff(input_api, output_api):
+  return input_api.canned_checks.RunRuff(input_api, output_api)
+
+
 def CheckVPythonSpec(input_api, output_api):
   """Validates that modified vpython specs match their companion uv.lock files."""
 

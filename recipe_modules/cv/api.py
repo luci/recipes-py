@@ -12,7 +12,7 @@ from recipe_engine import step_data
 
 from RECIPE_MODULES.recipe_engine import cv
 
-import re
+import re  # noqa: F401
 
 from google.protobuf import json_format as json_pb
 

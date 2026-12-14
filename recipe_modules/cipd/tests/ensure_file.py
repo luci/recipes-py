@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 
-from recipe_engine import post_process, recipe_api, recipe_test_api
+from recipe_engine import post_process, recipe_api, recipe_test_api  # noqa: F401
 
 from dataclasses import dataclass
 from recipe_engine.recipe_api import RecipeScriptApi

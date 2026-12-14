@@ -15,11 +15,11 @@ from typing import Any, TypeVar
 from google import protobuf
 
 _MsgT = TypeVar('_MsgT', bound=protobuf.message.Message)
-from google.protobuf import json_format
+from google.protobuf import json_format  # noqa: E402
 
-from recipe_engine import recipe_api
+from recipe_engine import recipe_api  # noqa: E402
 
-from PB.go.chromium.org.luci.buildbucket.proto import common as common_pb2
+from PB.go.chromium.org.luci.buildbucket.proto import common as common_pb2  # noqa: E402
 
 
 class MiloApi(recipe_api.RecipeApi):

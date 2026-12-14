@@ -37,7 +37,7 @@ class TEST_DEPS(RecipeTestApi):
   platform: platform.TEST_API
 
 
-from builtins import range, zip
+from builtins import range, zip  # noqa: E402
 
 
 @recipe_api.ignore_warnings('recipe_engine/CHECKOUT_DIR_DEPRECATED')
@@ -268,7 +268,7 @@ def RunSteps(api: DEPS) -> None:
 
 
 def GenTests(api: TEST_DEPS) -> Iterator[recipe_test_api.TestData]:
-  for platform in ('linux', 'win'):
+  for platform in ('linux', 'win'):  # noqa: F402
     yield api.test(
       platform,
       api.platform.name(platform),

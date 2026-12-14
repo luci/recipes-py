@@ -838,7 +838,7 @@ class BoundProperty:
     if default is not PROPERTY_SENTINEL:
       try:
         json.dumps(default)
-      except:
+      except:  # noqa: E722
         raise TypeError('default=%r is not json-encodable' % (default,))
 
     self.__default = default
@@ -945,7 +945,7 @@ class Property:
     if default is not PROPERTY_SENTINEL:
       try:
         json.dumps(default)
-      except:
+      except:  # noqa: E722
         raise TypeError('default=%r is not json-encodable' % (default,))
 
     if from_environ is not None:

@@ -32,5 +32,5 @@ class DEPS(RecipeScriptApi):
 
 PROPERTIES = properties.InputProperties
 
-from .api import LedApi as API
-from .test_api import LedTestApi as TEST_API
+from .api import LedApi as API  # noqa: E402, F401
+from .test_api import LedTestApi as TEST_API  # noqa: E402, F401

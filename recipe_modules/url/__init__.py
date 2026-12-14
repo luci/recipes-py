@@ -24,5 +24,5 @@ class DEPS(RecipeScriptApi):
   step: step.API
 
 
-from .api import UrlApi as API
-from .test_api import UrlTestApi as TEST_API
+from .api import UrlApi as API  # noqa: E402, F401
+from .test_api import UrlTestApi as TEST_API  # noqa: E402, F401

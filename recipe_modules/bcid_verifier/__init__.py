@@ -22,4 +22,4 @@ class DEPS(RecipeScriptApi):
   step: step.API
 
 
-from .api import BcidVerifierApi as API
+from .api import BcidVerifierApi as API  # noqa: E402, F401

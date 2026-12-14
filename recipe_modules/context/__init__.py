@@ -13,5 +13,5 @@ class DEPS(RecipeScriptApi):
   pass
 
 
-from .api import ContextApi as API
-from .test_api import ContextTestApi as TEST_API
+from .api import ContextApi as API  # noqa: E402, F401
+from .test_api import ContextTestApi as TEST_API  # noqa: E402, F401

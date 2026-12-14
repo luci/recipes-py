@@ -368,7 +368,7 @@ def _get_roll_candidates_impl(
     #    but a lower-scoring config in the round was accepted; the score must be
     #    re-computed because the current config has changed
     # So there's no opportunity for caching the scores.
-    key_fn = lambda c: _score(
+    key_fn = lambda c: _score(  # noqa: E731
       commit_lists_by_repo, c, current_config, top_level_repos
     )
     candidate_configs = sorted(candidate_configs, key=key_fn)

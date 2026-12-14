@@ -57,7 +57,7 @@ def _get_suite(buf: io.StringIO, default: str, indent: str = '  ') -> str:
   Returns the transformed string.
   """
   value = textwrap.dedent(buf.getvalue() or default).strip('\n')
-  return '\n'.join(indent + l for l in value.splitlines())
+  return '\n'.join(indent + l for l in value.splitlines())  # noqa: E741
 
 
 @attr.s
@@ -154,7 +154,7 @@ class FakeRecipeRepo:
     try:
       with open(full_path, 'r') as fil:
         return fil.read()
-    except:  # pylint: disable=bare-except
+    except:  # pylint: disable=bare-except  # noqa: E722
       return None
 
   def exists(self, path: str) -> bool:

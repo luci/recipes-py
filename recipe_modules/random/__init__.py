@@ -8,5 +8,5 @@ from PB.recipe_modules.recipe_engine.random import properties
 
 PROPERTIES = properties.InputProperties
 
-from .api import RandomApi as API
-from .test_api import RandomTestApi as TEST_API
+from .api import RandomApi as API  # noqa: E402, F401
+from .test_api import RandomTestApi as TEST_API  # noqa: E402, F401

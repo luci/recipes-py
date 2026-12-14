@@ -8,32 +8,32 @@ from __future__ import annotations
 Provides testing fakes for RecipeDeps, useful for all recipe subcommands.
 """
 
-from collections.abc import Mapping, Sequence
-import atexit
-import errno
-import logging
-import os
-import shutil
-import sys
-import tempfile
-from typing import Any, TextIO
-import unittest
+from collections.abc import Mapping, Sequence  # noqa: E402, F401
+import atexit  # noqa: E402
+import errno  # noqa: E402
+import logging  # noqa: E402
+import os  # noqa: E402
+import shutil  # noqa: E402
+import sys  # noqa: E402
+import tempfile  # noqa: E402
+from typing import Any, TextIO  # noqa: E402
+import unittest  # noqa: E402
 
 # Allow `recipe_engine` module to be importable
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT_DIR)
 
 # pylint: disable=wrong-import-position
-from recipe_engine import util
-from recipe_engine.internal import recipe_deps
+from recipe_engine import util  # noqa: E402
+from recipe_engine.internal import recipe_deps  # noqa: E402
 
 # Will compile all recipe protos and add them to sys.path as a side effect.
 _ = recipe_deps.RecipeDeps.create(ROOT_DIR, {}, None)
 # Assert that the protos actually were compiled and are in path.
 try:
   # pylint: disable=unused-import
-  from PB.recipe_engine import recipes_cfg as recipes_cfg_pb
-except ImportError as exc:
+  from PB.recipe_engine import recipes_cfg as recipes_cfg_pb  # noqa: F401
+except ImportError:
   print('Failed to import `PB` with sys.path: ', sys.path)
   for path in sys.path:
     if path.endswith('_pb%d' % sys.version_info[0]):
@@ -42,8 +42,8 @@ except ImportError as exc:
         print('  %r: %r' % (entry, os.stat(os.path.join(path, entry))))
   raise
 
-import fake_recipe_deps
-import mock_recipe_deps
+import fake_recipe_deps  # noqa: E402
+import mock_recipe_deps  # noqa: E402
 
 
 class CapturableHandler(logging.StreamHandler):

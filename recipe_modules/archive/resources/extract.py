@@ -197,7 +197,7 @@ def main():
       },
     }
 
-    include_filter = lambda _path: True
+    include_filter = lambda _path: True  # noqa: E731
     if include_files:
 
       def include_filter(path):

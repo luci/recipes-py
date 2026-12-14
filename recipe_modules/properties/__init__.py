@@ -14,5 +14,5 @@ class DEPS(RecipeScriptApi):
   warning: warning.API
 
 
-from .api import PropertiesApi as API
-from .test_api import PropertiesTestApi as TEST_API
+from .api import PropertiesApi as API  # noqa: E402, F401
+from .test_api import PropertiesTestApi as TEST_API  # noqa: E402, F401

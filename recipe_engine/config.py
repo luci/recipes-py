@@ -980,7 +980,7 @@ class Enum(ConfigBase):
     if isinstance(val, Enum):
       val = val.data
     typeAssert(val, self.inner_type)
-    if not val in self.values:
+    if val not in self.values:
       raise ValueError(
         "Expected %r to be one of %r" % (val, ', '.join(self.values))
       )

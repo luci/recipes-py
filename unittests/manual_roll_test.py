@@ -5,8 +5,8 @@
 
 from __future__ import annotations
 
-import json
-import sys
+import json  # noqa: F401
+import sys  # noqa: F401
 
 import test_env
 import fake_recipe_deps
@@ -32,7 +32,7 @@ class ManualRollSmokeTest(test_env.RecipeEngineUnitTest):
   def test_empty(self) -> None:
     """No rolls are available."""
     deps = self.FakeRecipeDeps()
-    upstream = deps.add_repo('upstream')
+    upstream = deps.add_repo('upstream')  # noqa: F841
     deps.main_repo.add_dep('upstream')
     deps.main_repo.commit('add dep on upstream')
 

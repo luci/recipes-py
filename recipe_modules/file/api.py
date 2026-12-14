@@ -12,7 +12,7 @@ from collections.abc import Callable, Mapping, Sequence
 import fnmatch
 import hashlib
 import os
-from typing import Any, Literal, TypeVar
+from typing import Any, Literal, TypeVar  # noqa: F401
 
 import google.protobuf
 from recipe_engine import config_types, recipe_api, recipe_test_api, step_data
@@ -292,7 +292,7 @@ class FileApi(recipe_api.RecipeApi):
       file.Error and ValueError if passed paths input is not str or Path.
     """
     if not isinstance(file_path, (str, config_types.Path)):  # pragma: no cover
-      raise ValueError('Expected str or path object, got %r' % type(path))
+      raise ValueError('Expected str or path object, got %r' % type(path))  # noqa: F821
     self.m.path.assert_absolute(file_path)
 
     if not test_data:
@@ -386,7 +386,7 @@ class FileApi(recipe_api.RecipeApi):
     Raises: file.Error
     """
     self.m.path.assert_absolute(source)
-    step_test_data = lambda: self.test_api.read_raw(test_data)
+    step_test_data = lambda: self.test_api.read_raw(test_data)  # noqa: E731
     result = self._run(
       name,
       ['copy', source, self.m.raw_io.output()],
@@ -435,7 +435,7 @@ class FileApi(recipe_api.RecipeApi):
     Raises: file.Error
     """
     self.m.path.assert_absolute(source)
-    step_test_data = lambda: self.test_api.read_text(test_data)
+    step_test_data = lambda: self.test_api.read_text(test_data)  # noqa: E731
     result = self._run(
       name,
       ['copy', source, self.m.raw_io.output_text()],
@@ -552,8 +552,8 @@ class FileApi(recipe_api.RecipeApi):
     decoding_kwargs = decoding_kwargs or {}
     if not test_proto:
       test_proto = msg_class()  # test_proto must be a protobuf Message.
-    assert type(test_proto) == msg_class
-    step_test_data = lambda: self.test_api.read_proto(test_proto)
+    assert type(test_proto) == msg_class  # noqa: E721
+    step_test_data = lambda: self.test_api.read_proto(test_proto)  # noqa: E731
     result = self._run(
       name,
       [

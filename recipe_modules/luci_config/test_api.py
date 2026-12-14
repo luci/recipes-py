@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-import base64
+import base64  # noqa: F401
 
 from google.protobuf import message, text_format as textpb
 

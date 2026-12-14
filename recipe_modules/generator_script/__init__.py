@@ -23,5 +23,5 @@ class DEPS(RecipeScriptApi):
   step: step.API
 
 
-from .api import GeneratorScriptApi as API
-from .test_api import GeneratorScriptTestApi as TEST_API
+from .api import GeneratorScriptApi as API  # noqa: E402, F401
+from .test_api import GeneratorScriptTestApi as TEST_API  # noqa: E402, F401

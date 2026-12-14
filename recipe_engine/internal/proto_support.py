@@ -462,12 +462,12 @@ def _check_package(modulebody: str, relpath_base: str) -> str | None:
   relpath_toks = relpath_base.split(os.path.sep)
   toplevel_namespace = relpath_toks[0]
 
-  is_reserved_namespace = lambda tok: (
+  is_reserved_namespace = lambda tok: (  # noqa: E731
     tok == 'recipes' or tok.startswith('recipe_')
   )
   is_global = not is_reserved_namespace(toplevel_namespace)
 
-  is_module_test = lambda toks: (
+  is_module_test = lambda toks: (  # noqa: E731
     toks[0] == 'recipe_modules'
     and len(toks) > 3
     and toks[3] in ('examples', 'tests')
@@ -664,7 +664,7 @@ def _compile_protos(
   output, _ = protoc_proc.communicate()
   try:
     os.remove(argfile)
-  except:
+  except:  # noqa: E722
     pass
 
   if protoc_proc.returncode != 0:
@@ -818,7 +818,7 @@ def ensure_compiled(
       # Otherwise, try to compile
       try:
         _install_protos(proto_package, dgst, proto_files)
-      except:  # pylint: disable=bare-except
+      except:  # pylint: disable=bare-except  # noqa: E722
         # If some other recipe engine compiled at the same time as us, it may
         # have broken our compilation (e.g. if the other engine cleared tmp out
         # from under us). Double-check the digest to see if it's now what we

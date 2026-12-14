@@ -4,9 +4,9 @@
 
 from __future__ import annotations
 
-import os
+import os  # noqa: F401
 import struct
-import sys
+import sys  # noqa: F401
 
 
 def write_uvarint(w, val):

@@ -129,7 +129,7 @@ def GenTests(api: TEST_DEPS) -> Iterator[recipe_test_api.TestData]:
   # only really care about the archiving and extract steps
   keep = Filter().include_re('archiving.*').include_re('extract.*')
 
-  for platform in ('linux', 'win', 'mac'):
+  for platform in ('linux', 'win', 'mac'):  # noqa: F402
     yield (
       api.test(platform)
       + api.platform.name(platform)

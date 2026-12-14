@@ -4,13 +4,13 @@
 
 from __future__ import annotations
 
-import contextlib
+import contextlib  # noqa: F401
 from collections.abc import Iterator
 
 from PB.recipe_modules.recipe_engine.defer.tests import (
   properties as properties_pb2,
 )
-from recipe_engine import post_process, recipe_test_api, step_data
+from recipe_engine import post_process, recipe_test_api, step_data  # noqa: F401
 
 from dataclasses import dataclass
 from recipe_engine.recipe_api import RecipeScriptApi

@@ -18,10 +18,10 @@ import json
 from google.protobuf import json_format as jsonpb
 from google.protobuf import struct_pb2
 
-from recipe_engine import engine_types
+from recipe_engine import engine_types  # noqa: F811
 from recipe_engine import recipe_api
 from recipe_engine import util as recipe_util
-from recipe_engine import config_types
+from recipe_engine import config_types  # noqa: F811
 
 
 @functools.wraps(json.dumps)

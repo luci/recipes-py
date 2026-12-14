@@ -4,4 +4,4 @@
 
 from __future__ import annotations
 
-from .api import UuidApi as API
+from .api import UuidApi as API  # noqa: F401

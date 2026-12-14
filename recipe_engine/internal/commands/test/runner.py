@@ -189,7 +189,7 @@ def _check_exception(
     exc_type, exc, _ = uncaught_exception_info
     exc_name = exc_type.__name__
   else:
-    exc_type = exc_name = exc = None
+    exc_type = exc_name = exc = None  # noqa: F841
   if expected_exceptions:
     if not exc:
       test_results.crash_mismatch.append(
@@ -218,7 +218,8 @@ def _check_exception(
         msg_lines.append(part)
 
     msg_lines += [
-      l.rstrip('\n') for l in traceback.format_exception_only(exc_type, exc)
+      line.rstrip('\n')
+      for line in traceback.format_exception_only(exc_type, exc)
     ]
     test_results.crash_mismatch.extend(msg_lines)
 
@@ -780,7 +781,7 @@ class RunnerThread(gevent.Greenlet):
             self._outcome_queue.put(
               runner_pb.Outcome(
                 internal_error=[
-                  'Unable to send final empty test description from %r'
+                  'Unable to send final empty test description from %r'  # noqa: F507
                   % (test_desc.recipe_name, test_desc.test_name, self.name)
                 ]
               )

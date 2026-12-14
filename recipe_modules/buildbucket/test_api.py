@@ -8,9 +8,9 @@ from typing import Any
 
 import datetime
 import json
-from typing import Sequence
+from typing import Sequence  # noqa: F811
 
-from google.protobuf import duration_pb2
+from google.protobuf import duration_pb2  # noqa: F401
 from google.protobuf import json_format
 from google.protobuf import struct_pb2
 from google.protobuf import timestamp_pb2

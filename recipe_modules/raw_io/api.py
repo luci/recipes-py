@@ -14,9 +14,9 @@ from RECIPE_MODULES.recipe_engine import raw_io
 
 from future.utils import raise_
 
-import codecs
+import codecs  # noqa: F401
 import collections
-import contextlib
+import contextlib  # noqa: F401
 import io
 import errno
 import os

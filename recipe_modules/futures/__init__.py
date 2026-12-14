@@ -4,4 +4,4 @@
 
 from __future__ import annotations
 
-from .api import FuturesApi as API
+from .api import FuturesApi as API  # noqa: F401

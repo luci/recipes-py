@@ -161,7 +161,7 @@ class Analyzers:
     uses strings in an input proto message to specify analyzers.
     """
     mapping = {}
-    for attr in cls.__dict__.values():
+    for attr in cls.__dict__.values():  # noqa: F402
       if isinstance(attr, LegacyAnalyzer):
         assert attr.name not in mapping
         mapping[attr.name] = attr

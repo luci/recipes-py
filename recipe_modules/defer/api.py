@@ -10,7 +10,7 @@ from RECIPE_MODULES.recipe_engine import defer
 from collections.abc import Sequence
 import contextlib
 import dataclasses
-import functools
+import functools  # noqa: F401
 import traceback
 from typing import Any, Callable, Generator, Generic, TypeVar
 

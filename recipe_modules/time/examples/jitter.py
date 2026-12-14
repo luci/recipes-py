@@ -45,7 +45,7 @@ PROPERTIES = jitter_pb2.JitterProps
 
 
 def RunSteps(api: DEPS, properties: jitter_pb2.JitterProps) -> None:
-  random_func = lambda: properties.random_output
+  random_func = lambda: properties.random_output  # noqa: E731
   jittered_time = api.time._jitter(100, 0.10, random_func)
   api.assertions.assertEqual(
     properties.expected_outcome,

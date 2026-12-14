@@ -32,11 +32,11 @@ class TEST_DEPS(RecipeTestApi):
   properties: properties.TEST_API
 
 
-from recipe_engine import recipe_api
-from recipe_engine.post_process import DropExpectation
-from recipe_engine.internal import exceptions
+from recipe_engine import recipe_api  # noqa: E402
+from recipe_engine.post_process import DropExpectation  # noqa: E402
+from recipe_engine.internal import exceptions  # noqa: E402
 
-from PB.recipes.recipe_engine.engine_tests import long_sleep
+from PB.recipes.recipe_engine.engine_tests import long_sleep  # noqa: E402
 
 PROPERTIES = long_sleep.InputProperties
 

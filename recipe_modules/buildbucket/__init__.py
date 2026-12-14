@@ -32,11 +32,11 @@ class DEPS(RecipeScriptApi):
   warning: warning.API
 
 
-from PB.recipe_modules.recipe_engine.buildbucket import properties
+from PB.recipe_modules.recipe_engine.buildbucket import properties  # noqa: E402
 
 PROPERTIES = properties.InputProperties
 # Deprecated.
 GLOBAL_PROPERTIES = properties.LegacyInputProperties
 
-from .api import BuildbucketApi as API
-from .test_api import BuildbucketTestApi as TEST_API
+from .api import BuildbucketApi as API  # noqa: E402, F401
+from .test_api import BuildbucketTestApi as TEST_API  # noqa: E402, F401

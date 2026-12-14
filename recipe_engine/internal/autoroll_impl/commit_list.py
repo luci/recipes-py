@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
-import copy
+import copy  # noqa: F401
 
 from recipe_engine import engine_types
 

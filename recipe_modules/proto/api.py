@@ -13,11 +13,11 @@ from recipe_engine import config_types, engine_types, recipe_test_api
 
 from RECIPE_MODULES.recipe_engine import proto
 
-from typing import Literal
+from typing import Literal  # noqa: F811
 
 from google.protobuf import message
 
-from recipe_engine import recipe_api, recipe_test_api
+from recipe_engine import recipe_api, recipe_test_api  # noqa: F811
 from recipe_engine import util as recipe_util
 
 from . import proto_codec

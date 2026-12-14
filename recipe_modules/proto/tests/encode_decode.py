@@ -31,7 +31,7 @@ class TEST_DEPS(RecipeTestApi):
   pass
 
 
-from PB.recipe_modules.recipe_engine.proto.tests.placeholders import SomeMessage
+from PB.recipe_modules.recipe_engine.proto.tests.placeholders import SomeMessage  # noqa: E402
 
 
 def RunSteps(api: DEPS) -> None:

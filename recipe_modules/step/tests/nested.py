@@ -9,7 +9,7 @@ from recipe_engine import recipe_test_api
 
 import datetime
 
-from recipe_engine import recipe_api
+from recipe_engine import recipe_api  # noqa: F401
 from recipe_engine.post_process import (
   StepSuccess,
   StepFailure,
@@ -124,7 +124,7 @@ def RunSteps(api: DEPS) -> None:
 
   try:
     api.step.funcall(None, fail)
-  except ValueError as e:
+  except ValueError:
     pass
   else:  # pragma: nocover
     assert "we expected an exception here, but there was none"

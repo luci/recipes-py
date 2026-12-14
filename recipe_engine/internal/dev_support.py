@@ -36,7 +36,7 @@ def _tryEnsureSymlink(p: pathlib.Path, to: str | pathlib.Path) -> None:
   curVal = None
   try:
     curVal = p.readlink()
-  except:
+  except:  # noqa: E722
     pass
 
   if curVal != to:

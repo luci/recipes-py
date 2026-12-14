@@ -14,7 +14,7 @@ from PB.go.chromium.org.luci.resultdb.proto.v1 import (
   test_exoneration as test_exoneration_pb2,
 )
 from PB.go.chromium.org.luci.resultdb.proto.v1 import (
-  test_result as test_result_pb2,
+  test_result as test_result_pb2,  # noqa: F401
 )
 
 from dataclasses import dataclass

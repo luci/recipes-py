@@ -46,7 +46,7 @@ def RunSteps(api: DEPS) -> None:
   assert read_msg == msg, (read_msg, msg)
 
   # read_proto call without test_proto, for test coverage.
-  read_msg_again = api.file.read_proto(
+  read_msg_again = api.file.read_proto(  # noqa: F841
     'read_proto_again', dest, SomeMessage, 'TEXTPB'
   )
 

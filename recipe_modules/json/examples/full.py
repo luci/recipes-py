@@ -34,11 +34,11 @@ class TEST_DEPS(RecipeTestApi):
   properties: properties.TEST_API
 
 
-import textwrap
+import textwrap  # noqa: E402
 
-from google.protobuf import struct_pb2
+from google.protobuf import struct_pb2  # noqa: E402
 
-from recipe_engine import engine_types, recipe_api
+from recipe_engine import engine_types, recipe_api  # noqa: E402
 
 FULLWIDTH_Z = '\ufeff\uff5a'
 

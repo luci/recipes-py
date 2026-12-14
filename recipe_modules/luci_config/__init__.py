@@ -24,5 +24,5 @@ class DEPS(RecipeScriptApi):
   url: url.API
 
 
-from .api import LuciConfigApi as API
-from .test_api import LuciConfigTestApi as TEST_API
+from .api import LuciConfigApi as API  # noqa: E402, F401
+from .test_api import LuciConfigTestApi as TEST_API  # noqa: E402, F401

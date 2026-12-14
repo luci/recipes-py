@@ -71,7 +71,7 @@ def RunSteps(api: DEPS, props: led_real_build_pb.InputProperties) -> None:
 
   api.step('print rbh value', ['echo', intermediate.edit_rbh_value])
 
-  final_result = intermediate.then('launch')
+  final_result = intermediate.then('launch')  # noqa: F841
 
 
 def GenTests(api: TEST_DEPS) -> Iterator[recipe_test_api.TestData]:

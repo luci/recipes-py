@@ -14,5 +14,5 @@ class DEPS(RecipeScriptApi):
   path: path.API
 
 
-from .api import RawIOApi as API
-from .test_api import RawIOTestApi as TEST_API
+from .api import RawIOApi as API  # noqa: E402, F401
+from .test_api import RawIOTestApi as TEST_API  # noqa: E402, F401

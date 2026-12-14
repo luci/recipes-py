@@ -177,13 +177,13 @@ class SwarmingTestApi(recipe_test_api.RecipeTestApi):
       output (str): That raw output of the task.
       outputs (seq(str)):
     """
-    assert isinstance(state, TaskState) or state == None
+    assert isinstance(state, TaskState) or state == None  # noqa: E711
     assert state not in [
       TaskState.INVALID,
       TaskState.PENDING,
       TaskState.RUNNING,
     ], 'state %s invalid or not final' % state.name
-    if state == None:
+    if state == None:  # noqa: E711
       return {
         'error': 'Bot could not be contacted',
         'results': {'task_id': id},

@@ -17,7 +17,7 @@ from past.builtins import basestring
 from recipe_engine.config import (
   config_item_context,
   ConfigGroup,
-  ConfigList,
+  ConfigList,  # noqa: F401
   Dict,
   List,
   Single,
@@ -58,10 +58,10 @@ def test2(c: ConfigGroup) -> None:  # pragma: no cover
 
 
 # This is where the actual recipe code begins.
-from dataclasses import dataclass
-from recipe_engine.recipe_api import RecipeScriptApi
-from recipe_engine.recipe_test_api import RecipeTestApi
-from RECIPE_MODULES.recipe_engine import (
+from dataclasses import dataclass  # noqa: E402
+from recipe_engine.recipe_api import RecipeScriptApi  # noqa: E402
+from recipe_engine.recipe_test_api import RecipeTestApi  # noqa: E402
+from RECIPE_MODULES.recipe_engine import (  # noqa: E402
   json,
   step,
 )

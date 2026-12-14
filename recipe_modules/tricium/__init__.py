@@ -36,4 +36,4 @@ class DEPS(RecipeScriptApi):
   step: step.API
 
 
-from .api import TriciumApi as API
+from .api import TriciumApi as API  # noqa: E402, F401

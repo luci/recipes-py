@@ -73,7 +73,7 @@ class CheckoutBasePath:
     checkout_dir = self.maybe_resolve()
     if checkout_dir is None:
       raise ValueError(
-        f'Cannot resolve CheckoutBasePath() - api.path.checkout_dir is unset.'
+        'Cannot resolve CheckoutBasePath() - api.path.checkout_dir is unset.'
       )
     return checkout_dir
 
@@ -296,7 +296,7 @@ class Path:
   @property
   def parents(self) -> Generator[Path, None, None]:
     """For 'foo/bar/baz', yield 'foo/bar' then 'foo'."""
-    result: list[Path] = []
+    result: list[Path] = []  # noqa: F841
     prev: Path = self
     curr: Path = self.parent
     while prev != curr:

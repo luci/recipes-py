@@ -451,7 +451,7 @@ class AutorollSmokeTest(test_env.RecipeEngineUnitTest):
       pkg_pb.deps['super_upstream'].revision = super_commit.revision
     deps.main_repo.commit('roll upstream+super_upstream')
 
-    spec = deps.main_repo.recipes_cfg_pb2
+    spec = deps.main_repo.recipes_cfg_pb2  # noqa: F841
 
     # Create a new commit in upstream that would result in backwards roll.
     with upstream.edit_recipes_cfg_pb2() as pkg_pb:
@@ -666,7 +666,7 @@ class AutorollSmokeTest(test_env.RecipeEngineUnitTest):
   def test_roll_adds_dependency(self) -> None:
     deps = self.FakeRecipeDeps()
     upstream = deps.add_repo('upstream')
-    other = deps.add_repo('other')
+    other = deps.add_repo('other')  # noqa: F841
 
     with deps.main_repo.edit_recipes_cfg_pb2() as spec:
       del spec.deps['other']

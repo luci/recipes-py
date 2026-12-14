@@ -20,5 +20,5 @@ class DEPS(RecipeScriptApi):
   warning: warning.API
 
 
-from .api import JsonApi as API
-from .test_api import JsonTestApi as TEST_API
+from .api import JsonApi as API  # noqa: E402, F401
+from .test_api import JsonTestApi as TEST_API  # noqa: E402, F401

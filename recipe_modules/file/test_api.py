@@ -9,7 +9,7 @@ from google.protobuf import message
 from recipe_engine import config_types
 
 import json
-import os
+import os  # noqa: F401
 
 from recipe_engine import recipe_test_api
 

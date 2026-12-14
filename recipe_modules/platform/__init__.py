@@ -4,5 +4,5 @@
 
 from __future__ import annotations
 
-from .api import PlatformApi as API
-from .test_api import PlatformTestApi as TEST_API
+from .api import PlatformApi as API  # noqa: F401
+from .test_api import PlatformTestApi as TEST_API  # noqa: F401

@@ -9,8 +9,8 @@ from recipe_engine import recipe_test_api
 
 from recipe_engine import post_process, recipe_api
 
-from PB.go.chromium.org.luci.cv.api.recipe.v1 import cq as cq_pb2
-from PB.go.chromium.org.luci.buildbucket.proto import common as bb_common_pb2
+from PB.go.chromium.org.luci.cv.api.recipe.v1 import cq as cq_pb2  # noqa: F401
+from PB.go.chromium.org.luci.buildbucket.proto import common as bb_common_pb2  # noqa: F401
 
 from dataclasses import dataclass
 from recipe_engine.recipe_api import RecipeScriptApi

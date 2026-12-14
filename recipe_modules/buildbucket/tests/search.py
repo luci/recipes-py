@@ -96,7 +96,7 @@ def RunSteps(api: DEPS, props: search_pb2.SearchInputProps) -> None:
   for b in builds:
     pres.logs['build %s' % b.id] = [
       l.rstrip()
-      for l in json_format.MessageToJson(b, sort_keys=True).splitlines()
+      for l in json_format.MessageToJson(b, sort_keys=True).splitlines()  # noqa: E741
     ]
 
 

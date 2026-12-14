@@ -31,8 +31,8 @@ def RunSteps(api: DEPS) -> None:
   filepath = api.path.start_dir / 'some_file'
   size_mb = 300
 
-  MBtoB = lambda x: x * 1024 * 1024
-  BtoMB = lambda x: x / (1024 * 1024)
+  MBtoB = lambda x: x * 1024 * 1024  # noqa: E731
+  BtoMB = lambda x: x / (1024 * 1024)  # noqa: E731
 
   api.file.truncate('truncate a file', filepath, size_mb)
   filesizes = api.file.filesizes(

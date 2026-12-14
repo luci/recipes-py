@@ -4,4 +4,4 @@
 
 from __future__ import annotations
 
-from .api import CommitPositionApi as API
+from .api import CommitPositionApi as API  # noqa: F401

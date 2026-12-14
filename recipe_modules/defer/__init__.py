@@ -14,4 +14,4 @@ class DEPS(RecipeScriptApi):
   step: step.API
 
 
-from .api import DeferApi as API
+from .api import DeferApi as API  # noqa: E402, F401

@@ -10,7 +10,7 @@ RecipeEngine.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence  # noqa: F401
 import datetime
 from typing import Any, Literal
 

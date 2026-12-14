@@ -28,5 +28,5 @@ class DEPS(RecipeScriptApi):
   uuid: uuid.API
 
 
-from .api import ResultDBAPI as API
-from .test_api import ResultDBTestApi as TEST_API
+from .api import ResultDBAPI as API  # noqa: E402, F401
+from .test_api import ResultDBTestApi as TEST_API  # noqa: E402, F401

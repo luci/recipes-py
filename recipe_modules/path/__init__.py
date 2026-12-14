@@ -8,9 +8,9 @@ from PB.recipe_modules.recipe_engine.path import properties as properties_pb
 
 PROPERTIES = properties_pb.InputProperties
 
-from dataclasses import dataclass
-from recipe_engine.recipe_api import RecipeScriptApi
-from RECIPE_MODULES.recipe_engine import (
+from dataclasses import dataclass  # noqa: E402
+from recipe_engine.recipe_api import RecipeScriptApi  # noqa: E402
+from RECIPE_MODULES.recipe_engine import (  # noqa: E402
   context,
   warning,
 )
@@ -22,5 +22,5 @@ class DEPS(RecipeScriptApi):
   warning: warning.API
 
 
-from .api import PathApi as API
-from .test_api import PathTestApi as TEST_API
+from .api import PathApi as API  # noqa: E402, F401
+from .test_api import PathTestApi as TEST_API  # noqa: E402, F401

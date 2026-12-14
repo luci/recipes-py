@@ -32,4 +32,4 @@ class DEPS(RecipeScriptApi):
   uuid: uuid.API
 
 
-from .api import MiloApi as API
+from .api import MiloApi as API  # noqa: E402, F401

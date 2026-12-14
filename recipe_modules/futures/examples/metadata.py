@@ -53,7 +53,7 @@ def RunSteps(api: DEPS) -> None:
   try:
     fut.meta = 'hamster'
     assert False, 'incorrectly assigned'  # pragma: no cover
-  except:
+  except:  # noqa: E722
     pass
 
 

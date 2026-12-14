@@ -11,7 +11,7 @@ from recipe_engine import recipe_test_api
 
 import copy
 
-from recipe_engine import recipe_api
+from recipe_engine import recipe_api  # noqa: F401
 from recipe_engine.post_process import DropExpectation
 
 from PB.go.chromium.org.luci.buildbucket.proto import build as build_pb2
@@ -105,8 +105,8 @@ def RunSteps(api: DEPS) -> None:
     },
   )
 
-  build_tags = {'main': 'overriden.main.url', 'builder': 'overriden_builder'}
-  build_tags2 = {'main': 'someother.main.url', 'builder': 'some_builder'}
+  build_tags = {'main': 'overriden.main.url', 'builder': 'overriden_builder'}  # noqa: F841
+  build_tags2 = {'main': 'someother.main.url', 'builder': 'some_builder'}  # noqa: F841
   mac_req = copy.deepcopy(linux_req)
   mac_req.builder.builder = 'mac_perf_bisect'
 
@@ -119,7 +119,7 @@ def RunSteps(api: DEPS) -> None:
     schedule_result = api.buildbucket.schedule([linux_req, mac_req])
   assert api.buildbucket.host == 'cr-buildbucket-test.appspot.com'
 
-  bld = api.buildbucket.get(schedule_result[0].id)
+  bld = api.buildbucket.get(schedule_result[0].id)  # noqa: F841
   api.buildbucket.cancel_build(schedule_result[0].id)
 
   assert not api.buildbucket.build.output.HasField('gitiles_commit')

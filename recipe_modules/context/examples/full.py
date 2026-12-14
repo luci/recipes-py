@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from recipe_engine import recipe_test_api
 
-from recipe_engine import recipe_api, config
+from recipe_engine import recipe_api, config  # noqa: F401
 
 from PB.go.chromium.org.luci.lucictx.sections import Deadline
 
@@ -58,7 +58,7 @@ def RunSteps(api: DEPS) -> None:
 
   # Path prefix won't append empty environment variables.
   with api.context(env={'FOO': ''}, env_prefixes={'FOO': [pants, shirt]}):
-    result = api.step(
+    result = api.step(  # noqa: F841
       'env prefixes with empty value', ['bash', '-c', 'echo $FOO']
     )
 

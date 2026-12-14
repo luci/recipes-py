@@ -52,7 +52,7 @@ class LUCIStepMarkdownWriter:
     self._step_links.append((linkname, link))
 
   def render(self) -> str:
-    escape_parens = lambda link: link.replace('(', r'\(').replace(')', r'\)')
+    escape_parens = lambda link: link.replace('(', r'\(').replace(')', r'\)')  # noqa: E731
 
     paragraphs: list[str] = []
 

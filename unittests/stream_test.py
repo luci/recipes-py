@@ -121,7 +121,7 @@ bar tries to kiss foo, but foo already left
   def test_log_still_open(self) -> None:
     with invariants.StreamEngineInvariants() as engine:
       foo = engine.new_step_stream(('foo',), False)
-      log = foo.new_log_stream('log')
+      log = foo.new_log_stream('log')  # noqa: F841
       with self.assertRaises(AssertionError):
         foo.close()
 

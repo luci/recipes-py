@@ -8,5 +8,5 @@ from PB.recipe_modules.recipe_engine.runtime import properties
 
 PROPERTIES = properties.InputProperties
 
-from .api import RuntimeApi as API
-from .test_api import RuntimeTestApi as TEST_API
+from .api import RuntimeApi as API  # noqa: E402, F401
+from .test_api import RuntimeTestApi as TEST_API  # noqa: E402, F401

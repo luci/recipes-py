@@ -36,5 +36,5 @@ class DEPS(RecipeScriptApi):
   url: url.API
 
 
-from .api import CIPDApi as API
-from .test_api import CIPDTestApi as TEST_API
+from .api import CIPDApi as API  # noqa: E402, F401
+from .test_api import CIPDTestApi as TEST_API  # noqa: E402, F401

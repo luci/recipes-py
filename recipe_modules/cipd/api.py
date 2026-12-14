@@ -85,7 +85,7 @@ class PackageDefinition:
     self.preserve_mtime = preserve_mtime
     self.preserve_writable = preserve_writable
 
-    self.dirs: list[DIR] = []
+    self.dirs: list[DIR] = []  # noqa: F821
     self.files: list[Path] = []
     self.version_file: str | None = None
 
@@ -94,7 +94,7 @@ class PackageDefinition:
     the package root. Will raise ValueError if path is not inside the root."""
     if path == self.package_root:
       return '.'
-    if not self.package_root in path.parents:
+    if self.package_root not in path.parents:
       raise ValueError(
         'path %r is not the package root %r and not a child thereof'
         % (path, self.package_root)
@@ -188,7 +188,7 @@ class EnsureFile:
   Package = namedtuple('Package', ['name', 'version'])
 
   def __init__(self) -> None:
-    self.packages: dict[Path, list[Package]] = defaultdict(list)
+    self.packages: dict[Path, list[Package]] = defaultdict(list)  # noqa: F821
     self.paranoid_mode = None
 
   def add_package(
@@ -391,7 +391,7 @@ class CIPDApi(recipe_api.RecipeApi):
     self,
     name: str,
     args: Sequence[str | Path | util.Placeholder],
-    step_test_data: Callable[[], recipe_test_api.StepTestData] | None = None,
+    step_test_data: Callable[[], recipe_test_api.StepTestData] | None = None,  # noqa: F821
   ) -> step_data.StepData:
     cmd: list[str | Path | util.Placeholder] = (
       [self.executable] + args + ['-json-output', self.m.json.output()]
@@ -839,13 +839,13 @@ class CIPDApi(recipe_api.RecipeApi):
     check_type('ensure_file', ensure_file, (EnsureFile, Path))
 
     if isinstance(ensure_file, EnsureFile):
-      step_test_data = lambda: self.test_api.example_ensure(ensure_file)
+      step_test_data = lambda: self.test_api.example_ensure(ensure_file)  # noqa: E731
       ensure_file_path = self.m.raw_io.input(ensure_file.render())
     else:
       # ensure_file is a Path so we can't inspect its contents to construct
       # reasonable test data. So pretend we're using an empty list of packages
       # for the purpose of generating test data.
-      step_test_data = lambda: self.test_api.example_ensure(self.EnsureFile())
+      step_test_data = lambda: self.test_api.example_ensure(self.EnsureFile())  # noqa: E731
       ensure_file_path = ensure_file
 
     cmd: list[str | Path | util.Placeholder] = [
@@ -882,12 +882,12 @@ class CIPDApi(recipe_api.RecipeApi):
     check_type('ensure_file', ensure_file, (EnsureFile, Path))
 
     if isinstance(ensure_file, EnsureFile):
-      step_test_data = lambda: self.test_api.example_ensure_file_resolve(
+      step_test_data = lambda: self.test_api.example_ensure_file_resolve(  # noqa: E731
         ensure_file
       )
       ensure_file_path = self.m.raw_io.input(ensure_file.render())
     else:
-      step_test_data = lambda: self.test_api.example_ensure_file_resolve(
+      step_test_data = lambda: self.test_api.example_ensure_file_resolve(  # noqa: E731
         self.EnsureFile()
       )
       ensure_file_path = ensure_file
@@ -1151,7 +1151,7 @@ class CIPDApi(recipe_api.RecipeApi):
       ),
     )
     result = step_result.json.output['result'] or {}
-    instances: list[Instance] = []
+    instances: list[Instance] = []  # noqa: F821
     for instance in result.get('instances', []):
       instances.append(
         self.Instance(

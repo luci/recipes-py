@@ -20,7 +20,7 @@ from recipe_engine import config_types, step_data
 from RECIPE_MODULES.recipe_engine import tricium
 
 import fnmatch
-import gzip
+import gzip  # noqa: F401
 import os
 
 from google.protobuf import json_format

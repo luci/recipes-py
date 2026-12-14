@@ -4,4 +4,4 @@
 
 from __future__ import annotations
 
-from .api import VersionApi as API
+from .api import VersionApi as API  # noqa: F401

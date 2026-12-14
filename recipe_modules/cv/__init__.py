@@ -24,5 +24,5 @@ class DEPS(RecipeScriptApi):
 
 PROPERTIES = cq_pb2.Input
 
-from .api import CVApi as API
-from .test_api import CVTestApi as TEST_API
+from .api import CVApi as API  # noqa: E402, F401
+from .test_api import CVTestApi as TEST_API  # noqa: E402, F401

@@ -142,7 +142,7 @@ class TestCommitList(BaseCommitTest):
     ]
     cs3 = [self.cm('3') for _ in range(3)]
 
-    cl1 = commit_list.CommitList('fake-repo-1', 'fake-branch', cs1)
+    cl1 = commit_list.CommitList('fake-repo-1', 'fake-branch', cs1)  # noqa: F841
     cl2 = commit_list.CommitList('fake-repo-2', 'fake-branch', cs2)
     cl3 = commit_list.CommitList('fake-repo-3', 'fake-branch', cs3)
 

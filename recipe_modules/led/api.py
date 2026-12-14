@@ -10,7 +10,7 @@ from RECIPE_MODULES.recipe_engine import led
 
 from collections.abc import Mapping, Sequence
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import urlparse  # noqa: F401
 
 import attr
 
@@ -57,7 +57,9 @@ class LedApi(recipe_api.RecipeApi):
     """Holds the result of a led operation. Can be chained using |then|."""
 
     def __init__(
-      self, result: LedLaunchData | job.Definition, module: LedApi
+      self,
+      result: LedLaunchData | job.Definition,  # noqa: F821
+      module: LedApi,  # noqa: F821
     ) -> None:
       if isinstance(result, LedApi.LedLaunchData):
         self._launch_result = result
@@ -78,7 +80,7 @@ class LedApi(recipe_api.RecipeApi):
       return self._result
 
     @property
-    def launch_result(self) -> LedLaunchData:
+    def launch_result(self) -> LedLaunchData:  # noqa: F821
       """A LedLaunchData object. Only set when the previous led call was
       'led launch'."""
       return self._launch_result
@@ -106,7 +108,7 @@ class LedApi(recipe_api.RecipeApi):
 
     def with_injected_input_recipes(
       self, use_payload: bool = False
-    ) -> LedResult:
+    ) -> LedResult:  # noqa: F821
       """Sets the version of recipes used by led to correspond to the version
       currently being used.
 
@@ -150,7 +152,7 @@ class LedApi(recipe_api.RecipeApi):
       # TODO(iannucci): Check for/inject buildbucket exe package/version
       return self
 
-    def then(self, *cmd: str) -> LedResult:
+    def then(self, *cmd: str) -> LedResult:  # noqa: F821
       """Invoke led, passing it the current `result` data as input.
 
       Returns another LedResult object with the output of the command.

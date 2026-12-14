@@ -25,7 +25,7 @@ from PB.recipe_modules.recipe_engine.scheduler import (
 import copy
 import uuid
 
-from google.protobuf import json_format
+from google.protobuf import json_format  # noqa: F401
 
 from recipe_engine import recipe_api
 
@@ -34,13 +34,13 @@ from PB.go.chromium.org.luci.scheduler.api.scheduler.v1 import (
 )
 
 if TYPE_CHECKING:  # pragma: no cover
-  from RECIPE_MODULES.recipe_engine import findings
+  from RECIPE_MODULES.recipe_engine import findings  # noqa: F401
 
 
 class SchedulerApi(recipe_api.RecipeApi):
   """A module for interacting with LUCI Scheduler service."""
 
-  m: scheduler.DEPS
+  m: scheduler.DEPS  # noqa: F821
 
   def __init__(
     self, props: properties_pb.InputProperties, **kwargs: Any

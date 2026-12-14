@@ -12,7 +12,7 @@ from recipe_engine import recipe_test_api
 
 from recipe_engine import post_process
 from recipe_engine.util import InputPlaceholder
-from recipe_engine.recipe_api import StepFailure
+from recipe_engine.recipe_api import StepFailure  # noqa: F401
 
 from dataclasses import dataclass
 from recipe_engine.recipe_api import RecipeScriptApi
