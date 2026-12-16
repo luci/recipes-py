@@ -469,7 +469,11 @@ This enables the ability to test different parts of the run step in the recipe.
 In a recipe, `PROPERTIES` is populated by taking the input property JSON object
 for the recipe engine, removing all keys beginning with '$' and then decoding
 the remaining object as JSONPB into the `PROPERTIES` message. Keys beginning
-with '$' are reserved by the recipe engine and/or recipe modules.
+with '$' are reserved by the recipe engine and/or recipe modules. JSONPB accepts
+a field under either its proto field name (`some_string`) or its JSON name
+(`someString`); it is an error for the input properties to contain both. This
+is checked for the fields of the `PROPERTIES` message itself, not for the fields
+of messages nested in it.
 
 The `ENV_PROPERTIES` is populated by taking the current environment variables
 (i.e. `os.environ`), capitalizing all keys (i.e. `key.upper()`) then decoding
@@ -558,7 +562,8 @@ In a recipe module's `__init__.py`, you may specify `PROPERTIES` and
 a recipe module's `PROPERTIES` object will be decoded from the input property of
 the form `"$recipe_repo/module_name"`. This input property is expected to be
 a JSON object, and will be decoded as JSONPB into the `PROPERTIES` message of
-the recipe module.
+the recipe module. As for a recipe, it is an error for this object to contain
+both the proto field name and the JSON name of a field.
 
 For legacy reasons, some recipe modules are actually configured by top-level
 (non-namespaced) properties. To support this, recipe modules may also specify

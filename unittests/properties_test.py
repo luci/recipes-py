@@ -140,6 +140,7 @@ class TestProtoProperties(test_env.RecipeEngineUnitTest):
         message Props {
           string best_prop = 1;
           int32 worst_prop = 2;
+          string plain = 3;
         }
         message ModProps {
           string mod_prop = 1;
@@ -161,19 +162,23 @@ class TestProtoProperties(test_env.RecipeEngineUnitTest):
       recipe.RunSteps_args += ['props', 'env_props']
       recipe.RunSteps.write('''
         api.step('dump', ['echo', '[ normal prop:', props.best_prop, ']'])
+        api.step('dump', ['echo', '[ plain prop:', props.plain, ']'])
         api.step('dump', ['echo', '[ env prop:', env_props.STR_ENVVAR, ']'])
       ''')
 
+    # The JSON name of `plain` is the same as its field name.
     output, retcode = main.recipes_py(
       'run',
       'recipe',
       'best_prop="best property"',
+      'plain="plain property"',
       env={
         'STR_ENVVAR': 'coolio',
       },
     )
     self.assertEqual(retcode, 0, output)
     self.assertIn('[ normal prop: best property ]', output)
+    self.assertIn('[ plain prop: plain property ]', output)
     self.assertIn('[ env prop: coolio ]', output)
 
   def testModuleProperties(self) -> None:
@@ -237,6 +242,125 @@ class TestProtoProperties(test_env.RecipeEngineUnitTest):
     )
     self.assertNotEqual(retcode, 0, output)
     self.assertRegexpMatches(output, r'ParseError.*worst_prop.*invalid value')
+
+  def testRecipePropertiesJsonName(self) -> None:
+    main = self.deps.main_repo
+
+    with main.write_recipe('recipe') as recipe:
+      recipe.imports = ['from PB.proto_props import props']
+      recipe.PROPERTIES = 'props.Props'
+      recipe.RunSteps_args += ['props']
+      recipe.RunSteps.write('''
+        api.step('dump', ['echo', '[ normal prop:', props.best_prop, ']'])
+      ''')
+
+    output, retcode = main.recipes_py(
+      'run', 'recipe', 'bestProp="best property"'
+    )
+    self.assertEqual(retcode, 0, output)
+    self.assertIn('[ normal prop: best property ]', output)
+
+  def testRecipePropertiesDuplicateField(self) -> None:
+    main = self.deps.main_repo
+
+    with main.write_recipe('recipe') as recipe:
+      recipe.imports = ['from PB.proto_props import props']
+      recipe.PROPERTIES = 'props.Props'
+      recipe.RunSteps_args += ['props']
+      recipe.RunSteps.write('''
+        api.step('dump', ['echo', '[ normal prop:', props.best_prop, ']'])
+      ''')
+
+    output, retcode = main.recipes_py(
+      'run', 'recipe', 'best_prop="one"', 'bestProp="two"'
+    )
+    self.assertNotEqual(retcode, 0, output)
+    self.assertRegex(
+      output, r"ParseError.*'best_prop' and 'bestProp'.*Props\.best_prop"
+    )
+    self.assertNotIn('[ normal prop:', output)
+
+  def testModuleGlobalPropertiesDuplicateField(self) -> None:
+    main = self.deps.main_repo
+
+    with main.write_module('modname') as mod:
+      mod.imports = ['from PB.proto_props import props']
+      mod.GLOBAL_PROPERTIES = 'props.Props'
+      mod.api.write('''
+        def __init__(self, global_props, **kwargs):
+          super().__init__(**kwargs)
+          self.value = global_props.best_prop
+      ''')
+
+    with main.write_recipe('recipe') as recipe:
+      recipe.DEPS += ['modname']
+      recipe.RunSteps.write('''
+        api.step('dump global', ['echo', '[ global:', api.modname.value, ']'])
+      ''')
+
+    # The JSON name is given first here: the order of the keys must not matter.
+    output, retcode = main.recipes_py(
+      'run', 'recipe', 'bestProp="one"', 'best_prop="two"'
+    )
+    self.assertNotEqual(retcode, 0, output)
+    self.assertRegex(
+      output, r"ParseError.*'best_prop' and 'bestProp'.*Props\.best_prop"
+    )
+    self.assertNotIn('[ global:', output)
+
+  def testModulePropertiesDuplicateField(self) -> None:
+    main = self.deps.main_repo
+
+    with main.write_module('modname') as mod:
+      mod.imports = ['from PB.proto_props import props']
+      mod.PROPERTIES = 'props.ModProps'
+      mod.api.write('''
+        def __init__(self, props, **kwargs):
+          super().__init__(**kwargs)
+          self.mod_value = props.mod_prop
+      ''')
+
+    with main.write_recipe('recipe') as recipe:
+      recipe.DEPS += ['modname']
+      recipe.RunSteps.write('''
+        api.step('dump mod', ['echo', '[ mod:', api.modname.mod_value, ']'])
+      ''')
+
+    output, retcode = main.recipes_py(
+      'run', 'recipe', '$main/modname={"mod_prop": "one", "modProp": "two"}'
+    )
+    self.assertNotEqual(retcode, 0, output)
+    self.assertRegex(
+      output, r"ParseError.*'mod_prop' and 'modProp'.*ModProps\.mod_prop"
+    )
+    self.assertNotIn('[ mod:', output)
+
+  def testModulePropertiesNotAnObject(self) -> None:
+    main = self.deps.main_repo
+
+    with main.write_module('modname') as mod:
+      mod.imports = ['from PB.proto_props import props']
+      mod.PROPERTIES = 'props.ModProps'
+      mod.api.write('''
+        def __init__(self, props, **kwargs):
+          super().__init__(**kwargs)
+          self.mod_value = props.mod_prop
+      ''')
+
+    with main.write_recipe('recipe') as recipe:
+      recipe.DEPS += ['modname']
+      recipe.RunSteps.write('''
+        api.step('dump mod', ['echo', '[ mod:', api.modname.mod_value, ']'])
+      ''')
+
+    # Not an object with both keys, even though it contains both names.
+    output, retcode = main.recipes_py(
+      'run', 'recipe', '$main/modname=["mod_prop", "modProp"]'
+    )
+    self.assertNotEqual(retcode, 0, output)
+    self.assertIn('ParseError', output)
+    self.assertNotIn('both set field', output)
+    self.assertNotIn('[ mod:', output)
 
 
 if __name__ == '__main__':

@@ -1106,16 +1106,7 @@ class Recipe:
 
       if properties_def:
         # New-style Protobuf PROPERTIES.
-        properties_without_reserved = {
-          k: v for k, v in engine.properties.items() if not k.startswith('$')
-        }
-        args.append(
-          jsonpb.ParseDict(
-            properties_without_reserved,
-            properties_def(),
-            ignore_unknown_fields=True,
-          )
-        )
+        args.append(_parse_input_properties(engine.properties, properties_def))
 
       if env_properties_def:
         args.append(
@@ -1140,6 +1131,66 @@ class Recipe:
         api=api,
       )
     return recipe_result
+
+
+def _parse_input_properties(
+  properties: Mapping[str, Any],
+  properties_def: type[google.protobuf.message.Message],
+) -> google.protobuf.message.Message:
+  """Decodes input properties as JSONPB into a new `properties_def` message.
+
+  Keys beginning with '$' are reserved for the recipe engine and recipe modules,
+  and are not decoded.
+
+  Args:
+    * properties - The input properties of the recipe engine.
+    * properties_def - The protobuf message class to decode into.
+
+  Raises jsonpb.ParseError as _parse_properties_message does.
+  """
+  return _parse_properties_message(
+    {k: v for k, v in properties.items() if not k.startswith('$')},
+    properties_def,
+  )
+
+
+def _parse_properties_message(
+  properties: Any,
+  properties_def: type[google.protobuf.message.Message],
+) -> google.protobuf.message.Message:
+  """Decodes a JSON object as JSONPB into a new `properties_def` message.
+
+  JSONPB accepts every field under up to two keys: its proto field name (e.g.
+  `some_field`) and its JSON name (e.g. `someField`), which may be the same.
+  If they are distinct property keys, `properties` can contain both. The decoded
+  value would then depend on the order of the keys, so this is rejected instead.
+
+  Only the fields of `properties_def` itself are checked this way, not the
+  fields of messages nested in it.
+
+  Args:
+    * properties - The JSON object to decode.
+    * properties_def - The protobuf message class to decode into.
+
+  Raises jsonpb.ParseError if `properties` cannot be decoded, including when
+  two of its keys refer to the same field.
+  """
+  # Anything but a JSON object is left for jsonpb.ParseDict to deal with.
+  if isinstance(properties, Mapping):
+    for field in properties_def.DESCRIPTOR.fields:
+      if (
+        field.name != field.json_name
+        and field.name in properties
+        and field.json_name in properties
+      ):
+        raise jsonpb.ParseError(
+          f'Keys {field.name!r} and {field.json_name!r} both set field '
+          f'{field.full_name!r}; only one of them may be given.'
+        )
+
+  return jsonpb.ParseDict(
+    properties, properties_def(), ignore_unknown_fields=True
+  )
 
 
 def _scan_recipe_directory(path: str) -> Iterator[str]:
@@ -1371,23 +1422,14 @@ def _instantiate_api(
     # TODO(iannucci): deduplicate this with recipe invocation code.
     if properties_def:
       args.append(
-        jsonpb.ParseDict(
-          engine.properties.get('$' + fqname, {}),
-          properties_def(),
-          ignore_unknown_fields=True,
+        _parse_properties_message(
+          engine.properties.get('$' + fqname, {}), properties_def
         )
       )
 
     if global_properties_def:
-      properties_without_reserved = {
-        k: v for k, v in engine.properties.items() if not k.startswith('$')
-      }
       args.append(
-        jsonpb.ParseDict(
-          properties_without_reserved,
-          global_properties_def(),
-          ignore_unknown_fields=True,
-        )
+        _parse_input_properties(engine.properties, global_properties_def)
       )
 
     if env_properties_def:
