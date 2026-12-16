@@ -59,8 +59,6 @@ class LegacyAnnotationApi(recipe_api.RecipeApi):
     if run_kitchen_mode:
       # TODO(yiwzhang): Remove after bbagent is fully rolled out.
       self.m.step._validate_cmd_list(cmd)
-      with self.m.context(env_prefixes={'PATH': self.m.step._prefix_path}):
-        env_prefixes = self.m.context.env_prefixes
       return self.m.step._run_or_raise_step(
         self.step_client.StepConfig(
           name=name,
@@ -68,7 +66,9 @@ class LegacyAnnotationApi(recipe_api.RecipeApi):
           cost=self.m.step._normalize_cost(cost),
           cwd=self.m.step._normalize_cwd(self.m.context.cwd),
           env=self.m.context.env,
-          env_prefixes=self.m.step._to_env_affix(env_prefixes),
+          env_prefixes=self.m.step._to_env_affix(
+            self.m.context.env_prefixes
+          ),
           env_suffixes=self.m.step._to_env_affix(self.m.context.env_suffixes),
           allow_subannotations=True,
           timeout=timeout,

@@ -29,7 +29,6 @@ from recipe_engine.recipe_test_api import StepTestData
 from recipe_engine.util import Placeholder, returns_placeholder
 from recipe_engine.recipe_utils import check_type, check_list_type
 
-from PB.recipe_modules.recipe_engine.step import properties as properties_pb
 from PB.go.chromium.org.luci.buildbucket.proto import build as build_pb2
 from PB.go.chromium.org.luci.buildbucket.proto import common as common_pb2
 
@@ -38,12 +37,6 @@ class StepApi(recipe_api.RecipeApi):
   m: step.DEPS
 
   step_client = recipe_api.RequireClient('step')
-
-  def __init__(
-    self, step_properties: properties_pb.InputProperties, **kwargs: Any
-  ) -> None:
-    super().__init__(**kwargs)
-    self._prefix_path = list(step_properties.prefix_path)
 
   # Valid step status values.
   EXCEPTION = 'EXCEPTION'
@@ -656,11 +649,9 @@ class StepApi(recipe_api.RecipeApi):
       env={
         var: new_tmp_dir
         for var in ('TEMPDIR', 'TMPDIR', 'TEMP', 'TMP', 'MAC_CHROMIUM_TMPDIR')
-      },
-      env_prefixes={'PATH': self._prefix_path},
+      }
     ):
       env = self.m.context.env
-      env_prefixes = self.m.context.env_prefixes
 
     return self._run_or_raise_step(
       self.step_client.StepConfig(
@@ -669,7 +660,7 @@ class StepApi(recipe_api.RecipeApi):
         cost=self._normalize_cost(cost),
         cwd=self._normalize_cwd(self.m.context.cwd),
         env=env,
-        env_prefixes=self._to_env_affix(env_prefixes),
+        env_prefixes=self._to_env_affix(self.m.context.env_prefixes),
         env_suffixes=self._to_env_affix(self.m.context.env_suffixes),
         timeout=timeout,
         luci_context=self.m.context.luci_context,
@@ -777,9 +768,6 @@ class StepApi(recipe_api.RecipeApi):
         self.m.warning.issue("PYTHON2_DEPRECATED")
       cmd = wrapper + cmd
 
-    with self.m.context(env_prefixes={'PATH': self._prefix_path}):
-      env_prefixes = self.m.context.env_prefixes
-
     if ok_ret in ('any', 'all'):
       ok_ret = self.step_client.StepConfig.ALL_OK
 
@@ -790,7 +778,7 @@ class StepApi(recipe_api.RecipeApi):
         cost=self._normalize_cost(cost),
         cwd=self._normalize_cwd(self.m.context.cwd),
         env=self.m.context.env,
-        env_prefixes=self._to_env_affix(env_prefixes),
+        env_prefixes=self._to_env_affix(self.m.context.env_prefixes),
         env_suffixes=self._to_env_affix(self.m.context.env_suffixes),
         timeout=timeout,
         luci_context=self.m.context.luci_context,
