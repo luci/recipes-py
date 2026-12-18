@@ -16,6 +16,7 @@ import test_env
 from PB.recipe_engine import recipes_cfg as recipes_cfg_pb
 
 from recipe_engine.internal import fetch
+from recipe_engine.internal import simple_cfg
 from recipe_engine.internal.autoroll_impl import commit_list
 
 
@@ -156,6 +157,40 @@ class TestCommitList(BaseCommitTest):
       cl2.compatible_commits({'1': cs1[3].revision, '3': cs3[0].revision}),
       [cs2[0], cs2[4], cs2[5], cs2[6]],
     )
+
+  def test_from_backend_calls_updates_before_commit_metadata(self) -> None:
+    c0 = self.cm()
+    c1 = self.cm()
+    calls: list[str] = []
+
+    class _FakeBackend:
+      repo_url = 'https://git.example.com/repo.git'
+
+      def updates(
+        self, refspec: str, revision: str
+      ) -> list[fetch.CommitMetadata]:
+        calls.append(f'updates:{refspec}:{revision}')
+        return [c1]
+
+      def commit_metadata(self, refspec: str) -> fetch.CommitMetadata:
+        calls.append(f'commit_metadata:{refspec}')
+        return c0
+
+    dep = simple_cfg.SimpleDep(
+      url='https://git.example.com/repo.git',
+      branch='refs/heads/main',
+      revision=c0.revision,
+    )
+    cl = commit_list.CommitList.from_backend(dep, _FakeBackend())  # type: ignore[arg-type]
+
+    self.assertEqual(
+      calls,
+      [
+        f'updates:refs/heads/main:{c0.revision}',
+        f'commit_metadata:{c0.revision}',
+      ],
+    )
+    self.assertEqual(cl.changelist(c1.revision), [c0, c1])
 
 
 if __name__ == '__main__':

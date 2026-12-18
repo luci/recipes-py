@@ -67,6 +67,10 @@ class TestGit(test_env.RecipeEngineUnitTest):
       fetch.__name__ + '.GitBackend._lock',
       return_value=contextlib.nullcontext(),
     ).start()
+    self.is_shallow = mock.patch(
+      fetch.__name__ + '.GitBackend._is_shallow',
+      return_value=False,
+    ).start()
     self.addCleanup(mock.patch.stopall)
 
   def assertMultiDone(self, mocked_call: Callable[[], Any]) -> None:
@@ -150,6 +154,33 @@ class TestGit(test_env.RecipeEngineUnitTest):
   def g_ls_remote(self) -> Callable[..., str]:
     return self.g(['-C', 'dir', 'ls-remote', 'repo', 'ref'], 'a' * 40 + '\tref')
 
+  def g_has_rev(
+    self,
+    dirname: str = 'dir',
+    commit: str = 'a' * 40,
+    exists: bool = True,
+  ) -> Callable[..., str]:
+    result: str | Exception = '' if exists else CPE(1, 'nope')
+    return self.g(
+      ['-C', dirname, 'cat-file', '-e', commit + '^{commit}'], result
+    )
+
+  def g_unshallow(
+    self,
+    refspec: str | None = None,
+  ) -> Callable[..., str]:
+    args = ['-C', 'dir', 'fetch', '--unshallow', 'repo']
+    if refspec is not None:
+      args.append(refspec)
+    call = self.g(args)
+
+    def _inner(*real_args: str) -> str:
+      ret = call(*real_args)
+      self.is_shallow.return_value = False
+      return ret
+
+    return _inner
+
   @mock.patch('os.path.isdir')
   @mock.patch(fetch.__name__ + '.GitBackend._execute')
   def test_fresh_clone(
@@ -159,18 +190,10 @@ class TestGit(test_env.RecipeEngineUnitTest):
   ) -> None:
     isdir.return_value = False
     git.side_effect = multi(
-      *(
-        [
-          self.g(['init', 'dir']),
-        ]
-        + self.g_metadata_calls()
-        + [
-          self.g(
-            ['-C', 'dir', 'diff', '--quiet', 'a' * 40], CPE(1, 'bad stuff')
-          ),
-          self.g(['-C', 'dir', 'reset', '-q', '--hard', 'a' * 40]),
-        ]
-      )
+      self.g(['init', 'dir']),
+      self.g_has_rev(),
+      self.g(['-C', 'dir', 'diff', '--quiet', 'a' * 40], CPE(1, 'bad stuff')),
+      self.g(['-C', 'dir', 'reset', '-q', '--hard', 'a' * 40]),
     )
 
     fetch.GitBackend('dir', 'repo').checkout('ref', 'a' * 40)
@@ -186,18 +209,10 @@ class TestGit(test_env.RecipeEngineUnitTest):
   ) -> None:
     isdir.return_value = True
     git.side_effect = multi(
-      *(
-        [
-          self.g_ls_remote(),
-        ]
-        + self.g_metadata_calls()
-        + [
-          self.g(
-            ['-C', 'dir', 'diff', '--quiet', 'a' * 40], CPE(1, 'bad stuff')
-          ),
-          self.g(['-C', 'dir', 'reset', '-q', '--hard', 'a' * 40]),
-        ]
-      )
+      self.g_ls_remote(),
+      self.g_has_rev(),
+      self.g(['-C', 'dir', 'diff', '--quiet', 'a' * 40], CPE(1, 'bad stuff')),
+      self.g(['-C', 'dir', 'reset', '-q', '--hard', 'a' * 40]),
     )
 
     fetch.GitBackend('dir', 'repo').checkout('ref')
@@ -218,12 +233,8 @@ class TestGit(test_env.RecipeEngineUnitTest):
   ) -> None:
     isdir.return_value = True
     git.side_effect = multi(
-      *(
-        self.g_metadata_calls()
-        + [
-          self.g(['-C', 'dir', 'diff', '--quiet', 'a' * 40]),
-        ]
-      )
+      self.g_has_rev(),
+      self.g(['-C', 'dir', 'diff', '--quiet', 'a' * 40]),
     )
 
     fetch.GitBackend('dir', 'repo').checkout('ref', 'a' * 40)
@@ -256,26 +267,209 @@ class TestGit(test_env.RecipeEngineUnitTest):
 
   @mock.patch('os.path.isdir')
   @mock.patch(fetch.__name__ + '.GitBackend._execute')
-  def test_rev_parse_fail(
+  def test_checkout_shallow_fetch(
     self,
     git: mock.MagicMock,
     isdir: mock.MagicMock,
   ) -> None:
     isdir.return_value = True
     git.side_effect = multi(
-      *(
-        self.g(
-          ['-C', 'dir', 'show', '-s', '--format=%aE%n%ct%n%B', 'a' * 40],
-          CPE(1, 'nope'),
-        ),
-        self.g(['-C', 'dir', 'fetch', 'repo', 'ref']),
-        self.g(['-C', 'dir', 'diff', '--quiet', 'a' * 40], CPE(1, 'bad stuff')),
-        self.g(['-C', 'dir', 'reset', '-q', '--hard', 'a' * 40]),
-      )
+      self.g_has_rev(exists=False),
+      self.g(['-C', 'dir', 'fetch', '--depth=1', 'repo', 'a' * 40]),
+      self.g(['-C', 'dir', 'diff', '--quiet', 'a' * 40], CPE(1, 'bad stuff')),
+      self.g(['-C', 'dir', 'reset', '-q', '--hard', 'a' * 40]),
     )
 
     fetch.GitBackend('dir', 'repo').checkout('ref', 'a' * 40)
 
+    self.assertMultiDone(git)
+
+  @mock.patch('os.path.isdir')
+  @mock.patch(fetch.__name__ + '.GitBackend._execute')
+  def test_checkout_shallow_fetch_fallback(
+    self,
+    git: mock.MagicMock,
+    isdir: mock.MagicMock,
+  ) -> None:
+    isdir.return_value = True
+    git.side_effect = multi(
+      self.g_has_rev(exists=False),
+      self.g(
+        ['-C', 'dir', 'fetch', '--depth=1', 'repo', 'a' * 40],
+        CPE(1, 'shallow not supported'),
+      ),
+      self.g(['-C', 'dir', 'fetch', 'repo', 'ref']),
+      self.g(['-C', 'dir', 'diff', '--quiet', 'a' * 40], CPE(1, 'bad stuff')),
+      self.g(['-C', 'dir', 'reset', '-q', '--hard', 'a' * 40]),
+    )
+
+    fetch.GitBackend('dir', 'repo').checkout('ref', 'a' * 40)
+
+    self.assertMultiDone(git)
+
+  @mock.patch('os.path.isdir', return_value=True)
+  @mock.patch(fetch.__name__ + '.GitBackend._execute')
+  def test_fetch_unshallows(
+    self,
+    git: mock.MagicMock,
+    _isdir: mock.MagicMock,
+  ) -> None:
+    self.is_shallow.return_value = True
+    cache = {'a' * 40: mock.MagicMock()}
+    fetch.Backend._GIT_METADATA_CACHE['repo'] = cache
+    git.side_effect = multi(
+      self.g_unshallow('ref'),
+    )
+
+    fetch.GitBackend('dir', 'repo').fetch('ref')
+
+    self.assertMultiDone(git)
+    self.assertEqual(cache, {})
+    self.assertIs(fetch.Backend._GIT_METADATA_CACHE['repo'], cache)
+
+  @mock.patch('os.path.isdir', return_value=True)
+  @mock.patch(fetch.__name__ + '.GitBackend._execute')
+  def test_fetch_non_shallow_resolved_preserves_cache(
+    self,
+    git: mock.MagicMock,
+    _isdir: mock.MagicMock,
+  ) -> None:
+    entry = mock.MagicMock()
+    cache = {'b' * 40: entry}
+    fetch.Backend._GIT_METADATA_CACHE['repo'] = cache
+    git.side_effect = multi(
+      self.g(['-C', 'dir', 'fetch', 'repo']),
+    )
+
+    fetch.GitBackend('dir', 'repo').fetch('a' * 40)
+
+    self.assertMultiDone(git)
+    self.assertEqual(cache, {'b' * 40: entry})
+    self.assertIs(fetch.Backend._GIT_METADATA_CACHE['repo'], cache)
+
+  @mock.patch('os.path.isdir', return_value=True)
+  @mock.patch(fetch.__name__ + '.GitBackend._execute')
+  def test_fetch_unshallow_error_preserves_cache(
+    self,
+    git: mock.MagicMock,
+    _isdir: mock.MagicMock,
+  ) -> None:
+    self.is_shallow.return_value = True
+    entry = mock.MagicMock()
+    cache = {'a' * 40: entry}
+    fetch.Backend._GIT_METADATA_CACHE['repo'] = cache
+    git.side_effect = multi(
+      self.g(
+        ['-C', 'dir', 'fetch', '--unshallow', 'repo', 'ref'],
+        CPE(1, 'network error'),
+      ),
+    )
+
+    with self.assertRaises(exceptions.GitFetchError):
+      fetch.GitBackend('dir', 'repo').fetch('ref')
+
+    self.assertMultiDone(git)
+    self.assertEqual(cache, {'a' * 40: entry})
+    self.assertIs(fetch.Backend._GIT_METADATA_CACHE['repo'], cache)
+
+  @mock.patch('os.path.isdir', return_value=True)
+  @mock.patch(fetch.__name__ + '.GitBackend._execute')
+  def test_updates_unshallows(
+    self,
+    git: mock.MagicMock,
+    _isdir: mock.MagicMock,
+  ) -> None:
+    self.is_shallow.return_value = True
+    rev1 = '1' * 40
+    rev2 = 'a' * 40
+    git.side_effect = multi(
+      *(
+        [
+          self.g_ls_remote(),
+          self.g_unshallow('ref'),
+          self.g(
+            [
+              '-C',
+              'dir',
+              'rev-list',
+              '--reverse',
+              '--topo-order',
+              '%s..%s' % (rev1, rev2),
+            ],
+            rev2 + '\n',
+          ),
+        ]
+        + self.g_metadata_calls(commit=rev2)
+      )
+    )
+
+    result = fetch.GitBackend('dir', 'repo').updates('ref', rev1)
+
+    self.assertEqual(len(result), 1)
+    self.assertEqual(result[0].revision, rev2)
+    self.assertMultiDone(git)
+
+  @mock.patch('os.path.isdir', return_value=True)
+  @mock.patch(fetch.__name__ + '.GitBackend._execute')
+  def test_commit_metadata_unshallows(
+    self,
+    git: mock.MagicMock,
+    _isdir: mock.MagicMock,
+  ) -> None:
+    self.is_shallow.return_value = True
+    fetch.Backend._GIT_METADATA_CACHE['repo'] = {'b' * 40: mock.MagicMock()}
+    git.side_effect = multi(
+      *([self.g_unshallow('a' * 40)] + self.g_metadata_calls())
+    )
+
+    backend = fetch.GitBackend('dir', 'repo')
+    result = backend.commit_metadata('a' * 40)
+    cached = backend.commit_metadata('a' * 40)
+
+    self.assertEqual(result.revision, 'a' * 40)
+    self.assertEqual(cached, result)
+    self.assertEqual(set(fetch.Backend._GIT_METADATA_CACHE['repo']), {'a' * 40})
+    self.assertMultiDone(git)
+
+  @mock.patch('os.path.isdir', return_value=True)
+  @mock.patch(fetch.__name__ + '.GitBackend._execute')
+  def test_commit_metadata_unshallows_fallback(
+    self,
+    git: mock.MagicMock,
+    _isdir: mock.MagicMock,
+  ) -> None:
+    self.is_shallow.return_value = True
+    git.side_effect = multi(
+      *(
+        [
+          self.g(
+            ['-C', 'dir', 'fetch', '--unshallow', 'repo', 'a' * 40],
+            CPE(1, 'raw sha not allowed'),
+          ),
+          self.g_unshallow(),
+        ]
+        + self.g_metadata_calls()
+      )
+    )
+
+    result = fetch.GitBackend('dir', 'repo').commit_metadata('a' * 40)
+
+    self.assertEqual(result.revision, 'a' * 40)
+    self.assertMultiDone(git)
+
+  @mock.patch('os.path.isdir', return_value=True)
+  @mock.patch(fetch.__name__ + '.GitBackend._execute')
+  def test_commit_metadata_shallow_no_repo_url(
+    self,
+    git: mock.MagicMock,
+    _isdir: mock.MagicMock,
+  ) -> None:
+    self.is_shallow.return_value = True
+    git.side_effect = multi(*self.g_metadata_calls())
+
+    result = fetch.GitBackend('dir', None).commit_metadata('a' * 40)
+
+    self.assertEqual(result.revision, 'a' * 40)
     self.assertMultiDone(git)
 
   @mock.patch('os.path.isdir')
@@ -820,6 +1014,205 @@ with lock_fn({waiter_dir!r}):
     self.assertEqual(locked_paths, [expected_engine_path])
     self.assertFalse(is_locked)
     self.assertGreater(len(git_calls), 0)
+
+
+class TestGitShallowIntegration(test_env.RecipeEngineUnitTest):
+  def setUp(self) -> None:
+    super().setUp()
+    fetch.Backend._GIT_METADATA_CACHE = {}
+
+  def _git(self, repo: str, *args: str) -> str:
+    return subprocess.check_output(
+      ['git', '-C', repo, *args], text=True
+    ).strip()
+
+  def _commit(self, repo: str, msg: str) -> str:
+    self._git(repo, 'add', '.')
+    self._git(repo, 'commit', '-q', '-m', msg)
+    return self._git(repo, 'rev-parse', 'HEAD')
+
+  def _make_upstream_with_recipe_commit(self) -> tuple[str, str, str, str]:
+    tmp = self.tempdir()
+    upstream = os.path.join(tmp, 'upstream')
+    client = os.path.join(tmp, 'client')
+    subprocess.check_call(['git', 'init', '-q', '-b', 'main', upstream])
+    self._git(upstream, 'config', 'user.email', 'test@example.com')
+    self._git(upstream, 'config', 'user.name', 'Test User')
+    self._git(upstream, 'config', 'uploadpack.allowAnySHA1InWant', 'true')
+
+    cfg_path = os.path.join(upstream, IRC)
+    os.makedirs(os.path.dirname(cfg_path))
+    with open(cfg_path, 'w', encoding='utf-8') as f:
+      json.dump(
+        {'api_version': 2, 'repo_name': 'dep', 'recipes_path': 'recipes'},
+        f,
+      )
+    rev1 = self._commit(upstream, 'c1')
+
+    # Touch a file inside recipes_path so rev2 IS a roll candidate. Without
+    # unshallowing, rev2 is a shallow boundary commit (parentless), so
+    # `git diff-tree` without `--root` outputs nothing and roll_candidate would
+    # erroneously be False.
+    os.makedirs(os.path.join(upstream, 'recipes'))
+    with open(
+      os.path.join(upstream, 'recipes', 'foo.py'), 'w', encoding='utf-8'
+    ) as f:
+      f.write('# hello\n')
+    rev2 = self._commit(upstream, 'c2')
+    return upstream, client, rev1, rev2
+
+  def test_shallow_checkout_and_unshallow_updates(self) -> None:
+    upstream, client, rev1, rev2 = self._make_upstream_with_recipe_commit()
+    with open(
+      os.path.join(upstream, 'recipes', 'foo.py'), 'w', encoding='utf-8'
+    ) as f:
+      f.write('# hello again\n')
+    rev3 = self._commit(upstream, 'c3')
+
+    backend = fetch.GitBackend(client, 'file://' + upstream)
+    backend.checkout('refs/heads/main', rev1)
+    self.assertTrue(os.path.isfile(os.path.join(client, '.git', 'shallow')))
+
+    # Switching the existing shallow checkout to rev3 stays shallow and puts
+    # the remote tip rev3 locally without rev2, so updates() must unshallow via
+    # `self._is_shallow()` even though `self._has_rev(rev3)` is True.
+    backend.checkout('refs/heads/main', rev3)
+    self.assertTrue(os.path.isfile(os.path.join(client, '.git', 'shallow')))
+
+    updates = backend.updates('refs/heads/main', rev1)
+    self.assertFalse(os.path.isfile(os.path.join(client, '.git', 'shallow')))
+    self.assertEqual([u.revision for u in updates], [rev2, rev3])
+    self.assertTrue(all(u.roll_candidate for u in updates))
+
+  def test_shallow_commit_metadata_unshallows_with_unborn_head(self) -> None:
+    upstream, client, _, rev2 = self._make_upstream_with_recipe_commit()
+
+    # Point remote HEAD to a nonexistent branch to exercise unborn HEAD.
+    self._git(upstream, 'symbolic-ref', 'HEAD', 'refs/heads/unborn')
+
+    repo_url = 'file://' + upstream
+    backend = fetch.GitBackend(client, repo_url)
+    backend.checkout('refs/heads/main', rev2)
+    self.assertTrue(os.path.isfile(os.path.join(client, '.git', 'shallow')))
+
+    meta = backend.commit_metadata(rev2)
+    self.assertFalse(os.path.isfile(os.path.join(client, '.git', 'shallow')))
+    self.assertEqual(meta.revision, rev2)
+    self.assertTrue(meta.roll_candidate)
+    self.assertIn(rev2, fetch.Backend._GIT_METADATA_CACHE[repo_url])
+
+
+class TestCheckoutEngine(test_env.RecipeEngineUnitTest):
+  _URL = 'https://example.googlesource.com/recipes-py'
+
+  def _write_cfg(self, repo_root: str, revision: str) -> str:
+    cfg_path = os.path.join(repo_root, IRC)
+    os.makedirs(os.path.dirname(cfg_path), exist_ok=True)
+    with open(cfg_path, 'w', encoding='utf-8') as f:
+      json.dump(
+        {
+          'api_version': 2,
+          'repo_name': 'main',
+          'deps': {
+            'recipe_engine': {
+              'url': self._URL,
+              'branch': 'refs/heads/main',
+              'revision': revision,
+            }
+          },
+        },
+        f,
+      )
+    return cfg_path
+
+  def _run_checkout_engine(
+    self,
+    revision: str,
+    *,
+    shallow: bool = False,
+    fail_shallow: bool = False,
+    fail_diff: bool = False,
+  ) -> tuple[str, list[list[str]]]:
+    tmp = self.tempdir()
+    cfg_path = self._write_cfg(tmp, revision)
+    engine_path = os.path.join(tmp, '.recipe_deps', 'recipe_engine')
+    if shallow:
+      engine_git_dir = os.path.join(engine_path, '.git')
+      os.makedirs(engine_git_dir)
+      with open(
+        os.path.join(engine_git_dir, 'shallow'), 'w', encoding='utf-8'
+      ) as f:
+        f.write('b' * 40 + '\n')
+
+    calls: list[list[str]] = []
+
+    def fake_git(args: list[str], **_kwargs: object) -> None:
+      calls.append(args)
+      if args[0] == 'rev-parse':
+        raise CPE(1, 'git')
+      if fail_shallow and args[:3] == ['fetch', '--quiet', '--depth=1']:
+        raise CPE(128, 'git')
+      if fail_diff and args[0] == 'diff':
+        raise CPE(1, 'git')
+
+    with mock.patch.object(recipes, '_git_check_call', side_effect=fake_git):
+      recipes.checkout_engine(None, tmp, cfg_path)
+
+    return engine_path, calls
+
+  def test_shallow_fetch_and_clean_qxdf(self) -> None:
+    engine_path, calls = self._run_checkout_engine('a' * 40, fail_diff=True)
+    self.assertEqual(
+      calls,
+      [
+        ['init', engine_path],
+        ['rev-parse', '--verify', 'a' * 40 + '^{commit}'],
+        ['fetch', '--quiet', '--depth=1', self._URL, 'a' * 40],
+        ['diff', '--quiet', 'a' * 40],
+        ['reset', '-q', '--hard', 'a' * 40],
+        ['clean', '-qxdf'],
+      ],
+    )
+
+  def test_fallback_unshallows_when_shallow(self) -> None:
+    engine_path, calls = self._run_checkout_engine(
+      'a' * 40, shallow=True, fail_shallow=True
+    )
+    self.assertEqual(
+      calls,
+      [
+        ['init', engine_path],
+        ['rev-parse', '--verify', 'a' * 40 + '^{commit}'],
+        ['fetch', '--quiet', '--depth=1', self._URL, 'a' * 40],
+        ['fetch', '--quiet', '--unshallow', self._URL, 'refs/heads/main'],
+        ['diff', '--quiet', 'a' * 40],
+      ],
+    )
+
+  def test_fallback_non_shallow_omits_unshallow(self) -> None:
+    engine_path, calls = self._run_checkout_engine('a' * 40, fail_shallow=True)
+    self.assertEqual(
+      calls,
+      [
+        ['init', engine_path],
+        ['rev-parse', '--verify', 'a' * 40 + '^{commit}'],
+        ['fetch', '--quiet', '--depth=1', self._URL, 'a' * 40],
+        ['fetch', '--quiet', self._URL, 'refs/heads/main'],
+        ['diff', '--quiet', 'a' * 40],
+      ],
+    )
+
+  def test_empty_revision_skips_shallow_fetch(self) -> None:
+    engine_path, calls = self._run_checkout_engine('')
+    self.assertEqual(
+      calls,
+      [
+        ['init', engine_path],
+        ['rev-parse', '--verify', '^{commit}'],
+        ['fetch', '--quiet', self._URL, 'refs/heads/main'],
+        ['diff', '--quiet', ''],
+      ],
+    )
 
 
 if __name__ == '__main__':

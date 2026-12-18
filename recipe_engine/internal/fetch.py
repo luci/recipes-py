@@ -378,16 +378,29 @@ class GitBackend(Backend):
       except subprocess.CalledProcessError as e:
         raise exceptions.GitFetchError(False, 'Git "init" failed: %s' % e)
 
+  def _is_shallow(self) -> bool:
+    """Returns True iff the on-disk repo is a shallow clone."""
+    return os.path.isfile(os.path.join(self.checkout_dir, '.git', 'shallow'))
+
   def _has_rev(self, revision: str) -> bool:
     """Returns True iff the on-disk repo has the given revision."""
     self.assert_resolved(revision)
     try:
-      # Use commit_metadata since it's cached and we're likely to call it
-      # shortly after _has_rev anyway.
-      self.commit_metadata(revision)
+      self._git('cat-file', '-e', '%s^{commit}' % revision)
       return True
     except exceptions.GitFetchError:
       return False
+
+  def _fetch_shallow(self, revision: str) -> None:
+    if self.repo_url is None:
+      raise ValueError(
+        'cannot call GitBackend._fetch_shallow without a `repo_url`'
+      )
+    self._ensure_local_repo_exists()
+    self.assert_resolved(revision)
+
+    LOGGER.info('shallow fetching %s @ %s', self.repo_url, revision)
+    self._git('fetch', '--depth=1', self.repo_url, revision)
 
   ### Backend implementations
 
@@ -397,12 +410,26 @@ class GitBackend(Backend):
       raise ValueError('cannot call GitBackend.fetch without a `repo_url`')
     self._ensure_local_repo_exists()
 
-    args = ['fetch', self.repo_url]
-    if not self.is_resolved_revision(refspec):
-      args.append(refspec)
+    was_shallow = self._is_shallow()
+    args = ['fetch']
+    if was_shallow:
+      args.append('--unshallow')
+    args.append(self.repo_url)
 
     LOGGER.info('fetching %s', self.repo_url)
-    self._git(*args)
+    if not self.is_resolved_revision(refspec):
+      self._git(*args, refspec)
+    elif was_shallow:
+      try:
+        self._git(*args, refspec)
+      except exceptions.GitFetchError:
+        self._git(*args)
+    else:
+      self._git(*args)
+
+    if was_shallow:
+      if (cache := Backend._GIT_METADATA_CACHE.get(self.repo_url)) is not None:
+        cache.clear()
 
   @_locked
   def checkout(self, refspec: str, revision: str | None = None) -> None:
@@ -415,7 +442,10 @@ class GitBackend(Backend):
     self._ensure_local_repo_exists()
 
     if not self._has_rev(revision):
-      self.fetch(refspec)
+      try:
+        self._fetch_shallow(revision)
+      except exceptions.GitFetchError:
+        self.fetch(refspec)
 
     # reset touches index.lock which is problematic when multiple processes are
     # accessing the recipes at the same time. To allieviate this, we do a quick
@@ -447,7 +477,7 @@ class GitBackend(Backend):
   @_locked
   def _updates_impl(self, refspec: str, revision: str) -> list[CommitMetadata]:
     other_revision = self._resolve_refspec_impl(refspec)
-    if not self._has_rev(other_revision):
+    if self._is_shallow() or not self._has_rev(other_revision):
       self.fetch(refspec)
     args = [
       'rev-list',
@@ -494,6 +524,8 @@ class GitBackend(Backend):
   @_locked
   def _commit_metadata_impl(self, revision: str) -> CommitMetadata:
     self.assert_resolved(revision)
+    if self._is_shallow() and self.repo_url is not None:
+      self.fetch(revision)
 
     # show
     #   %`author Email`

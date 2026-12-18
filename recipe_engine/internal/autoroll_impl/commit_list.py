@@ -88,13 +88,13 @@ class CommitList:
 
     Returns CommitList
     """
+    # Call updates() before commit_metadata() so a shallow checkout unshallows
+    # once via dep.branch rather than fetching twice.
+    updates = git_backend.updates(dep.branch, dep.revision)
     return CommitList(
       git_backend.repo_url,
       dep.branch,
-      (
-        [git_backend.commit_metadata(dep.revision)]
-        + git_backend.updates(dep.branch, dep.revision)
-      ),
+      [git_backend.commit_metadata(dep.revision)] + updates,
     )
 
   class _Cursor:
