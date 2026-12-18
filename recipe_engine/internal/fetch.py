@@ -5,20 +5,109 @@
 from __future__ import annotations
 
 import collections
+import contextlib
 import errno
+import functools
 import logging
 import os
 import re
 import sys
+from collections.abc import Callable
+from collections.abc import Iterator
+from typing import Concatenate
+from typing import ParamSpec
+from typing import TypeVar
 
+import gevent
+import gevent.lock
 from gevent import subprocess
 
 from . import exceptions
 from . import gitattr_checker
 from . import simple_cfg
 
+if sys.platform == 'win32':
+  import msvcrt
+
+  def _flock(fd: int) -> bool:
+    try:
+      os.lseek(fd, 0, os.SEEK_SET)
+      msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+      return True
+    except OSError as exc:
+      if exc.errno != errno.EACCES:
+        raise
+      return False
+
+  def _funlock(fd: int) -> None:
+    os.lseek(fd, 0, os.SEEK_SET)
+    msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+
+else:
+  import fcntl
+
+  _LOCK_RETRY_ERRNOS = (
+    errno.EAGAIN,
+    getattr(errno, 'EWOULDBLOCK', errno.EAGAIN),
+  )
+
+  def _flock(fd: int) -> bool:
+    try:
+      fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+      return True
+    except OSError as exc:
+      if exc.errno not in _LOCK_RETRY_ERRNOS:
+        raise
+      return False
+
+  def _funlock(fd: int) -> None:
+    fcntl.flock(fd, fcntl.LOCK_UN)
+
 
 LOGGER = logging.getLogger(__name__)
+
+
+@contextlib.contextmanager
+def repo_lock(checkout_dir: str) -> Iterator[None]:
+  """Acquires an exclusive advisory file lock for checkout_dir.
+
+  Uses a sibling `<checkout_dir>.lock` file so the lock exists before `git init`
+  and is not removed by `git clean` inside checkout_dir.
+
+  Must stay in sync with `_repo_lock` in `recipes.py` (especially the
+  `<abspath(path)>.lock` path convention) so standalone `recipes.py` and
+  `GitBackend` serialize `recipe_engine` checkouts.
+  """
+  lock_path = os.path.abspath(checkout_dir) + '.lock'
+  os.makedirs(os.path.dirname(lock_path), exist_ok=True)
+  fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o666)
+  try:
+    if not _flock(fd):
+      LOGGER.warning('Waiting for lock %s', lock_path)
+      gevent.sleep(0.1)
+      while not _flock(fd):
+        gevent.sleep(0.1)
+    try:
+      yield
+    finally:
+      _funlock(fd)
+  finally:
+    os.close(fd)
+
+
+_P = ParamSpec('_P')
+_R = TypeVar('_R')
+
+
+def _locked(
+  fn: Callable[Concatenate[GitBackend, _P], _R],
+) -> Callable[Concatenate[GitBackend, _P], _R]:
+  @functools.wraps(fn)
+  def wrapper(self: GitBackend, *args: _P.args, **kwargs: _P.kwargs) -> _R:
+    with self._lock():
+      return fn(self, *args, **kwargs)
+
+  return wrapper
 
 
 # revision (str): the revision of this commit (i.e. hash)
@@ -197,8 +286,26 @@ class GitBackend(Backend):
   def __init__(self, checkout_dir: str, repo_url: str | None) -> None:
     super().__init__(checkout_dir, repo_url)
     self._did_ensure = False
+    self._rlock = gevent.lock.RLock()
+    self._lock_depth = 0
     self._resolved_refspecs: dict[str, str] = {}
     self._gitattr_checker = gitattr_checker.AttrChecker(self.checkout_dir)
+
+  @contextlib.contextmanager
+  def _lock(self) -> Iterator[None]:
+    if self.repo_url is None:
+      yield
+      return
+    with self._rlock:
+      self._lock_depth += 1
+      try:
+        if self._lock_depth == 1:
+          with repo_lock(self.checkout_dir):
+            yield
+        else:
+          yield
+      finally:
+        self._lock_depth -= 1
 
   def _git(self, *args: str) -> str:
     """Runs a git command.
@@ -284,6 +391,7 @@ class GitBackend(Backend):
 
   ### Backend implementations
 
+  @_locked
   def fetch(self, refspec: str) -> None:
     if self.repo_url is None:
       raise ValueError('cannot call GitBackend.fetch without a `repo_url`')
@@ -296,6 +404,7 @@ class GitBackend(Backend):
     LOGGER.info('fetching %s', self.repo_url)
     self._git(*args)
 
+  @_locked
   def checkout(self, refspec: str, revision: str | None = None) -> None:
     if not revision:
       revision = self.resolve_refspec(refspec)
@@ -314,21 +423,10 @@ class GitBackend(Backend):
     try:
       self._git('diff', '--quiet', revision)
     except exceptions.GitFetchError:
-      # At this point there are two possibilities:
-      #   1) We have multiple processes attempting to manipulate this checkout.
-      #      1a) They're trying to check out the same version (ok)
-      #      2b) They're trying to check out different versions (undefined)
-      #   2) This checkout had a killed manipulation attempt and index.lock is
-      #      stale (we're the only process manipulating it now).
-      #
-      # In 1a and 2, removing the lockfile is correct. In 1b it means that
-      # recipes.cfg is mutating while we're doing the fetch, so this is
-      # definitely undefined-behavior territory.
-      #
-      # To unblock 1a and 2, removing the lockfile should be safe, though it may
-      # result in other errors on Windows.
-      #
-      # In any event, it shouldn't make the situation worse.
+      # Locked recipes.py / GitBackend callers are serialized by repo_lock, so
+      # a leftover index.lock here is either from a killed prior attempt or an
+      # external process not using repo_lock. Removing it unblocks recovery
+      # after a crashed git reset (though it may still fail on Windows).
       index_lock = os.path.join(self.checkout_dir, '.git', 'index.lock')
       try:
         os.remove(index_lock)
@@ -346,6 +444,7 @@ class GitBackend(Backend):
   def ls_files(self, *args: str) -> str:
     return self._git('ls-files', *args)
 
+  @_locked
   def _updates_impl(self, refspec: str, revision: str) -> list[CommitMetadata]:
     other_revision = self._resolve_refspec_impl(refspec)
     if not self._has_rev(other_revision):
@@ -362,6 +461,7 @@ class GitBackend(Backend):
       if bool(rev)
     ]
 
+  @_locked
   def _resolve_refspec_impl(self, refspec: str) -> str:
     self._ensure_local_repo_exists()
     rslt = self._resolved_refspecs.get(refspec)
@@ -391,6 +491,7 @@ class GitBackend(Backend):
         self._resolved_refspecs[refspec] = rslt
     return rslt
 
+  @_locked
   def _commit_metadata_impl(self, revision: str) -> CommitMetadata:
     self.assert_resolved(revision)
 
