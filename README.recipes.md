@@ -5063,7 +5063,7 @@ Allows test-repeatable access to a random UUID.
 
 #### **class [UuidApi](/recipe_modules/uuid/api.py#15)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&mdash; **def [random](/recipe_modules/uuid/api.py#24)(self):**
+&mdash; **def [random](/recipe_modules/uuid/api.py#25)(self):**
 
 Returns a random UUID string.
 ### *recipe_modules* / [version](/recipe_modules/version)

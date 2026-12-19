@@ -18,6 +18,7 @@ class UuidApi(recipe_api.RecipeApi):
     self._fake_time: int | None = None
     self._fake_step: int | None = None
     if self._test_data.enabled:
+      assert isinstance(self._test_data, recipe_api.ModuleTestData)
       self._fake_uuid = self._test_data.get('seed', 4916)
       self._fake_step = self._test_data.get('step', 3)
 
