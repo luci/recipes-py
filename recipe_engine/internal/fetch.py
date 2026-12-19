@@ -462,7 +462,7 @@ class GitBackend(Backend):
         os.remove(index_lock)
       except OSError as exc:
         if exc.errno != errno.ENOENT:
-          LOGGER.warn(
+          LOGGER.warning(
             'failed to remove %r, reset will fail: %s', index_lock, exc
           )
       self._git('reset', '-q', '--hard', revision)

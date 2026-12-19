@@ -48,10 +48,10 @@ def _branch_converter(ref: T) -> T | str:
   if ref == 'HEAD':  # This is special, and is used in tests.
     return ref
   conv = 'refs/heads/' + ref
-  LOG.warn('DEPRECATED: Non-absolute git branch in recipes.cfg: %r', ref)
-  LOG.warn('  Converting to %r.', conv)
-  LOG.warn('  Change `recipes.cfg` to have this value to remove warning.')
-  LOG.warn('  This warning will become a hard error in the future.')
+  LOG.warning('DEPRECATED: Non-absolute git branch in recipes.cfg: %r', ref)
+  LOG.warning('  Converting to %r.', conv)
+  LOG.warning('  Change `recipes.cfg` to have this value to remove warning.')
+  LOG.warning('  This warning will become a hard error in the future.')
   return conv
 
 

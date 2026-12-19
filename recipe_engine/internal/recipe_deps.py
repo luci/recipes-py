@@ -498,7 +498,7 @@ class RecipeRepo:
     if not os.path.exists(ret.modules_dir):
       LOG.info('ignoring %r: does not exist', ret.modules_dir)
     elif not os.path.isdir(ret.modules_dir):
-      LOG.warn('ignoring %r: not a directory', ret.modules_dir)
+      LOG.warning('ignoring %r: not a directory', ret.modules_dir)
     else:
       for entry_name in os.listdir(ret.modules_dir):
         possible_mod_path = os.path.join(ret.modules_dir, entry_name)
@@ -517,7 +517,7 @@ class RecipeRepo:
             if entry.name == '__pycache__':
               continue
 
-            LOG.warn('ignoring %r: missing __init__.py', possible_mod_path)
+            LOG.warning('ignoring %r: missing __init__.py', possible_mod_path)
             break
 
     for recipe_name in _scan_recipe_directory(ret.recipes_dir):

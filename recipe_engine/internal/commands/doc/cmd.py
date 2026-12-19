@@ -73,9 +73,9 @@ def _grab_ast(
     with open(abspath, 'rb') as f:
       return ast.parse(f.read(), relpath)
   except SyntaxError as ex:
-    LOGGER.warn('skipping %s: bad syntax: %s', _to_posix(relpath), ex)
+    LOGGER.warning('skipping %s: bad syntax: %s', _to_posix(relpath), ex)
   except OSError as ex:
-    LOGGER.warn('skipping %s: %s', _to_posix(relpath), ex)
+    LOGGER.warning('skipping %s: %s', _to_posix(relpath), ex)
   return None
 
 

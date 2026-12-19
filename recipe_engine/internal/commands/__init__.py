@@ -106,7 +106,7 @@ def _check_recipes_cfg_consistency(
         # They match, it's all good.
         continue
 
-      LOG.warn(
+      LOG.warning(
         'recipes.cfg depends on %r @ %s, but %r depends on version %s.',
         req_repo_name,
         actual_spec.revision,
