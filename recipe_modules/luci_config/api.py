@@ -11,6 +11,7 @@ from RECIPE_MODULES.recipe_engine import luci_config
 import base64  # noqa: F401
 from typing import TypeVar
 
+from google.protobuf import message
 from google.protobuf import text_format as textpb
 from PB.go.chromium.org.luci.buildbucket.proto import project_config as bb_pb2
 from PB.go.chromium.org.luci.cv.api.config.v2 import config as cv_config_pb2
@@ -91,12 +92,12 @@ class LuciConfigApi(recipe_api.RecipeApi):
       ).decode()
       return self._config_cache[key]
 
-  MessageType = TypeVar('MessageType')
+  MessageType = TypeVar('MessageType', bound=message.Message)
 
   def fetch_config(
     self,
     config_name: str,
-    message_type: MessageType,
+    message_type: type[MessageType],
     project: str | None = None,
     local_dir: config_types.Path | None = None,
     allow_unknown_fields: bool = False,
