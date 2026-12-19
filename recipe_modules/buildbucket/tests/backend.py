@@ -50,6 +50,7 @@ def RunSteps(api: DEPS) -> None:
     api.buildbucket.backend_task_id_from_build(api.buildbucket.build), "1"
   )
   bot_dims = api.buildbucket.swarming_bot_dimensions
+  assert bot_dims is not None
   api.assertions.assertEqual(bot_dims[0].key, "os")
   api.assertions.assertEqual(bot_dims[0].value, "mac")
   api.assertions.assertEqual(bot_dims[1].key, "key1")
@@ -58,12 +59,11 @@ def RunSteps(api: DEPS) -> None:
   api.assertions.assertEqual(bot_dims[2].value, "value2")
   api.assertions.assertEqual(bot_dims[3].key, "key2")
   api.assertions.assertEqual(bot_dims[3].value, "value3")
-  api.assertions.assertEqual(
-    api.buildbucket.swarming_bot_dimensions_from_build(api.buildbucket.build)[
-      0
-    ].key,
-    "os",
+  bot_dims_from_build = api.buildbucket.swarming_bot_dimensions_from_build(
+    api.buildbucket.build
   )
+  assert bot_dims_from_build is not None
+  api.assertions.assertEqual(bot_dims_from_build[0].key, "os")
 
   if api.properties.get('update_backend_config'):
     api.assertions.assertEqual(api.buildbucket.swarming_parent_run_id, "new")

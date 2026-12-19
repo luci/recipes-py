@@ -71,7 +71,7 @@ def RunSteps(api: DEPS) -> None:
 
   api.buildbucket.run(
     [req],
-    raise_if_unsuccessful=api.properties.get('raise_failed_status'),
+    raise_if_unsuccessful=api.properties.get('raise_failed_status', False),
     timeout=5000,
   )
 

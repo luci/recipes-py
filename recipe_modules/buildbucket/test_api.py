@@ -142,6 +142,7 @@ class BuildbucketTestApi(recipe_test_api.RecipeTestApi):
       ),
       created_by=created_by,
       create_time=timestamp_pb2.Timestamp(seconds=1527292217),
+      status=status or None,
       input=build_pb2.Build.Input(
         gitiles_commit=common_pb2.GitilesCommit(
           host=gitiles_host,
@@ -159,9 +160,6 @@ class BuildbucketTestApi(recipe_test_api.RecipeTestApi):
       build.execution_timeout.FromSeconds(execution_timeout)
 
     self._set_time(build.start_time, start_time)
-
-    if status:
-      build.status = common_pb2.Status.Value(status)
 
     if summary_markdown:
       build.summary_markdown = summary_markdown
@@ -274,7 +272,8 @@ class BuildbucketTestApi(recipe_test_api.RecipeTestApi):
       ),
       created_by=created_by,
       create_time=timestamp_pb2.Timestamp(seconds=1527292217),
-      critical=common_pb2.Trinary.Value(critical),
+      critical=critical,
+      status=status or None,
       input=build_pb2.Build.Input(
         gerrit_changes=gerrit_changes,
         experiments=experiments,
@@ -295,9 +294,6 @@ class BuildbucketTestApi(recipe_test_api.RecipeTestApi):
       c.project = git_project
       c.ref = git_ref
       c.id = revision
-
-    if status:
-      build.status = common_pb2.Status.Value(status)
 
     if summary_markdown:
       build.summary_markdown = summary_markdown
@@ -368,7 +364,7 @@ class BuildbucketTestApi(recipe_test_api.RecipeTestApi):
     builder: str = 'builder-backend',
     build_id: int = 8945511751514863184,
     tags: Sequence[common_pb2.StringPair] | None = None,
-    status: int | str | None = None,
+    status: common_pb2.Status | str | None = None,
     task: task_pb2.Task | None = None,
     task_dimensions: Sequence[common_pb2.RequestedDimension] | None = None,
     backend_hostname: str | None = None,
@@ -412,7 +408,7 @@ class BuildbucketTestApi(recipe_test_api.RecipeTestApi):
     builder: str = 'builder-backend',
     build_id: int = 8945511751514863184,
     tags: Sequence[common_pb2.StringPair] | None = None,
-    status: int | str | None = None,
+    status: common_pb2.Status | str | None = None,
     task: task_pb2.Task | None = None,
     task_dimensions: Sequence[common_pb2.RequestedDimension] | None = None,
     backend_hostname: str | None = None,
@@ -447,7 +443,7 @@ class BuildbucketTestApi(recipe_test_api.RecipeTestApi):
     builder: str = 'builder-backend',
     build_id: int = 8945511751514863184,
     tags: Sequence[common_pb2.StringPair] | None = None,
-    status: int | str | None = None,
+    status: common_pb2.Status | str | None = None,
     priority: int | None = None,
     task_dimensions: Sequence[common_pb2.RequestedDimension] | None = None,
     hostname: str | None = None,
@@ -481,7 +477,7 @@ class BuildbucketTestApi(recipe_test_api.RecipeTestApi):
     builder: str = 'builder-backend',
     build_id: int = 8945511751514863184,
     tags: Sequence[common_pb2.StringPair] | None = None,
-    status: int | str | None = None,
+    status: common_pb2.Status | str | None = None,
     priority: int | None = None,
     task_dimensions: Sequence[common_pb2.RequestedDimension] | None = None,
     hostname: str | None = None,
@@ -596,11 +592,10 @@ class BuildbucketTestApi(recipe_test_api.RecipeTestApi):
       'bot_dimensions'
     )
     for k, v in bot_dims.items():
+      assert isinstance(v, struct_pb2.ListValue)
       updated_dims[k] = list(v)
     for k, v in new_dims.items():
-      if not isinstance(v, list):
-        new_dims[k] = [v]
-    updated_dims.update(new_dims)
+      updated_dims[k] = [v] if isinstance(v, str) else list(v)
     build.infra.backend.task.details.update({"bot_dimensions": updated_dims})
     return build
 

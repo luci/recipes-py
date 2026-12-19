@@ -9,24 +9,37 @@ https://godoc.org/go.chromium.org/luci/buildbucket/client/cmd/buildbucket
 """
 
 from __future__ import annotations
-from typing import TypeVar
+
 from PB.go.chromium.org.luci.buildbucket.proto import (
   builder_common as builder_common_pb,
 )
 
 from RECIPE_MODULES.recipe_engine import buildbucket
 
-from collections.abc import Mapping, Sequence, Set
+from collections.abc import (
+  Callable,
+  Collection,
+  Generator,
+  Mapping,
+  Sequence,
+)
 import contextlib
 import enum
 import json
-from typing import Any, Callable, Generator
+from typing import Any, TypeVar
 import urllib.parse
 
 from google import protobuf
 from google.protobuf import field_mask_pb2
 from google.protobuf import json_format
-from recipe_engine import config_types, engine_types, recipe_api
+from google.protobuf import struct_pb2
+from recipe_engine import (
+  config_types,
+  engine_types,
+  recipe_api,
+  recipe_test_api,
+  step_data,
+)
 from PB.go.chromium.org.luci.buildbucket.proto import (
   build as build_pb2,
   builds_service as builds_service_pb2,
@@ -92,7 +105,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
     self._build = build_pb2.Build()
     if props.HasField('build'):
       self._build = props.build
-      self._bucket_v1 = 'luci.%s.%s' % (
+      self._bucket_v1: str | None = 'luci.%s.%s' % (
         self._build.builder.project,
         self._build.builder.bucket,
       )
@@ -353,7 +366,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
   # RPCs.
 
   def _make_field_mask(
-    self, paths: Set[str] = DEFAULT_FIELDS, path_prefix: str = ''
+    self, paths: Collection[str] = DEFAULT_FIELDS, path_prefix: str = ''
   ) -> field_mask_pb2.FieldMask:
     """Returns a FieldMask message to use in requests."""
     paths = set(paths)
@@ -404,8 +417,8 @@ class BuildbucketApi(recipe_api.RecipeApi):
     builder: str,
     project: str | Inherit = INHERIT,
     bucket: str | Inherit = INHERIT,
-    properties: Mapping[str, Any] = None,
-    experimental: bool | common_pb2.Trinary | Inherit = INHERIT,
+    properties: Mapping[str, Any] | None = None,
+    experimental: common_pb2.Trinary | Inherit = INHERIT,
     experiments: Mapping[str, bool] | None = None,
     gitiles_commit: common_pb2.GitilesCommit | Inherit = INHERIT,
     gerrit_changes: Sequence[common_pb2.GerritChange] | Inherit = INHERIT,
@@ -416,7 +429,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
     priority: int | None | Inherit = INHERIT,
     critical: bool | common_pb2.Trinary | Inherit = INHERIT,
     exe_cipd_version: str | Inherit | None = None,
-    fields: Set[str] = DEFAULT_FIELDS,
+    fields: Collection[str] = DEFAULT_FIELDS,
     can_outlive_parent: bool | None = None,
     as_shadow_if_parent_is_led: bool = False,
     led_inherit_parent: bool = False,
@@ -533,7 +546,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
     _T = TypeVar('_T')
 
     def if_inherit(value: _T | Inherit, parent_value: _T) -> _T:
-      if value is self.INHERIT:
+      if value is Inherit.INHERIT:
         return parent_value
       return value
 
@@ -584,12 +597,12 @@ class BuildbucketApi(recipe_api.RecipeApi):
     # The Buildbucket server rejects requests that have the `gitiles_commit`
     # field populated, but with all empty sub-fields. So only populate it if
     # the parent build has the field.
-    gitiles_commit = if_inherit(
+    commit = if_inherit(
       gitiles_commit,
       b.input.gitiles_commit if b.input.HasField('gitiles_commit') else None,
     )
-    if gitiles_commit:
-      copy_msg(gitiles_commit, req.gitiles_commit)
+    if commit:
+      copy_msg(commit, req.gitiles_commit)
 
     for c in if_inherit(gerrit_changes, b.input.gerrit_changes):
       copy_msg(c, req.gerrit_changes.add())
@@ -687,7 +700,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
 
     test_res = builds_service_pb2.BatchResponse()
     for r in schedule_build_requests:
-      build_args = {
+      build_args: dict[str, Any] = {
         'id': self._next_test_build_id,
         'builder': r.builder,
       }
@@ -748,7 +761,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
 
   def _report_build_maybe(
     self,
-    step_result: step_data.StepData,  # noqa: F821
+    step_result: step_data.StepData,
     build: build_pb2.Build,
     url_title_fn: UrlTitleFunction | None = None,
   ) -> None:
@@ -799,9 +812,9 @@ class BuildbucketApi(recipe_api.RecipeApi):
     url_title_fn: UrlTitleFunction | None = None,
     report_build: bool = True,
     step_name: str | None = None,
-    fields: Set[str] = DEFAULT_FIELDS,
+    fields: Collection[str] = DEFAULT_FIELDS,
     timeout: int | None = None,
-    test_data: Callable[[], Sequence[build_pb2.Build]] | None = None,
+    test_data: Sequence[build_pb2.Build] | None = None,
   ) -> list[build_pb2.Build]:
     """Searches builds with one predicate.
 
@@ -876,9 +889,9 @@ class BuildbucketApi(recipe_api.RecipeApi):
     url_title_fn: UrlTitleFunction | None = None,
     report_build: bool = True,
     step_name: str | None = None,
-    fields: Set[str] = DEFAULT_FIELDS,
+    fields: Collection[str] = DEFAULT_FIELDS,
     timeout: int | None = None,
-    test_data: Callable[[], Sequence[build_pb2.Build]] | None = None,
+    test_data: Sequence[build_pb2.Build] | None = None,
   ) -> list[build_pb2.Build]:
     """Searches for builds with multiple predicates.
 
@@ -921,7 +934,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
     assert all(
       isinstance(p, builds_service_pb2.BuildPredicate) for p in predicate
     )
-    assert isinstance(limit, (type(None), int))
+    assert limit is None or isinstance(limit, int)
     assert limit is None or limit >= 0
 
     limit = limit or 1000
@@ -1025,9 +1038,9 @@ class BuildbucketApi(recipe_api.RecipeApi):
     build_ids: Sequence[int | str],
     url_title_fn: UrlTitleFunction | None = None,
     step_name: str | None = None,
-    fields: Set[str] = DEFAULT_FIELDS,
+    fields: Collection[str] = DEFAULT_FIELDS,
     test_data: Sequence[build_pb2.Build] | None = None,
-  ) -> tuple[step_data.StepData, dict[int, build_pb2.Build]]:  # noqa: F821
+  ) -> dict[int, build_pb2.Build]:
     """Gets multiple builds.
 
     Args:
@@ -1050,9 +1063,9 @@ class BuildbucketApi(recipe_api.RecipeApi):
     build_ids: Sequence[int | str],
     url_title_fn: UrlTitleFunction | None,
     step_name: str | None,
-    fields: Set[str],
+    fields: Collection[str],
     test_data: Sequence[build_pb2.Build] | None = None,
-  ) -> tuple[step_data.StepData, dict[int, build_pb2.Build]]:  # noqa: F821
+  ) -> tuple[step_data.StepData, dict[int, build_pb2.Build]]:
     """Implements get_multi, but also returns StepData."""
     batch_req = builds_service_pb2.BatchRequest(
       requests=[
@@ -1089,12 +1102,12 @@ class BuildbucketApi(recipe_api.RecipeApi):
 
   def get(
     self,
-    build_id: int | str,
+    build_id: int,
     url_title_fn: UrlTitleFunction | None = None,
     step_name: str | None = None,
-    fields: Set[str] = DEFAULT_FIELDS,
+    fields: Collection[str] = DEFAULT_FIELDS,
     test_data: build_pb2.Build | None = None,
-  ) -> build_pb2.Build | None:
+  ) -> build_pb2.Build:
     """Gets a build.
 
     Args:
@@ -1117,9 +1130,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
     )
     return builds[build_id]
 
-  def collect_build(
-    self, build_id: str, **kwargs: Any
-  ) -> dict[int, build_pb2.Build]:
+  def collect_build(self, build_id: int, **kwargs: Any) -> build_pb2.Build:
     """Shorthand for `collect_builds` below, but for a single build only.
 
     Args:
@@ -1141,7 +1152,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
     raise_if_unsuccessful: bool = False,
     url_title_fn: UrlTitleFunction | None = None,
     mirror_status: bool = False,
-    fields: Set[str] = DEFAULT_FIELDS,
+    fields: Collection[str] = DEFAULT_FIELDS,
     cost: engine_types.ResourceCost | None = None,
     eager: bool = False,
   ) -> dict[int, build_pb2.Build]:
@@ -1177,7 +1188,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
 
     with self.m.step.nest(step_name or 'buildbucket.collect'):
       # Wait for the builds to finish.
-      args = ['-interval', '%ds' % interval]
+      args: list[int | str] = ['-interval', '%ds' % interval]
       if eager:
         args.append('-eager')
       args += build_ids
@@ -1193,8 +1204,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
       # Fetch build details.
       if raise_if_unsuccessful or mirror_status:
         if fields and 'status' not in fields:
-          fields = fields[:]
-          fields.append('status')
+          fields = [*fields, 'status']
       step_res, builds = self._get_multi(
         build_ids, url_title_fn=url_title_fn, step_name='get', fields=fields
       )
@@ -1228,7 +1238,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
     request: builds_service_pb2.BatchRequest,
     test_response: builds_service_pb2.BatchResponse,
     timeout: int | None = None,
-  ) -> tuple[step_data.StepData, builds_service_pb2.BatchResponse, bool]:  # noqa: F821
+  ) -> tuple[step_data.StepData, builds_service_pb2.BatchResponse, bool]:
     """Makes a Builds.Batch request.
 
     Returns (StepData, BatchResponse, has_errors) tuple.
@@ -1293,14 +1303,14 @@ class BuildbucketApi(recipe_api.RecipeApi):
     self,
     subcommand: str,
     step_name: str | None = None,
-    args: Sequence[str] | None = None,
-    stdin: config_types.Path | recipe_api.Placeholder | None = None,
-    stdout: config_types.Path | recipe_api.Placeholder | None = None,
-    step_test_data: Callable[[], recipe_test_api.StepTestData] | None = None,  # noqa: F821
+    args: Sequence[int | str] | None = None,
+    stdin: recipe_api.Placeholder | None = None,
+    stdout: recipe_api.Placeholder | None = None,
+    step_test_data: Callable[[], recipe_test_api.StepTestData] | None = None,
     timeout: int | None = None,
     cost: engine_types.ResourceCost | None = None,
-  ) -> step_data.StepData:  # noqa: F821
-    cmdline = [
+  ) -> step_data.StepData:
+    cmdline: list[int | str] = [
       'bb',
       subcommand,
       '-host',
@@ -1338,7 +1348,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
       raise ValueError('Expected a numeric build ID, got %s' % (build_id,))
 
   @property
-  def bucket_v1(self) -> str:
+  def bucket_v1(self) -> str | None:
     """Returns bucket name in v1 format.
 
     Mostly useful for scheduling new builds using v1 API.
@@ -1365,14 +1375,14 @@ class BuildbucketApi(recipe_api.RecipeApi):
     return self.build.infra.swarming.hostname
 
   @property
-  def backend_task_dimensions(self) -> build_pb2.RequestedDimension:
+  def backend_task_dimensions(self) -> Sequence[common_pb2.RequestedDimension]:
     """Returns the task dimensions used by the task for the build."""
     return self.backend_task_dimensions_from_build()
 
   def backend_task_dimensions_from_build(
     self,
     build: build_pb2.Build | None = None,
-  ) -> build_pb2.RequestedDimension:
+  ) -> Sequence[common_pb2.RequestedDimension]:
     """Returns the task dimensions for the provided build.
     If no build is provided, then self.build will be used.
     """
@@ -1401,14 +1411,14 @@ class BuildbucketApi(recipe_api.RecipeApi):
     return build.infra.backend.task.id.id
 
   @property
-  def swarming_bot_dimensions(self) -> list[common_pb2.StringPair] | None:
+  def swarming_bot_dimensions(self) -> Sequence[common_pb2.StringPair] | None:
     """Returns the swarming bot dimensions for the build."""
     return self.swarming_bot_dimensions_from_build()
 
   def swarming_bot_dimensions_from_build(
     self,
     build: build_pb2.Build | None = None,
-  ) -> list[common_pb2.StringPair] | None:
+  ) -> Sequence[common_pb2.StringPair] | None:
     """Returns the swarming bot dimensions for the provided build.
     If no build is provided, then self.build will be used.
     """
@@ -1425,8 +1435,12 @@ class BuildbucketApi(recipe_api.RecipeApi):
     if "bot_dimensions" not in task_details:
       return None
     bot_dimensions = []
-    for key, vals in task_details['bot_dimensions'].items():
+    raw_dims = task_details['bot_dimensions']
+    assert isinstance(raw_dims, struct_pb2.Struct)
+    for key, vals in raw_dims.items():
+      assert isinstance(vals, struct_pb2.ListValue)
       for v in vals:
+        assert isinstance(v, str)
         bot_dimensions.append(common_pb2.StringPair(key=key, value=v))
     return bot_dimensions
 
@@ -1448,7 +1462,9 @@ class BuildbucketApi(recipe_api.RecipeApi):
     backend_config = self.build.infra.backend.config
     if 'parent_run_id' not in backend_config:
       return None
-    return backend_config['parent_run_id']
+    parent_run_id = backend_config['parent_run_id']
+    assert parent_run_id is None or isinstance(parent_run_id, str)
+    return parent_run_id
 
   @property
   def swarming_priority(self) -> int | None:
@@ -1463,7 +1479,9 @@ class BuildbucketApi(recipe_api.RecipeApi):
     backend_config = self.build.infra.backend.config
     if 'priority' not in backend_config:
       return None
-    return int(backend_config['priority'])
+    priority = backend_config['priority']
+    assert isinstance(priority, (int, float, str))
+    return int(priority)
 
   @property
   def swarming_task_service_account(self) -> str | None:
@@ -1477,15 +1495,19 @@ class BuildbucketApi(recipe_api.RecipeApi):
     backend_config = self.build.infra.backend.config
     if 'service_account' not in backend_config:
       return None
-    return backend_config['service_account']
+    service_account = backend_config['service_account']
+    assert service_account is None or isinstance(service_account, str)
+    return service_account
 
   @property
   def shadowed_bucket(self) -> str:  # pragma: no cover
     for prop, value in self.build.input.properties.items():
       if prop != '$recipe_engine/led':
         continue
+      assert isinstance(value, struct_pb2.Struct)
       for k, v in value.items():
         if k == 'shadowed_bucket':
+          assert isinstance(v, str)
           return v
     return ''
 

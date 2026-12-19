@@ -43,8 +43,8 @@ def parse_gitiles_repo_url(repo_url: str) -> tuple[str, str]:
   return host, project
 
 
-def is_sha1_hex(sha1: str | None) -> bool | re.Match[str] | None:
-  return sha1 and re.match('^[0-9a-f]{40}$', sha1)
+def is_sha1_hex(sha1: str | None) -> bool:
+  return bool(sha1 and re.match('^[0-9a-f]{40}$', sha1))
 
 
 def tags(**tags: Sequence[str] | str) -> list[common_pb2.StringPair]:
@@ -62,7 +62,7 @@ def tags(**tags: Sequence[str] | str) -> list[common_pb2.StringPair]:
   """
   messages = []
   for key, values in tags.items():
-    if not isinstance(values, list):
+    if isinstance(values, str):
       values = [values]
     for value in values:
       messages.append(common_pb2.StringPair(key=key, value=value))
