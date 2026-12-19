@@ -15,11 +15,11 @@ from typing import Any
 from RECIPE_MODULES.recipe_engine import cipd
 
 from collections import defaultdict, namedtuple
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 import contextlib
 import enum
 import hashlib
-from typing import Iterator, Literal
+from typing import Literal
 
 from past.builtins import basestring
 
@@ -85,8 +85,8 @@ class PackageDefinition:
     self.preserve_mtime = preserve_mtime
     self.preserve_writable = preserve_writable
 
-    self.dirs: list[DIR] = []  # noqa: F821
-    self.files: list[Path] = []
+    self.dirs: list[PackageDefinition.DIR] = []
+    self.files: list[str] = []
     self.version_file: str | None = None
 
   def _rel_path(self, path: Path) -> str:
@@ -165,9 +165,9 @@ class PackageDefinition:
       raise ValueError('add_version_file() may only be used once.')
     self.version_file = ver_file_rel
 
-  def to_jsonish(self) -> dict:
+  def to_jsonish(self) -> dict[str, Any]:
     """Returns a JSON representation of this PackageDefinition."""
-    output = {
+    output: dict[str, Any] = {
       'package': self.package_name,
       'root': str(self.package_root),
       'install_mode': self.install_mode or '',
@@ -188,7 +188,7 @@ class EnsureFile:
   Package = namedtuple('Package', ['name', 'version'])
 
   def __init__(self) -> None:
-    self.packages: dict[Path, list[Package]] = defaultdict(list)  # noqa: F821
+    self.packages: dict[str, list[EnsureFile.Package]] = defaultdict(list)
     self.paranoid_mode = None
 
   def add_package(
@@ -365,7 +365,7 @@ class CIPDApi(recipe_api.RecipeApi):
 
   def __init__(self, **kwargs: Any) -> None:
     super().__init__(**kwargs)
-    self.max_threads = 0  # 0 means use system CPU count.
+    self.max_threads: int | None = 0  # 0 means use system CPU count.
     # A mapping from (package, version) to Future for packages installed
     # via `ensure_tool()`. The Future has no returned value and just used to
     # synchronize 'ensure' actions.
@@ -378,9 +378,8 @@ class CIPDApi(recipe_api.RecipeApi):
 
     If directory is "None", will use no cache directory.
     """
-    if directory is not None:
-      directory = str(directory)
-    with self.m.context(env={'CIPD_CACHE_DIR': directory}):
+    env_dir = str(directory) if directory is not None else None
+    with self.m.context(env={'CIPD_CACHE_DIR': env_dir}):
       yield
 
   @property
@@ -390,12 +389,15 @@ class CIPDApi(recipe_api.RecipeApi):
   def _run(
     self,
     name: str,
-    args: Sequence[str | Path | util.Placeholder],
-    step_test_data: Callable[[], recipe_test_api.StepTestData] | None = None,  # noqa: F821
+    args: Sequence[int | str | Path | util.Placeholder],
+    step_test_data: Callable[[], recipe_test_api.StepTestData] | None = None,
   ) -> step_data.StepData:
-    cmd: list[str | Path | util.Placeholder] = (
-      [self.executable] + args + ['-json-output', self.m.json.output()]
-    )
+    cmd: list[int | str | Path | util.Placeholder] = [
+      self.executable,
+      *args,
+      '-json-output',
+      self.m.json.output(),
+    ]
     try:
       return self.m.step(
         name, cmd, step_test_data=step_test_data, infra_step=True
@@ -469,7 +471,7 @@ class CIPDApi(recipe_api.RecipeApi):
   def build_from_yaml(
     self,
     pkg_def: Path,
-    output_package: Path,
+    output_package: Path | str,
     pkg_vars: Mapping[str, str] | None = None,
     compression_level: CompressionLevel | None = None,
   ) -> Pin:
@@ -497,7 +499,7 @@ class CIPDApi(recipe_api.RecipeApi):
   def build_from_pkg(
     self,
     pkg_def: PackageDefinition,
-    output_package: Path,
+    output_package: Path | str,
     compression_level: CompressionLevel | None = None,
   ) -> Pin:
     """Builds a package based on a PackageDefinition object.
@@ -520,8 +522,8 @@ class CIPDApi(recipe_api.RecipeApi):
 
   def build(
     self,
-    input_dir: Path,
-    output_package: Path,
+    input_dir: Path | str,
+    output_package: Path | str,
     package_name: str,
     compression_level: CompressionLevel | None = None,
     install_mode: InstallMode | None = None,
@@ -595,7 +597,7 @@ class CIPDApi(recipe_api.RecipeApi):
     if add_build_id_metadata:
       build_id = str(self.m.buildbucket.build.id)
       if all(x.key != 'build_id' for x in metadata):
-        metadata.append(Metadata('build_id', build_id))
+        metadata = [*metadata, Metadata('build_id', build_id)]
 
     ret: list[str] = []
     for ref in refs:
@@ -609,7 +611,7 @@ class CIPDApi(recipe_api.RecipeApi):
     return ret
 
   @staticmethod
-  def _verification_timeout_opts(verification_timeout: str) -> list[str]:
+  def _verification_timeout_opts(verification_timeout: str | None) -> list[str]:
     if verification_timeout is None:
       return []
     check_type('verification_timeout', verification_timeout, basestring)
@@ -634,7 +636,7 @@ class CIPDApi(recipe_api.RecipeApi):
     return ['-compression-level', str(compression_level)]
 
   @staticmethod
-  def _attestation_opts(attestation: Path | None) -> list[str]:
+  def _attestation_opts(attestation: Path | None) -> list[str | Path]:
     if attestation is None:
       return []
     check_type('attestation', attestation, Path)
@@ -643,7 +645,7 @@ class CIPDApi(recipe_api.RecipeApi):
   def register(
     self,
     package_name: str,
-    package_path: Path,
+    package_path: Path | str,
     refs: Sequence[str] | None = None,
     tags: Mapping[str, str] | None = None,
     metadata: Sequence[Metadata] | None = None,
@@ -826,7 +828,7 @@ class CIPDApi(recipe_api.RecipeApi):
     root: Path,
     ensure_file: EnsureFile | Path,
     name: str = 'ensure_installed',
-  ) -> Pin:
+  ) -> dict[str, list[Pin]]:
     """Ensures that packages are installed in a given root dir.
 
     Args:
@@ -1136,7 +1138,7 @@ class CIPDApi(recipe_api.RecipeApi):
     """
     check_type('package_name', package_name, basestring)
     check_type('limit', limit, (type(None), int))
-    cmd: list[str | Path | util.Placeholder] = [
+    cmd: list[int | str | Path | util.Placeholder] = [
       'instances',
       package_name,
     ]
@@ -1151,7 +1153,7 @@ class CIPDApi(recipe_api.RecipeApi):
       ),
     )
     result = step_result.json.output['result'] or {}
-    instances: list[Instance] = []  # noqa: F821
+    instances: list[CIPDApi.Instance] = []
     for instance in result.get('instances', []):
       instances.append(
         self.Instance(

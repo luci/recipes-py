@@ -175,6 +175,7 @@ class CIPDTestApi(recipe_test_api.RecipeTestApi):
 
     # If user explicitly put empty tags/refs (i.e. ())
     if not test_data_refs and not test_data_tags:
+      assert version is not None
       # quick and dirty version differentiation
       if ':' in version:
         return self._resultify(None, error='no such tag', retcode=1)
@@ -218,7 +219,7 @@ class CIPDTestApi(recipe_test_api.RecipeTestApi):
     limit = limit or 2
     instances = []
     for i in range(limit):
-      instance = {
+      instance: dict[str, Any] = {
         'pin': self.make_pin(package_name, 'instance_id_%i' % (i + 1)),
         'registered_by': user,
         'registered_ts': tstamp - i - 1,

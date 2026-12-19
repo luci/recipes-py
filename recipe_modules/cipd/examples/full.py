@@ -8,7 +8,7 @@ from collections.abc import Iterator
 from recipe_engine import recipe_test_api
 
 from collections.abc import Mapping, Sequence
-from typing import Literal
+from typing import Literal, cast
 
 from recipe_engine import post_process
 from recipe_engine.config import List, Single, ConfigList, ConfigGroup  # noqa: F401
@@ -154,7 +154,8 @@ def RunSteps(api: DEPS, props: full_pb.InputProperties) -> None:
     pkg = api.cipd.PackageDefinition(
       'infra/fake-package',
       root,
-      props.install_mode or '',
+      # Intentionally cast because pkg_bad_mode tests invalid install_mode ''.
+      cast(cipd.API.InstallMode, props.install_mode or ''),
       preserve_mtime=True,
       preserve_writable=True,
     )
@@ -276,7 +277,9 @@ def GenTests(api: TEST_DEPS) -> Iterator[recipe_test_api.TestData]:
   def properties(
     use_pkg: bool = False,
     pkg_files: Sequence[str] = (),
-    pkg_dirs: Sequence[full_pb.PackageDir] = (),
+    pkg_dirs: Sequence[
+      full_pb.PackageDir | Mapping[str, Sequence[str] | str]
+    ] = (),
     pkg_vars: Mapping[str, str] | None = None,
     ver_files: Sequence[str] = (),
     install_mode: Literal['copy', 'symlink', ''] | None = None,
@@ -287,7 +290,7 @@ def GenTests(api: TEST_DEPS) -> Iterator[recipe_test_api.TestData]:
     ),
     metadata: Sequence[str] = ('v1', 'v2'),
     max_threads: int | None = None,
-  ) -> full_pb.InputProperties:
+  ) -> recipe_test_api.TestData:
     props = full_pb.InputProperties(
       use_pkg=use_pkg,
       pkg_files=pkg_files,
