@@ -161,7 +161,7 @@ class CasApi(recipe_api.RecipeApi):
     """
     self.m.path.assert_absolute(root)
     if not paths:
-      paths = [root]
+      paths = (root,)
     for p in paths:
       self.m.path.assert_absolute(p)
 
