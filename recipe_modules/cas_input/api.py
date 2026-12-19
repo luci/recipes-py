@@ -48,7 +48,7 @@ class CasInputApi(recipe_api.RecipeApi):
     self,
     output_dir: config_types.Path,
     caches: Sequence[properties_pb.CasCache] | None = None,
-  ) -> None:
+  ) -> config_types.Path:
     """Downloads RBE-CAS caches and puts them in a given directory.
 
     Args:

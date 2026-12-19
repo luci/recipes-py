@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from typing import Any
 from recipe_engine import recipe_test_api
 
 from dataclasses import dataclass
@@ -52,10 +53,10 @@ def RunSteps(api: DEPS) -> None:
 def GenTests(api: TEST_DEPS) -> Iterator[recipe_test_api.TestData]:
 
   def cas_props(
-    input_properties: CasInputProperties,  # noqa: F821
+    input_properties: InputProperties,
     download_dir: str | None = None,
   ) -> recipe_test_api.TestData:
-    props = {
+    props: dict[str, Any] = {
       '$recipe_engine/cas_input': input_properties,
     }
     if download_dir:
