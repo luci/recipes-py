@@ -41,7 +41,8 @@ class BcidReporterApi(recipe_api.RecipeApi):
     super().__init__(**kwargs)
 
     if self._test_data.enabled:
-      self._pid = self._test_data.get('pid', 12345)
+      assert isinstance(self._test_data, recipe_api.ModuleTestData)
+      self._pid: int = self._test_data.get('pid', 12345)
     else:  # pragma: no cover
       self._pid = os.getpid()
 
@@ -94,7 +95,7 @@ class BcidReporterApi(recipe_api.RecipeApi):
       * server_url (Optional[str]) - URL for the local provenance server, the
         broker tool will use default if not specified.
     """
-    args = [
+    args: list[config_types.Path | str | int] = [
       self.bcid_reporter_path,
       '-report-stage',
       '-stage',

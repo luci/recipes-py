@@ -381,14 +381,14 @@ def GenTests(api):
 
 API for interacting with Provenance server using the broker tool.
 
-&emsp; **@property**<br>&mdash; **def [bcid\_reporter\_path](/recipe_modules/bcid_reporter/api.py#48)(self):**
+&emsp; **@property**<br>&mdash; **def [bcid\_reporter\_path](/recipe_modules/bcid_reporter/api.py#49)(self):**
 
 Returns the path to the broker binary.
 
 When the property is accessed the first time, the latest stable, released
 broker will be installed using cipd.
 
-&mdash; **def [create\_from\_pkg](/recipe_modules/bcid_reporter/api.py#281)(self, pkg_def: cipd_api.CIPDApi.PackageDefinition, refs: (Sequence[str] | None)=None, tags: (Mapping[(str, str)] | None)=None, metadata: (Sequence[cipd_api.CIPDApi.Metadata] | None)=None, compression_level: (cipd_api.CIPDApi.CompressionLevel | None)=None, verification_timeout: (str | None)=None):**
+&mdash; **def [create\_from\_pkg](/recipe_modules/bcid_reporter/api.py#282)(self, pkg_def: cipd_api.CIPDApi.PackageDefinition, refs: (Sequence[str] | None)=None, tags: (Mapping[(str, str)] | None)=None, metadata: (Sequence[cipd_api.CIPDApi.Metadata] | None)=None, compression_level: (cipd_api.CIPDApi.CompressionLevel | None)=None, verification_timeout: (str | None)=None):**
 
 Builds and uploads a package based on a PackageDefinition object and
 reports cipd digest to local provenance server.
@@ -408,7 +408,7 @@ Args:
 
 Returns the CIPDApi.Pin instance.
 
-&mdash; **def [create\_from\_yaml](/recipe_modules/bcid_reporter/api.py#228)(self, pkg_def: config_types.Path, refs: (Sequence[str] | None)=None, tags: (Mapping[(str, str)] | None)=None, metadata: (Sequence[cipd_api.CIPDApi.Metadata] | None)=None, pkg_vars: (Mapping[(str, str)] | None)=None, compression_level: (cipd_api.CIPDApi.CompressionLevel | None)=None, verification_timeout: (str | None)=None):**
+&mdash; **def [create\_from\_yaml](/recipe_modules/bcid_reporter/api.py#229)(self, pkg_def: config_types.Path, refs: (Sequence[str] | None)=None, tags: (Mapping[(str, str)] | None)=None, metadata: (Sequence[cipd_api.CIPDApi.Metadata] | None)=None, pkg_vars: (Mapping[(str, str)] | None)=None, compression_level: (cipd_api.CIPDApi.CompressionLevel | None)=None, verification_timeout: (str | None)=None):**
 
 Builds and uploads a package based on on-disk YAML package definition
 file and reports cipd digest to local provenance server.
@@ -430,7 +430,7 @@ Args:
 
 Returns the CIPDApi.Pin instance.
 
-&emsp; **@contextlib.contextmanager**<br>&mdash; **def [path\_env](/recipe_modules/bcid_reporter/api.py#61)(self):**
+&emsp; **@contextlib.contextmanager**<br>&mdash; **def [path\_env](/recipe_modules/bcid_reporter/api.py#62)(self):**
 
 Ensures snoopy_broker is installed and adds its directory to PATH.
 
@@ -442,7 +442,7 @@ when the stage is over.
 Reports the "start" stage when entering the context and the
 "upload-complete" stage when leaving it, even if the wrapped block raised.
 
-&emsp; **@retry()**<br>&mdash; **def [report\_cipd](/recipe_modules/bcid_reporter/api.py#115)(self, digest: str, pkg: str, iid: str, attestation: (config_types.Path | str), server_url: (str | None)=None):**
+&emsp; **@retry()**<br>&mdash; **def [report\_cipd](/recipe_modules/bcid_reporter/api.py#116)(self, digest: str, pkg: str, iid: str, attestation: (config_types.Path | str), server_url: (str | None)=None):**
 
 Reports cipd digest to local provenance server.
 
@@ -457,7 +457,7 @@ Args:
   * server_url (Optional[str]) - URL for the local provenance server, the
     broker tool will use default if not specified.
 
-&emsp; **@retry()**<br>&mdash; **def [report\_gcs](/recipe_modules/bcid_reporter/api.py#155)(self, digest: str, guri: str, server_url: (str | None)=None):**
+&emsp; **@retry()**<br>&mdash; **def [report\_gcs](/recipe_modules/bcid_reporter/api.py#156)(self, digest: str, guri: str, server_url: (str | None)=None):**
 
 Reports gcs digest to local provenance server.
 
@@ -471,7 +471,7 @@ Args:
   * server_url (Optional[str]) - URL for the local provenance server, the
     broker tool will use default if not specified.
 
-&emsp; **@retry()**<br>&mdash; **def [report\_sbom](/recipe_modules/bcid_reporter/api.py#185)(self, digest: str, guri: str, sbom_subjects: ((list[str] | str) | None)=None, server_url: (str | None)=None):**
+&emsp; **@retry()**<br>&mdash; **def [report\_sbom](/recipe_modules/bcid_reporter/api.py#186)(self, digest: str, guri: str, sbom_subjects: ((list[str] | str) | None)=None, server_url: (str | None)=None):**
 
 Reports SBOM gcs digest to local provenance server.
 
@@ -488,7 +488,7 @@ Args:
   * server_url (Optional[str]) - URL for the local provenance server, the
     broker tool will use default if not specified.
 
-&emsp; **@retry(raise_on_failure=False)**<br>&mdash; **def [report\_stage](/recipe_modules/bcid_reporter/api.py#82)(self, stage: str, server_url: (str | None)=None):**
+&emsp; **@retry(raise_on_failure=False)**<br>&mdash; **def [report\_stage](/recipe_modules/bcid_reporter/api.py#83)(self, stage: str, server_url: (str | None)=None):**
 
 Reports task stage to local provenance server. This is best-effort and
 won't abort the execution on errors.
