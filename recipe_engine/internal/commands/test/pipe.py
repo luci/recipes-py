@@ -8,14 +8,14 @@ file descriptors)."""
 from __future__ import annotations
 
 import struct
-from typing import BinaryIO, TypeVar
+from typing import IO, TypeVar
 
 from google.protobuf import message as message_pb
 
 _M = TypeVar('_M', bound=message_pb.Message)
 
 
-def read_message(in_file: BinaryIO, msg_class: type[_M]) -> _M | None:
+def read_message(in_file: IO[bytes], msg_class: type[_M]) -> _M | None:
   """Reads the given proto Message subclass from the file descriptor `in_file`.
 
   This expects a 4-byte network-order (big-endian) size prefix, followed by
@@ -67,7 +67,7 @@ def read_message(in_file: BinaryIO, msg_class: type[_M]) -> _M | None:
   return ret
 
 
-def write_message(out_file: BinaryIO, message: message_pb.Message) -> bool:
+def write_message(out_file: IO[bytes], message: message_pb.Message) -> bool:
   """Serializes `message` to binary proto, writes a size header and the proto
   data to `out_file`.
 

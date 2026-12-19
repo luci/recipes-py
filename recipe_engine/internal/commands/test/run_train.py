@@ -236,6 +236,7 @@ def _run(
       #
       # If we don't have any filters, collect coverage data.
       if (test_filter or (stop and has_fail)) is False:
+        assert pool is not None
         data_paths = [
           t.cov_file
           for t in pool.threads

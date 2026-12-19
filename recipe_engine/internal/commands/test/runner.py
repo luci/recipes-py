@@ -438,9 +438,11 @@ def _run_test(
 
   # Convert the result to a json object by dumping to json, and then parsing.
   # TODO(iannucci): Use real objects so this only needs to be serialized once.
+  legacy_result = legacy.to_legacy_result(test_case_result.raw_result)
+  assert legacy_result is not None
   raw_expectations['$result'] = json.loads(
     jsonpb.MessageToJson(
-      legacy.to_legacy_result(test_case_result.raw_result),
+      legacy_result,
       always_print_fields_with_no_presence=True,
     )
   )
@@ -503,7 +505,7 @@ def main(
   is_train: bool,
   cover_module_imports: bool,
 ) -> None:
-  gevent.get_hub().exception_stream = None
+  setattr(gevent.get_hub(), 'exception_stream', None)
 
   main_repo = recipe_deps.main_repo
 
@@ -768,6 +770,10 @@ class RunnerThread(gevent.Greenlet):
 
   # pylint: disable=method-hidden
   def _run(self) -> None:
+    assert self._runner_proc.stdin is not None
+    assert self._runner_proc.stdout is not None
+    proc_stdin = self._runner_proc.stdin
+    proc_stdout = self._runner_proc.stdout
     try:
       while True:
         test_desc = self._description_queue.get()
@@ -775,9 +781,7 @@ class RunnerThread(gevent.Greenlet):
         if not test_desc:
           # Signal to the process that no more test Descriptions will be coming.
           # The runner should dump all global warning state and quit now.
-          if not pipe.write_message(
-            self._runner_proc.stdin, runner_pb.Description()
-          ):
+          if not pipe.write_message(proc_stdin, runner_pb.Description()):
             self._outcome_queue.put(
               runner_pb.Outcome(
                 internal_error=[
@@ -790,16 +794,14 @@ class RunnerThread(gevent.Greenlet):
 
           # Read back the very last Outcome which will have all our warning
           # causes.
-          result = pipe.read_message(
-            self._runner_proc.stdout, runner_pb.Outcome
-          )
+          result = pipe.read_message(proc_stdout, runner_pb.Outcome)
           if result is not None:
             self._outcome_queue.put(result)
 
-          self._runner_proc.stdout.close()
+          proc_stdout.close()
           try:
-            self._runner_proc.stdin.write(b'\0')
-            self._runner_proc.stdin.close()
+            proc_stdin.write(b'\0')
+            proc_stdin.close()
           except OSError as e:
             # The subprocess has already aborted in starting stage.
             if e.errno == errno.EPIPE:
@@ -807,7 +809,7 @@ class RunnerThread(gevent.Greenlet):
           self._runner_proc.wait()
           return
 
-        if not pipe.write_message(self._runner_proc.stdin, test_desc):
+        if not pipe.write_message(proc_stdin, test_desc):
           self._outcome_queue.put(
             runner_pb.Outcome(
               internal_error=[
@@ -818,7 +820,7 @@ class RunnerThread(gevent.Greenlet):
           )
           return
 
-        result = pipe.read_message(self._runner_proc.stdout, runner_pb.Outcome)
+        result = pipe.read_message(proc_stdout, runner_pb.Outcome)
         if result is None:
           return
 
