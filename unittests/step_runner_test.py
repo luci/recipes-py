@@ -29,7 +29,7 @@ class TestMergeEnvs(test_env.RecipeEngineUnitTest):
     overrides: Mapping[str, str | None],
     prefixes: Mapping[str, Sequence[str]],
     suffixes: Mapping[str, Sequence[str]],
-  ) -> dict[str, str]:
+  ) -> dict[str, str | None]:
     return engine_env.merge_envs(
       self.original, overrides, prefixes, suffixes, os.pathsep
     )[0]

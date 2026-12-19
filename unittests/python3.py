@@ -55,12 +55,16 @@ class _2to3TestTool(refactor.RefactoringTool):
     )
 
   def print_output(
-    self, old_text: str, new_text: str, filename: str, equal: bool
+    self,
+    old_text: str,
+    new_text: str,
+    filename: str | os.PathLike[str],
+    equal: bool,
   ) -> None:
     if equal:
       return
     self.test_fail(
-      '\n' + '\n'.join(self.diff_texts(old_text, new_text, filename))
+      '\n' + '\n'.join(self.diff_texts(old_text, new_text, os.fspath(filename)))
     )
 
 

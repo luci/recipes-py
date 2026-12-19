@@ -232,9 +232,7 @@ class FakeRecipeRepo:
     RunSteps: io.StringIO = attr.ib(factory=io.StringIO)
     RunSteps_args: list[str] = attr.ib(factory=lambda: ['api'])
     GenTests: io.StringIO = attr.ib(factory=io.StringIO)
-    DEPS: list[str] | dict[str, str] = attr.ib(
-      factory=lambda: ['recipe_engine/step']
-    )
+    DEPS: Any = attr.ib(factory=lambda: ['recipe_engine/step'])
     PROPERTIES: str = attr.ib(default='{}')
     ENV_PROPERTIES: str = attr.ib(default='None')
     expectation: dict[str, Any] = attr.ib(
@@ -372,9 +370,7 @@ class FakeRecipeRepo:
     test_api: io.StringIO = attr.ib(factory=io.StringIO)
     config: io.StringIO = attr.ib(factory=io.StringIO)
     imports: list[str] = attr.ib(factory=list)
-    DEPS: list[str] | dict[str, str] = attr.ib(
-      factory=lambda: ['recipe_engine/step']
-    )
+    DEPS: Any = attr.ib(factory=lambda: ['recipe_engine/step'])
     PROPERTIES: str = attr.ib(default='{}')
     GLOBAL_PROPERTIES: str = attr.ib(default='None')
     ENV_PROPERTIES: str = attr.ib(default='None')

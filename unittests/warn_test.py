@@ -325,7 +325,7 @@ class TestWarningRecorder(test_env.RecipeEngineUnitTest):
     recorded_warnings = self.recorder.recorded_warnings
     self.assertIn(warning_name, recorded_warnings)
     for cause in causes:
-      self.assertIn(cause, recorded_warnings.get(warning_name))
+      self.assertIn(cause, recorded_warnings[warning_name])
 
   def _override_skip_frame_predicates(
     self,

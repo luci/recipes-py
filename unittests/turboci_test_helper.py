@@ -41,7 +41,7 @@ class TestBaseClass(test_env.RecipeEngineUnitTest):
     return super().setUp()
 
   def tearDown(self) -> None:
-    self.CLIENT = None
+    del self.CLIENT
     return super().tearDown()
 
   def write_nodes(

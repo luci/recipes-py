@@ -527,10 +527,12 @@ class TestVerifySubset(test_env.RecipeEngineUnitTest):
     self.c = copy.deepcopy(self.d)
 
   def test_types(self) -> None:
-    self.assertIn("type mismatch: 'str' v 'OrderedDict'", self.v('hi', self.d))
+    self.assertIn(
+      "type mismatch: 'str' v 'OrderedDict'", self.v('hi', self.d) or ''
+    )
 
     self.assertIn(
-      "type mismatch: 'list' v 'OrderedDict'", self.v(['hi'], self.d)
+      "type mismatch: 'list' v 'OrderedDict'", self.v(['hi'], self.d) or ''
     )
 
   def test_empty(self) -> None:
@@ -548,11 +550,11 @@ class TestVerifySubset(test_env.RecipeEngineUnitTest):
 
   def test_add(self) -> None:
     self.c['d'] = self.c['a']
-    self.assertIn("added key 'd'", self.v(self.c, self.d))
+    self.assertIn("added key 'd'", self.v(self.c, self.d) or '')
 
   def test_add_key(self) -> None:
     self.c['c']['blort'] = 'cake'
-    self.assertIn("added key 'blort'", self.v(self.c, self.d))
+    self.assertIn("added key 'blort'", self.v(self.c, self.d) or '')
 
   def test_key_alter(self) -> None:
     self.c['c']['cmd'] = 'cake'
@@ -562,10 +564,12 @@ class TestVerifySubset(test_env.RecipeEngineUnitTest):
 
   def test_list_add(self) -> None:
     self.c['c']['cmd'].append('something')
-    self.assertIn("['c']['cmd']: too long: 4 v 3", self.v(self.c, self.d))
+    self.assertIn("['c']['cmd']: too long: 4 v 3", self.v(self.c, self.d) or '')
 
     self.c['c']['cmd'].pop(0)
-    self.assertIn("['c']['cmd']: added 1 elements", self.v(self.c, self.d))
+    self.assertIn(
+      "['c']['cmd']: added 1 elements", self.v(self.c, self.d) or ''
+    )
 
   def test_list_of_dict(self) -> None:
     self.assertIsNone(
@@ -576,7 +580,7 @@ class TestVerifySubset(test_env.RecipeEngineUnitTest):
     a = self.c['a']
     del self.c['a']
     self.c['a'] = a
-    self.assertIn("key 'a' is out of order", self.v(self.c, self.d))
+    self.assertIn("key 'a' is out of order", self.v(self.c, self.d) or '')
 
 
 class TestPostProcessHooks(test_env.RecipeEngineUnitTest):

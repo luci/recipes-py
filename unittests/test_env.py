@@ -92,7 +92,8 @@ class RecipeEngineUnitTest(unittest.TestCase):
     self.nuke_files: list[str] = []
 
   def tearDown(self) -> None:
-    if LEAK and not self._resultForDoCleanups.wasSuccessful():
+    result = getattr(self, '_resultForDoCleanups', None)
+    if LEAK and result is not None and not result.wasSuccessful():
       LEAKED_DIRS.extend(self.nuke_dirs)
       LEAKED_FILES.extend(self.nuke_files)
       return
@@ -130,14 +131,14 @@ class RecipeEngineUnitTest(unittest.TestCase):
     )
 
   def assertListEqual(
-    self, d1: list[Any], d2: list[Any], msg: Any = None
+    self, list1: list[Any], list2: list[Any], msg: Any = None
   ) -> None:
     """Override the parent's assertListEqual to strip out unicode objects.
 
     This leads to much more readable diffs when debugging tests.
     """
     super().assertListEqual(
-      util.fix_json_object(d1), util.fix_json_object(d2), msg
+      util.fix_json_object(list1), util.fix_json_object(list2), msg
     )
 
   def FakeRecipeDeps(self) -> fake_recipe_deps.FakeRecipeDeps:
@@ -166,4 +167,4 @@ def main() -> None:
     __import__('sys').modules['unittest.util']._MAX_LENGTH = 999999999
     logging.root.handlers = [CapturableHandler()]
     logging.basicConfig(level=logging.DEBUG)
-  sys.exit(unittest.main())
+  unittest.main()

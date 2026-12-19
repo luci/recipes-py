@@ -39,7 +39,7 @@ from recipe_engine.internal.turboci import common
 
 
 def _mkStruct(d: Mapping[str, Any]) -> struct_pb2.Struct:
-  return cast(struct_pb2.Struct, proto_json.parse(struct_pb2.Struct, d))
+  return cast(struct_pb2.Struct, proto_json.parse(struct_pb2.Struct, dict(d)))
 
 
 def _mkValue(
@@ -209,12 +209,10 @@ class TestCheck(test_env.RecipeEngineUnitTest):
 class TestWriteNodes(test_env.RecipeEngineUnitTest):
   def setUp(self) -> None:
     self.m = mock.MagicMock()
-    common.CLIENT = self.m
+    patcher = mock.patch.object(common, 'CLIENT', self.m, create=True)
+    patcher.start()
+    self.addCleanup(patcher.stop)
     return super().setUp()
-
-  def tearDown(self) -> None:
-    common.CLIENT = None
-    return super().tearDown()
 
   def test_write_nodes(self) -> None:
     # User writes:

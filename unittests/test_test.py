@@ -1041,9 +1041,9 @@ class TestTrain(Common):
     )
     expect_path = os.path.join(expect_dir, 'basic.json')
     self.assertTrue(self.main.is_file(expect_path))
-    self.assertListEqual(
-      json.loads(self.main.read_file(expect_path)), [{'name': '$result'}]
-    )
+    content = self.main.read_file(expect_path)
+    assert content is not None
+    self.assertListEqual(json.loads(content), [{'name': '$result'}])
 
   def test_diff(self) -> None:
     # 1. Initial state: recipe expectations are passing.
@@ -1066,8 +1066,10 @@ class TestTrain(Common):
 
     # 3. Make sure training the recipe succeeds and produces correct results.
     result = self._run_test('train')
+    content = self.main.read_file(expect_path)
+    assert content is not None
     self.assertListEqual(
-      json.loads(self.main.read_file(expect_path)),
+      json.loads(content),
       [{'cmd': ['echo', 'bar'], 'name': 'test'}, {'name': '$result'}],
     )
     self.assertDictEqual(
@@ -1104,9 +1106,9 @@ class TestTrain(Common):
 
     # 3. Make sure training the recipe succeeds and produces correct results.
     result = self._run_test('train')
-    self.assertListEqual(
-      json.loads(self.main.read_file(expect_path)), [{'name': '$result'}]
-    )
+    content = self.main.read_file(expect_path)
+    assert content is not None
+    self.assertListEqual(json.loads(content), [{'name': '$result'}])
     self.assertDictEqual(
       result.data,
       self._outcome_json(

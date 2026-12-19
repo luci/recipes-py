@@ -39,7 +39,7 @@ class TestMockImports(test_env.RecipeEngineUnitTest):
       try:
         m = importlib.import_module(mod)
         if obj and not hasattr(m, obj):
-          self.fail('expected to find %r in %r', obj, mod)
+          self.fail('expected to find %r in %r' % (obj, mod))
       except Exception as ex:
         self.fail('failed to import %r: %s' % (mod, ex))
 

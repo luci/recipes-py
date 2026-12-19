@@ -12,7 +12,7 @@ import json
 import os
 import subprocess
 import sys
-from typing import Any
+from typing import Any, cast
 from unittest import mock
 
 import test_env
@@ -43,12 +43,14 @@ class AnalyzeTest(test_env.RecipeEngineUnitTest):
 
   def _run(
     self,
-    recipe_deps: recipe_deps_mod.RecipeDeps,
+    recipe_deps: (
+      recipe_deps_mod.RecipeDeps | test_env.mock_recipe_deps.MockRecipeDeps
+    ),
     git_attr_files: Sequence[str],
     in_data: analyze_pb.Input,
   ) -> analyze_pb.Output:
     self.git_attr_files = git_attr_files
-    result = analyze.analyze(recipe_deps, in_data)
+    result = analyze.analyze(cast(Any, recipe_deps), in_data)
     result.recipes.sort()
     result.invalid_recipes.sort()
 
