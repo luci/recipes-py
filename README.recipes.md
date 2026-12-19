@@ -2800,7 +2800,7 @@ See go/luci-analysis for more info.
 
 #### **class [LuciAnalysisApi](/recipe_modules/luci_analysis/api.py#53)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&mdash; **def [lookup\_bug](/recipe_modules/luci_analysis/api.py#328)(self, bug_id: str, system: str='monorail'):**
+&mdash; **def [lookup\_bug](/recipe_modules/luci_analysis/api.py#329)(self, bug_id: str, system: str='monorail'):**
 
 Looks up the rule associated with a given bug.
 
@@ -2816,7 +2816,7 @@ Args:
 Returns:
   list of rules (str), Format: projects/{project}/rules/{rule_id}
 
-&mdash; **def [query\_cluster\_failures](/recipe_modules/luci_analysis/api.py#366)(self, cluster_name: str):**
+&mdash; **def [query\_cluster\_failures](/recipe_modules/luci_analysis/api.py#367)(self, cluster_name: str):**
 
 Queries examples of failures in the given cluster.
 
@@ -2832,7 +2832,7 @@ Returns:
   For value format, see [`DistinctClusterFailure` message]
   (https://bit.ly/DistinctClusterFailure)
 
-&mdash; **def [query\_failure\_rate](/recipe_modules/luci_analysis/api.py#125)(self, test_and_variant_list: Sequence[Mapping[(str, str)]], project: str='chromium'):**
+&mdash; **def [query\_failure\_rate](/recipe_modules/luci_analysis/api.py#126)(self, test_and_variant_list: Sequence[Mapping[(str, str)]], project: str='chromium'):**
 
 Queries LUCI Analysis for failure rates
 
@@ -2843,7 +2843,7 @@ Args:
 Returns:
   List of TestVariantFailureRateAnalysis protos
 
-&mdash; **def [query\_stability](/recipe_modules/luci_analysis/api.py#163)(self, test_variant_position_list: Sequence[Mapping[(str, Any)]], project: str='chromium'):**
+&mdash; **def [query\_stability](/recipe_modules/luci_analysis/api.py#164)(self, test_variant_position_list: Sequence[Mapping[(str, Any)]], project: str='chromium'):**
 
 Queries LUCI Analysis for test stability.
 
@@ -2856,7 +2856,7 @@ Returns:
 Raises:
   StepFailure if query is invalid or service returns unexpected responses.
 
-&mdash; **def [query\_test\_history](/recipe_modules/luci_analysis/api.py#209)(self, test_id: str, project: str='chromium', sub_realm: (str | None)=None, variant_predicate: (predicate_pb.VariantPredicate | None)=None, partition_time_range: (common_pb.TimeRange | None)=None, submitted_filter: ((common_pb.SubmittedFilter | int) | None)=None, page_size: int=1000, page_token: (str | None)=None):**
+&mdash; **def [query\_test\_history](/recipe_modules/luci_analysis/api.py#210)(self, test_id: str, project: str='chromium', sub_realm: (str | None)=None, variant_predicate: (predicate_pb.VariantPredicate | None)=None, partition_time_range: (common_pb.TimeRange | None)=None, submitted_filter: (common_pb.SubmittedFilter | None)=None, page_size: int=1000, page_token: (str | None)=None):**
 
 A wrapper method to use `luci.analysis.v1.TestHistory` `Query` API.
 
@@ -2887,7 +2887,7 @@ Args:
 Returns:
   (list of parsed luci.analysis.v1.TestVerdict objects, next page token)
 
-&mdash; **def [query\_variants](/recipe_modules/luci_analysis/api.py#275)(self, test_id: str, project: str='chromium', sub_realm: (str | None)=None, variant_predicate: (predicate_pb.VariantPredicate | None)=None, page_size: int=1000, page_token: (str | None)=None):**
+&mdash; **def [query\_variants](/recipe_modules/luci_analysis/api.py#276)(self, test_id: str, project: str='chromium', sub_realm: (str | None)=None, variant_predicate: (predicate_pb.VariantPredicate | None)=None, page_size: int=1000, page_token: (str | None)=None):**
 
 A wrapper method to use `luci.analysis.v1.TestHistory` `QueryVariants`
 API.
@@ -2914,7 +2914,7 @@ Returns:
   (list of VariantInfo { variant_hash: str, variant: { def: dict } },
    next page token)
 
-&mdash; **def [rule\_name\_to\_cluster\_name](/recipe_modules/luci_analysis/api.py#354)(self, rule: str):**
+&mdash; **def [rule\_name\_to\_cluster\_name](/recipe_modules/luci_analysis/api.py#355)(self, rule: str):**
 
 Convert the resource name for a rule to its corresponding cluster.
 Args:

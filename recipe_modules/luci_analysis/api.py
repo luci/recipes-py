@@ -81,6 +81,7 @@ class LuciAnalysisApi(recipe_api.RecipeApi):
   def _query_failure_rate_step_test_data(
     self, test_ids: Sequence[str]
   ) -> recipe_test_api.StepTestData:
+    assert isinstance(self._test_data, recipe_test_api.ModuleTestData)
     analysis_by_test_id = self._test_data.get('query_failure_rate_results', {})
     intervals = [
       {
@@ -213,7 +214,7 @@ class LuciAnalysisApi(recipe_api.RecipeApi):
     sub_realm: str | None = None,
     variant_predicate: predicate_pb.VariantPredicate | None = None,
     partition_time_range: common_pb.TimeRange | None = None,
-    submitted_filter: common_pb.SubmittedFilter | int | None = None,
+    submitted_filter: common_pb.SubmittedFilter | None = None,
     page_size: int = 1000,
     page_token: str | None = None,
   ) -> tuple[Sequence[test_verdict_pb.TestVerdict], str]:
