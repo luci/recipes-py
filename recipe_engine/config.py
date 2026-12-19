@@ -215,14 +215,17 @@ class ConfigContext:
         Returns config and ignores the return value of the decorated function.
         """
         if config is None:
-          config = self.CONFIG_SCHEMA()
-        assert isinstance(config, ConfigGroup)
+          created = self.CONFIG_SCHEMA()
+          assert isinstance(created, ConfigGroup)
+          config = created
+        else:
+          assert isinstance(config, ConfigGroup)
         inclusions = config._inclusions  # pylint: disable=W0212
 
         # inner.IS_ROOT will be True or False at the time of invocation.
         if (
           self.ROOT_CONFIG_ITEM
-          and not inner.IS_ROOT
+          and not getattr(inner, 'IS_ROOT', False)
           and self.ROOT_CONFIG_ITEM.__name__ not in inclusions
         ):
           self.ROOT_CONFIG_ITEM(config)
@@ -326,6 +329,8 @@ class ConfigBase:
               if self._is_default() is false.
     """
     # work around subclasses which override __setattr__
+    self._hidden_mode: bool | _AutoHide
+    self._inclusions: set[str]
     object.__setattr__(self, '_hidden_mode', hidden)
     object.__setattr__(self, '_inclusions', set())
 
@@ -435,6 +440,7 @@ class ConfigGroup(ConfigBase):
     super().__init__(hidden)
     assert type_map, 'A ConfigGroup with no type_map is meaningless.'
 
+    self._type_map: dict[str, Any]
     object.__setattr__(self, '_type_map', type_map)
     for name, typeval in self._type_map.items():
       typeAssert(typeval, ConfigBase)
@@ -512,6 +518,7 @@ class ConfigGroupSchema(ConfigSchemaBase):
     if not type_map:
       raise ValueError('A ConfigGroup with no type_map is meaningless.')
 
+    self._type_map: dict[str, Any]
     object.__setattr__(self, '_type_map', type_map)
     for _, typeval in self._type_map.items():
       typeAssert(typeval, ConfigBase)
@@ -570,7 +577,7 @@ class ConfigList(ConfigBase, MutableSequence[Any]):
   def __getitem__(self, index: int | slice) -> Any:
     return self.data.__getitem__(index)
 
-  def __setitem__(self, index: int, value: Any) -> None:
+  def __setitem__(self, index: Any, value: Any) -> None:
     datum = self.item_schema()
     datum.set_val(value)
     self.data.__setitem__(index, datum)
@@ -596,13 +603,13 @@ class ConfigList(ConfigBase, MutableSequence[Any]):
   def complete(self) -> bool:
     return all(i.complete() for i in self.data)
 
-  def set_val(self, data: ConfigList | list[Any]) -> None:
-    if isinstance(data, ConfigList):
-      data = data.as_jsonish(include_hidden=True)
+  def set_val(self, val: ConfigList | list[Any]) -> None:
+    if isinstance(val, ConfigList):
+      val = val.as_jsonish(include_hidden=True)
 
-    typeAssert(data, list)
+    typeAssert(val, list)
     self.reset()
-    for item in data:
+    for item in val:
       self.append(item)
 
   def as_jsonish(self, include_hidden: bool = False) -> list[dict[str, Any]]:
@@ -680,7 +687,7 @@ class Dict(ConfigBase, MutableMapping[Any, Any]):
         typeAssert(v, self.value_type)
     self.data = dict(val)
 
-  def as_jsonish(self, _include_hidden: bool | None = None) -> Any:
+  def as_jsonish(self, include_hidden: bool | None = None) -> Any:
     return self.jsonish_fn(
       [
         self.item_fn(item)
@@ -729,7 +736,7 @@ class List(ConfigBase, MutableSequence[Any]):
   def __getitem__(self, index: int | slice) -> Any:
     return self.data[index]
 
-  def __setitem__(self, index: int, value: Any) -> None:
+  def __setitem__(self, index: Any, value: Any) -> None:
     typeAssert(value, self.inner_type)
     self.data[index] = value
 
@@ -753,7 +760,7 @@ class List(ConfigBase, MutableSequence[Any]):
       typeAssert(v, self.inner_type)
     self.data = list(val)
 
-  def as_jsonish(self, _include_hidden: bool | None = None) -> Any:
+  def as_jsonish(self, include_hidden: bool | None = None) -> Any:
     return self.jsonish_fn(self.data)
 
   def reset(self) -> None:
@@ -819,7 +826,7 @@ class Set(ConfigBase, MutableSet[Any]):
       typeAssert(v, self.inner_type)
     self.data = set(val)
 
-  def as_jsonish(self, _include_hidden: bool | None = None) -> Any:
+  def as_jsonish(self, include_hidden: bool | None = None) -> Any:
     return self.jsonish_fn(sorted(self.data))
 
   def reset(self) -> None:
@@ -877,7 +884,7 @@ class Single(ConfigBase):
       typeAssert(val, self.inner_type)
     self.data = val
 
-  def as_jsonish(self, _include_hidden: bool | None = None) -> Any:
+  def as_jsonish(self, include_hidden: bool | None = None) -> Any:
     return self.jsonish_fn(self.data)
 
   def reset(self) -> None:
@@ -931,7 +938,7 @@ class Static(ConfigBase):
   def set_val(self, val: Any) -> NoReturn:
     raise TypeError("Cannot assign to a Static config member")
 
-  def as_jsonish(self, _include_hidden: bool | None = None) -> Any:
+  def as_jsonish(self, include_hidden: bool | None = None) -> Any:
     return self.data
 
   def reset(self) -> NoReturn:
@@ -986,7 +993,7 @@ class Enum(ConfigBase):
       )
     self.data = val
 
-  def as_jsonish(self, _include_hidden: bool | None = None) -> Any:
+  def as_jsonish(self, include_hidden: bool | None = None) -> Any:
     return self.jsonish_fn(self.data)
 
   def reset(self) -> None:

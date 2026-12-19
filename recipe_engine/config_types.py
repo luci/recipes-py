@@ -416,7 +416,11 @@ class Path:
       self.base,
       # Propagate None here so that accidental joins with None raise an error
       # rather than getting silently ignored
-      *[p for p in itertools.chain(self.pieces, pieces) if p or p is None],
+      *[
+        p
+        for p in itertools.chain(self.pieces, pieces)
+        if not isinstance(p, Path) and (p or p is None)
+      ],
     )
 
   def __str__(self) -> str:
