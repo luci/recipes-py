@@ -74,7 +74,7 @@ class CommitList:
   @classmethod
   def from_backend(
     cls,
-    dep: simple_cfg.SimpleRecipeDep,
+    dep: simple_cfg.SimpleDep,
     git_backend: fetch.GitBackend,
   ) -> CommitList:
     """Returns a CommitList given the main repo's recipes.cfg and the repo
@@ -91,6 +91,7 @@ class CommitList:
     # Call updates() before commit_metadata() so a shallow checkout unshallows
     # once via dep.branch rather than fetching twice.
     updates = git_backend.updates(dep.branch, dep.revision)
+    assert git_backend.repo_url is not None
     return CommitList(
       git_backend.repo_url,
       dep.branch,

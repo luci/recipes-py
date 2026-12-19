@@ -92,7 +92,7 @@ class _ConfigFinder:
     self,
     commit_lists_by_repo: Mapping[str, commit_list.CommitList],
     new_repo_commit_list_getter: Callable[
-      [str, simple_cfg.SimpleRecipeDep], commit_list.CommitList
+      [str, simple_cfg.SimpleDep], commit_list.CommitList
     ],
   ) -> None:
     self._commit_lists_by_repo = commit_lists_by_repo
@@ -291,7 +291,7 @@ def _get_roll_candidates_impl(
 
   # Local function so that it can use the value of current_config
   def get_new_repo_commit_list(
-    repo: str, dep: simple_cfg.SimpleRecipeDep
+    repo: str, dep: simple_cfg.SimpleDep
   ) -> commit_list.CommitList:
     # Once a repo is incorporated into the current config, we will no
     # longer re-fetch it
@@ -349,7 +349,7 @@ def _get_roll_candidates_impl(
         mutable_top_level.difference_update(commit.spec.deps)
       top_level_repos = frozenset(mutable_top_level)
 
-    candidate_configs: set[_Config] | list[_Config] = set()
+    candidate_configs: set[_Config] = set()
     for repo, cursor in cursors_by_repo.items():
       if repo not in top_level_repos:
         continue
@@ -371,11 +371,11 @@ def _get_roll_candidates_impl(
     key_fn = lambda c: _score(  # noqa: E731
       commit_lists_by_repo, c, current_config, top_level_repos
     )
-    candidate_configs = sorted(candidate_configs, key=key_fn)
+    sorted_candidate_configs = sorted(candidate_configs, key=key_fn)
 
-    new_revisions: dict[str, str] = {}
+    new_revisions: Mapping[str, str]
 
-    for candidate_config in candidate_configs:
+    for candidate_config in sorted_candidate_configs:
       yielded_configs.add(candidate_config)
       accepted = yield current_config, candidate_config
       if accepted:
@@ -387,18 +387,19 @@ def _get_roll_candidates_impl(
         top_level_repos = None
         break
     else:
-      new_revisions = {}
+      next_revisions: dict[str, str] = {}
       # Only advance the top level repos, the revisions of the top level repos
       # determine the revisions of other repos. The cursors for the other repos
       # will be updated when configs are accepted.
       for repo in top_level_repos:
         next_candidate = cursors_by_repo[repo].next_roll_candidate
         if next_candidate:
-          new_revisions[repo] = next_candidate.revision
+          next_revisions[repo] = next_candidate.revision
 
       # There are no more candidates
-      if not new_revisions:
+      if not next_revisions:
         return
+      new_revisions = next_revisions
 
     for repo, revision in new_revisions.items():
       cursor = cursors_by_repo.get(repo)
