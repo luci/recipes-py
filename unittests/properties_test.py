@@ -241,7 +241,7 @@ class TestProtoProperties(test_env.RecipeEngineUnitTest):
       'run', 'recipe', 'worst_prop="invalid value"'
     )
     self.assertNotEqual(retcode, 0, output)
-    self.assertRegexpMatches(output, r'ParseError.*worst_prop.*invalid value')
+    self.assertRegex(output, r'ParseError.*worst_prop.*invalid value')
 
   def testRecipePropertiesJsonName(self) -> None:
     main = self.deps.main_repo

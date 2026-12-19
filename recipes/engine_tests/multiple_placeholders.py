@@ -35,13 +35,13 @@ class TEST_DEPS(RecipeTestApi):
 
 def RunSteps(api: DEPS) -> None:
   # illegal; multiple unnamed placeholders of the same kind "json.output".
-  with api.assertions.assertRaisesRegexp(
+  with api.assertions.assertRaisesRegex(
     ValueError, r'conflicting .*: \[\'json\.output unnamed\'\]'
   ):
     api.step('step 1', ['cmd', api.json.output(), api.json.output()])
 
   # illegal; multiple named placeholders with the same name
-  with api.assertions.assertRaisesRegexp(
+  with api.assertions.assertRaisesRegex(
     ValueError, r'conflicting .*: \["json\.output named \'bob\'"\]'
   ):
     api.step(

@@ -113,6 +113,8 @@ class AssertionsApi(recipe_api.RecipeApi):
   # non-methods
   _TEST_CASE_PASSTHROUGH_ATTRS = [
     'assertAlmostEqual',
+    'assertCountEqual',
+    # TODO: Remove once downstream recipe repos stop using it (removed in 3.12).
     'assertDictContainsSubset',
     'assertDictEqual',
     'assertEqual',
@@ -133,16 +135,24 @@ class AssertionsApi(recipe_api.RecipeApi):
     'assertNotEqual',
     'assertNotIn',
     'assertNotIsInstance',
-    'assertNotRegexpMatches',
+    'assertNotRegex',
     'assertRaises',
-    'assertRaisesRegexp',
-    'assertRegexpMatches',
+    'assertRaisesRegex',
+    'assertRegex',
     'assertSequenceEqual',
     'assertSetEqual',
     'assertTrue',
     'assertTupleEqual',
     'fail',
   ]
+
+  # Deprecated unittest aliases redirected to their Python 3.12-compatible
+  # equivalents for downstream recipe repos until they migrate.
+  _DEPRECATED_PASSTHROUGH_ALIASES = {
+    'assertNotRegexpMatches': 'assertNotRegex',
+    'assertRaisesRegexp': 'assertRaisesRegex',
+    'assertRegexpMatches': 'assertRegex',
+  }
 
   def __init__(self, *args: Any, **kwargs: Any) -> None:
     super().__init__(*args, **kwargs)
@@ -157,19 +167,11 @@ class AssertionsApi(recipe_api.RecipeApi):
     self.maxDiff = prototype.maxDiff
 
   def __getattr__(self, attr: str) -> Callable[..., Any]:
-    if attr in self._TEST_CASE_PASSTHROUGH_ATTRS:
+    target = self._DEPRECATED_PASSTHROUGH_ALIASES.get(attr, attr)
+    if target in self._TEST_CASE_PASSTHROUGH_ATTRS:
       return make_assertion(
-        attr, longMessage=self.longMessage, maxDiff=self.maxDiff
+        target, longMessage=self.longMessage, maxDiff=self.maxDiff
       )
-    # TODO(crbug/1147793) When python2 support is removed (and all uses are
-    # switch to call assertCountEqual), just add assertCountEqual to
-    # _TEST_CASE_PASSTHROUGH_ATTRS
-    elif attr == 'assertCountEqual':
-      for a in ('assertCountEqual', 'assertItemsEqual'):
-        if hasattr(unittest.TestCase, a):
-          return make_assertion(
-            a, longMessage=self.longMessage, maxDiff=self.maxDiff
-          )
     raise AttributeError(
       "'%s' object has no attribute '%s'" % (type(self).__name__, attr)
     )
