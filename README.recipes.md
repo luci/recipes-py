@@ -5071,9 +5071,9 @@ Returns a random UUID string.
 
 Thin API for parsing semver strings into comparable object.
 
-#### **class [VersionApi](/recipe_modules/version/api.py#15)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
+#### **class [VersionApi](/recipe_modules/version/api.py#16)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&emsp; **@staticmethod**<br>&mdash; **def [parse](/recipe_modules/version/api.py#16)(version: str):**
+&emsp; **@staticmethod**<br>&mdash; **def [parse](/recipe_modules/version/api.py#17)(version: str):**
 
 Parse implements PEP 440 parsing for semvers.
 
