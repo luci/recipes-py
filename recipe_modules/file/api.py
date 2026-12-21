@@ -547,6 +547,8 @@ class FileApi(recipe_api.RecipeApi):
       * include_log: Include step log of read proto.
       * decoding_kwargs: Passed directly to the chosen encoder. See proto
         module for details.
+
+    Raises: file.Error if the file cannot be read or fails to decode.
     """
     self.m.path.assert_absolute(source)
     decoding_kwargs = decoding_kwargs or {}
@@ -565,6 +567,11 @@ class FileApi(recipe_api.RecipeApi):
       ],
       step_test_data=step_test_data,
     )
+    if result.proto.output is None:
+      result.presentation.status = self.m.step.FAILURE
+      msg = f'failed to decode {codec} proto'
+      result.presentation.step_text = msg
+      raise self.Error(name, '', msg)
     if include_log:
       result.presentation.logs[self.m.path.basename(source)] = (
         self.m.proto.encode(
