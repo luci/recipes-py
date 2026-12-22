@@ -44,6 +44,7 @@ class PlatformApi(recipe_api.RecipeApi):
     self._bits = norm_bits(platform.machine())
 
     if self._test_data.enabled:
+      assert isinstance(self._test_data, recipe_api.ModuleTestData)
       # Default to linux/64, unless test case says otherwise.
       self._name = PlatformApi.normalize_platform_name(
         self._test_data.get('name', 'linux')
@@ -133,6 +134,7 @@ class PlatformApi(recipe_api.RecipeApi):
   def cpu_count(self) -> int:
     """The number of logical CPU cores (i.e. including hyper-threaded cores),
     according to `psutil.cpu_count(True)`."""
+    assert self._num_logical_cores is not None
     return self._num_logical_cores
 
   @staticmethod
