@@ -19,6 +19,7 @@ from recipe_engine import recipe_api
 
 class GeneratorScriptApi(recipe_api.RecipeApi):
   m: generator_script.DEPS
+  test_api: generator_script.TEST_API
 
   ALLOWED_KEYS = frozenset(
     [

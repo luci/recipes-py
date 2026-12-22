@@ -36,6 +36,7 @@ class BcidReporterApi(recipe_api.RecipeApi):
   """API for interacting with Provenance server using the broker tool."""
 
   m: bcid_reporter.DEPS
+  test_api: bcid_reporter.TEST_API
 
   def __init__(self, **kwargs: Any) -> None:
     super().__init__(**kwargs)

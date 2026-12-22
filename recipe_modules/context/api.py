@@ -87,6 +87,7 @@ class State(PerGreenletState):
 
 class ContextApi(recipe_api.RecipeApi):
   m: context.DEPS
+  test_api: context.TEST_API
 
   _lucictx_client = recipe_api.RequireClient('lucictx')
 

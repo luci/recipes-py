@@ -6,10 +6,14 @@
 
 from __future__ import annotations
 
+from RECIPE_MODULES.recipe_engine import warning
+
 from recipe_engine import recipe_api
 
 
 class WarningApi(recipe_api.RecipeApi):
+  test_api: warning.TEST_API
+
   def issue(self, name: str) -> None:  # pragma: no cover
     """Issues an execution warning.
 

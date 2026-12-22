@@ -528,8 +528,13 @@ class RecipeApi:
     # Otherwise inject into 'self.m'
     self.m: Any = util.ModuleInjectionSite(self)
 
-    # If our module has a test api, it gets injected here.
-    self.test_api: recipe_test_api.RecipeTestApi | None = None
+    # Our module's test api. The engine injects it right after construction,
+    # before `initialize()`.
+    #
+    # Typed `Any`, like `m`, so that subclasses can redeclare it as
+    # `test_api: <module>.TEST_API`: type checkers reject narrowing a mutable
+    # attribute which has a specific type in the base class.
+    self.test_api: Any = None
 
     # Config goes here.
     self.c: Any = None

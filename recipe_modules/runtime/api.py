@@ -7,6 +7,8 @@ from __future__ import annotations
 from typing import Any
 from PB.recipe_modules.recipe_engine.runtime import properties as properties_pb
 
+from RECIPE_MODULES.recipe_engine import runtime
+
 from recipe_engine import recipe_api
 
 from recipe_engine.internal.global_shutdown import GLOBAL_SHUTDOWN
@@ -17,6 +19,8 @@ class RuntimeApi(recipe_api.RecipeApi):
 
   For example, when migrating builders from Buildbot to pure LUCI stack.
   """
+
+  test_api: runtime.TEST_API
 
   def __init__(
     self, properties: properties_pb.InputProperties, **kwargs: Any

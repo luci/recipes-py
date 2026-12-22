@@ -35,6 +35,7 @@ from PB.go.chromium.org.luci.buildbucket.proto import common as common_pb2
 
 class StepApi(recipe_api.RecipeApi):
   m: step.DEPS
+  test_api: step.TEST_API
 
   step_client = recipe_api.RequireClient('step')
 

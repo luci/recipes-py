@@ -1288,6 +1288,7 @@ class SwarmingApi(recipe_api.RecipeApi):
   """
 
   m: swarming.DEPS
+  test_api: swarming.TEST_API
   TaskState = TaskState
   TaskResult = TaskResult
 

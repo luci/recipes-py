@@ -26,6 +26,7 @@ class CQApi(recipe_api.RecipeApi):
   """This module is a thin wrapper of the cv module."""
 
   m: cq.DEPS
+  test_api: cq.TEST_API
 
   def __init__(self, props: cq_pb.Input, *args: Any, **kwargs: Any) -> None:
     super().__init__(*args, **kwargs)

@@ -49,6 +49,7 @@ class ResultDBAPI(recipe_api.RecipeApi):
   """A module for interacting with ResultDB."""
 
   m: resultdb_mod.DEPS
+  test_api: resultdb_mod.TEST_API
 
   # Maximum number of requests in a batch RPC.
   _BATCH_SIZE = 500

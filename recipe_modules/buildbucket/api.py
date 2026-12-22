@@ -64,6 +64,7 @@ class BuildbucketApi(recipe_api.RecipeApi):
   """A module for interacting with buildbucket."""
 
   m: buildbucket.DEPS
+  test_api: buildbucket.TEST_API
 
   INHERIT = Inherit.INHERIT
 

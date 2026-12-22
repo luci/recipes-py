@@ -296,6 +296,7 @@ class CIPDApi(recipe_api.RecipeApi):
   """
 
   m: cipd.DEPS
+  test_api: cipd.TEST_API
   PackageDefinition = PackageDefinition
   EnsureFile = EnsureFile
   Metadata = Metadata

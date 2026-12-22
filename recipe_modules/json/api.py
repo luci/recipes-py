@@ -150,6 +150,7 @@ class JsonOutputPlaceholder(recipe_util.OutputPlaceholder):
 
 class JsonApi(recipe_api.RecipeApi):
   m: json_mod.DEPS
+  test_api: json_mod.TEST_API
 
   @staticmethod
   def dumps(*args: Any, **kwargs: Any) -> str:

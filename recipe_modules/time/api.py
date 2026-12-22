@@ -122,6 +122,7 @@ class exponential_retry:
 
 class TimeApi(recipe_api.RecipeApi):
   m: time_mod.DEPS
+  test_api: time_mod.TEST_API
 
   def __init__(self, **kwargs: Any) -> None:
     super().__init__(**kwargs)

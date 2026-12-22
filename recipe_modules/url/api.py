@@ -21,6 +21,7 @@ from recipe_engine import recipe_api
 
 class UrlApi(recipe_api.RecipeApi):
   m: url.DEPS
+  test_api: url.TEST_API
 
   quote = staticmethod(quote)
   unquote = staticmethod(unquote)

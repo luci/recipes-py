@@ -36,6 +36,7 @@ class PropertiesApi(recipe_api.RecipeApi, collections.abc.Mapping):
   can use it like a read-only dict."""
 
   m: properties.DEPS
+  test_api: properties.TEST_API
 
   properties_client = recipe_api.RequireClient('properties')
 

@@ -33,6 +33,7 @@ class LuciConfigApi(recipe_api.RecipeApi):
   """
 
   m: luci_config.DEPS
+  test_api: luci_config.TEST_API
 
   def __init__(self, *args: Any, **kwargs: Any) -> None:
     super().__init__(*args, **kwargs)

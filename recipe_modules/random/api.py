@@ -27,12 +27,16 @@ from __future__ import annotations
 from typing import Any
 from PB.recipe_modules.recipe_engine.random import properties as properties_pb
 
+from RECIPE_MODULES.recipe_engine import random as random_mod
+
 import random
 
 from recipe_engine import recipe_api
 
 
 class RandomApi(recipe_api.RecipeApi):
+  test_api: random_mod.TEST_API
+
   def __init__(
     self, props: properties_pb.InputProperties, **kwargs: Any
   ) -> None:

@@ -29,6 +29,7 @@ from PB.go.chromium.org.luci.buildbucket.proto import build as build_pb2
 
 class LegacyAnnotationApi(recipe_api.RecipeApi):
   m: legacy_annotation.DEPS
+  test_api: legacy_annotation.TEST_API
 
   concurrency_client = recipe_api.RequireClient('concurrency')
   step_client = recipe_api.RequireClient('step')

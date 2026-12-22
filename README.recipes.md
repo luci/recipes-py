@@ -381,14 +381,14 @@ def GenTests(api):
 
 API for interacting with Provenance server using the broker tool.
 
-&emsp; **@property**<br>&mdash; **def [bcid\_reporter\_path](/recipe_modules/bcid_reporter/api.py#49)(self):**
+&emsp; **@property**<br>&mdash; **def [bcid\_reporter\_path](/recipe_modules/bcid_reporter/api.py#50)(self):**
 
 Returns the path to the broker binary.
 
 When the property is accessed the first time, the latest stable, released
 broker will be installed using cipd.
 
-&mdash; **def [create\_from\_pkg](/recipe_modules/bcid_reporter/api.py#282)(self, pkg_def: cipd_api.CIPDApi.PackageDefinition, refs: (Sequence[str] | None)=None, tags: (Mapping[(str, str)] | None)=None, metadata: (Sequence[cipd_api.CIPDApi.Metadata] | None)=None, compression_level: (cipd_api.CIPDApi.CompressionLevel | None)=None, verification_timeout: (str | None)=None):**
+&mdash; **def [create\_from\_pkg](/recipe_modules/bcid_reporter/api.py#283)(self, pkg_def: cipd_api.CIPDApi.PackageDefinition, refs: (Sequence[str] | None)=None, tags: (Mapping[(str, str)] | None)=None, metadata: (Sequence[cipd_api.CIPDApi.Metadata] | None)=None, compression_level: (cipd_api.CIPDApi.CompressionLevel | None)=None, verification_timeout: (str | None)=None):**
 
 Builds and uploads a package based on a PackageDefinition object and
 reports cipd digest to local provenance server.
@@ -408,7 +408,7 @@ Args:
 
 Returns the CIPDApi.Pin instance.
 
-&mdash; **def [create\_from\_yaml](/recipe_modules/bcid_reporter/api.py#229)(self, pkg_def: config_types.Path, refs: (Sequence[str] | None)=None, tags: (Mapping[(str, str)] | None)=None, metadata: (Sequence[cipd_api.CIPDApi.Metadata] | None)=None, pkg_vars: (Mapping[(str, str)] | None)=None, compression_level: (cipd_api.CIPDApi.CompressionLevel | None)=None, verification_timeout: (str | None)=None):**
+&mdash; **def [create\_from\_yaml](/recipe_modules/bcid_reporter/api.py#230)(self, pkg_def: config_types.Path, refs: (Sequence[str] | None)=None, tags: (Mapping[(str, str)] | None)=None, metadata: (Sequence[cipd_api.CIPDApi.Metadata] | None)=None, pkg_vars: (Mapping[(str, str)] | None)=None, compression_level: (cipd_api.CIPDApi.CompressionLevel | None)=None, verification_timeout: (str | None)=None):**
 
 Builds and uploads a package based on on-disk YAML package definition
 file and reports cipd digest to local provenance server.
@@ -430,7 +430,7 @@ Args:
 
 Returns the CIPDApi.Pin instance.
 
-&emsp; **@contextlib.contextmanager**<br>&mdash; **def [path\_env](/recipe_modules/bcid_reporter/api.py#62)(self):**
+&emsp; **@contextlib.contextmanager**<br>&mdash; **def [path\_env](/recipe_modules/bcid_reporter/api.py#63)(self):**
 
 Ensures snoopy_broker is installed and adds its directory to PATH.
 
@@ -442,7 +442,7 @@ when the stage is over.
 Reports the "start" stage when entering the context and the
 "upload-complete" stage when leaving it, even if the wrapped block raised.
 
-&emsp; **@retry()**<br>&mdash; **def [report\_cipd](/recipe_modules/bcid_reporter/api.py#116)(self, digest: str, pkg: str, iid: str, attestation: (config_types.Path | str), server_url: (str | None)=None):**
+&emsp; **@retry()**<br>&mdash; **def [report\_cipd](/recipe_modules/bcid_reporter/api.py#117)(self, digest: str, pkg: str, iid: str, attestation: (config_types.Path | str), server_url: (str | None)=None):**
 
 Reports cipd digest to local provenance server.
 
@@ -457,7 +457,7 @@ Args:
   * server_url (Optional[str]) - URL for the local provenance server, the
     broker tool will use default if not specified.
 
-&emsp; **@retry()**<br>&mdash; **def [report\_gcs](/recipe_modules/bcid_reporter/api.py#156)(self, digest: str, guri: str, server_url: (str | None)=None):**
+&emsp; **@retry()**<br>&mdash; **def [report\_gcs](/recipe_modules/bcid_reporter/api.py#157)(self, digest: str, guri: str, server_url: (str | None)=None):**
 
 Reports gcs digest to local provenance server.
 
@@ -471,7 +471,7 @@ Args:
   * server_url (Optional[str]) - URL for the local provenance server, the
     broker tool will use default if not specified.
 
-&emsp; **@retry()**<br>&mdash; **def [report\_sbom](/recipe_modules/bcid_reporter/api.py#186)(self, digest: str, guri: str, sbom_subjects: ((list[str] | str) | None)=None, server_url: (str | None)=None):**
+&emsp; **@retry()**<br>&mdash; **def [report\_sbom](/recipe_modules/bcid_reporter/api.py#187)(self, digest: str, guri: str, sbom_subjects: ((list[str] | str) | None)=None, server_url: (str | None)=None):**
 
 Reports SBOM gcs digest to local provenance server.
 
@@ -488,7 +488,7 @@ Args:
   * server_url (Optional[str]) - URL for the local provenance server, the
     broker tool will use default if not specified.
 
-&emsp; **@retry(raise_on_failure=False)**<br>&mdash; **def [report\_stage](/recipe_modules/bcid_reporter/api.py#83)(self, stage: str, server_url: (str | None)=None):**
+&emsp; **@retry(raise_on_failure=False)**<br>&mdash; **def [report\_stage](/recipe_modules/bcid_reporter/api.py#84)(self, stage: str, server_url: (str | None)=None):**
 
 Reports task stage to local provenance server. This is best-effort and
 won't abort the execution on errors.
@@ -564,7 +564,7 @@ https://godoc.org/go.chromium.org/luci/buildbucket/client/cmd/buildbucket
 
 A module for interacting with buildbucket.
 
-&mdash; **def [add\_tags\_to\_current\_build](/recipe_modules/buildbucket/api.py#326)(self, tags: Sequence[common_pb2.StringPair]):**
+&mdash; **def [add\_tags\_to\_current\_build](/recipe_modules/buildbucket/api.py#327)(self, tags: Sequence[common_pb2.StringPair]):**
 
 Adds arbitrary tags during the runtime of a build.
 
@@ -572,36 +572,36 @@ Args:
 * tags: tags to add. May contain duplicates. Empty tag values won't remove
   existing tags with matching keys, since tags can only be added.
 
-&emsp; **@property**<br>&mdash; **def [backend\_hostname](/recipe_modules/buildbucket/api.py#1368)(self):**
+&emsp; **@property**<br>&mdash; **def [backend\_hostname](/recipe_modules/buildbucket/api.py#1369)(self):**
 
 Returns the backend hostname for the build.
 If it is legacy swarming build then the swarming hostname will be returned.
 
-&emsp; **@property**<br>&mdash; **def [backend\_task\_dimensions](/recipe_modules/buildbucket/api.py#1377)(self):**
+&emsp; **@property**<br>&mdash; **def [backend\_task\_dimensions](/recipe_modules/buildbucket/api.py#1378)(self):**
 
 Returns the task dimensions used by the task for the build.
 
-&mdash; **def [backend\_task\_dimensions\_from\_build](/recipe_modules/buildbucket/api.py#1382)(self, build: (build_pb2.Build | None)=None):**
+&mdash; **def [backend\_task\_dimensions\_from\_build](/recipe_modules/buildbucket/api.py#1383)(self, build: (build_pb2.Build | None)=None):**
 
 Returns the task dimensions for the provided build.
 If no build is provided, then self.build will be used.
 
-&emsp; **@property**<br>&mdash; **def [backend\_task\_id](/recipe_modules/buildbucket/api.py#1395)(self):**
+&emsp; **@property**<br>&mdash; **def [backend\_task\_id](/recipe_modules/buildbucket/api.py#1396)(self):**
 
 Returns the task id of the task for the build.
 
-&mdash; **def [backend\_task\_id\_from\_build](/recipe_modules/buildbucket/api.py#1400)(self, build: (build_pb2.Build | None)=None):**
+&mdash; **def [backend\_task\_id\_from\_build](/recipe_modules/buildbucket/api.py#1401)(self, build: (build_pb2.Build | None)=None):**
 
 Returns the task id of the task for the provided build.
 If no build is provided, then self.build will be used.
 
-&emsp; **@property**<br>&mdash; **def [bucket\_v1](/recipe_modules/buildbucket/api.py#1350)(self):**
+&emsp; **@property**<br>&mdash; **def [bucket\_v1](/recipe_modules/buildbucket/api.py#1351)(self):**
 
 Returns bucket name in v1 format.
 
 Mostly useful for scheduling new builds using v1 API.
 
-&emsp; **@property**<br>&mdash; **def [build](/recipe_modules/buildbucket/api.py#173)(self):**
+&emsp; **@property**<br>&mdash; **def [build](/recipe_modules/buildbucket/api.py#174)(self):**
 
 Returns current build as a `buildbucket.v2.Build` protobuf message.
 
@@ -618,11 +618,11 @@ much information as possible. Some fields may be left empty, violating
 the rules described in the .proto files.
 If the current build is not a buildbucket build, returned `build.id` is 0.
 
-&mdash; **def [build\_url](/recipe_modules/buildbucket/api.py#237)(self, \*, host: (str | None)=None, build_id: ((int | str) | None)=None, build: (build_pb2.Build | None)=None):**
+&mdash; **def [build\_url](/recipe_modules/buildbucket/api.py#238)(self, \*, host: (str | None)=None, build_id: ((int | str) | None)=None, build: (build_pb2.Build | None)=None):**
 
 Returns url to a build. Defaults to current build.
 
-&emsp; **@property**<br>&mdash; **def [builder\_cache\_path](/recipe_modules/buildbucket/api.py#355)(self):**
+&emsp; **@property**<br>&mdash; **def [builder\_cache\_path](/recipe_modules/buildbucket/api.py#356)(self):**
 
 Path to the builder cache directory.
 
@@ -631,26 +631,26 @@ It remains on the bot from build to build.
 See "Builder cache" in
 https://chromium.googlesource.com/infra/luci/luci-go/+/main/buildbucket/proto/project_config.proto
 
-&emsp; **@property**<br>&mdash; **def [builder\_full\_name](/recipe_modules/buildbucket/api.py#197)(self):**
+&emsp; **@property**<br>&mdash; **def [builder\_full\_name](/recipe_modules/buildbucket/api.py#198)(self):**
 
 Returns the full builder name: {project}/{bucket}/{builder}.
 
-&emsp; **@property**<br>&mdash; **def [builder\_name](/recipe_modules/buildbucket/api.py#192)(self):**
+&emsp; **@property**<br>&mdash; **def [builder\_name](/recipe_modules/buildbucket/api.py#193)(self):**
 
 Returns builder name. Shortcut for `.build.builder.builder`.
 
-&emsp; **@property**<br>&mdash; **def [builder\_realm](/recipe_modules/buildbucket/api.py#207)(self):**
+&emsp; **@property**<br>&mdash; **def [builder\_realm](/recipe_modules/buildbucket/api.py#208)(self):**
 
 Returns the LUCI realm name of the current build.
 
 Raises `InfraFailure` if the build proto doesn't have `project` or `bucket`
 set. This can happen in tests that don't properly mock build proto.
 
-&mdash; **def [builder\_url](/recipe_modules/buildbucket/api.py#220)(self, \*, host: (str | None)=None, project: (str | None)=None, bucket: (str | None)=None, builder: (str | None)=None, build: (build_pb2.Build | None)=None):**
+&mdash; **def [builder\_url](/recipe_modules/buildbucket/api.py#221)(self, \*, host: (str | None)=None, project: (str | None)=None, bucket: (str | None)=None, builder: (str | None)=None, build: (build_pb2.Build | None)=None):**
 
 Returns url to a builder. Defaults to current builder.
 
-&mdash; **def [cancel\_build](/recipe_modules/buildbucket/api.py#989)(self, build_id: (int | str), reason: (str | None)=None, step_name: (str | None)=None):**
+&mdash; **def [cancel\_build](/recipe_modules/buildbucket/api.py#990)(self, build_id: (int | str), reason: (str | None)=None, step_name: (str | None)=None):**
 
 Cancel the build associated with the provided build ID.
 
@@ -663,7 +663,7 @@ Returns:
   None if build is successfully canceled. Otherwise, an InfraFailure will
   be raised
 
-&mdash; **def [collect\_build](/recipe_modules/buildbucket/api.py#1133)(self, build_id: int, \*\*kwargs: Any):**
+&mdash; **def [collect\_build](/recipe_modules/buildbucket/api.py#1134)(self, build_id: int, \*\*kwargs: Any):**
 
 Shorthand for `collect_builds` below, but for a single build only.
 
@@ -674,7 +674,7 @@ Returns:
   [Build](https://chromium.googlesource.com/infra/luci/luci-go/+/main/buildbucket/proto/build.proto).
   for the ended build.
 
-&mdash; **def [collect\_builds](/recipe_modules/buildbucket/api.py#1146)(self, build_ids: Sequence[(int | str)], interval: (int | None)=None, timeout: (int | None)=None, step_name: (str | None)=None, raise_if_unsuccessful: bool=False, url_title_fn: (UrlTitleFunction | None)=None, mirror_status: bool=False, fields: Collection[str]=DEFAULT_FIELDS, cost: (engine_types.ResourceCost | None)=None, eager: bool=False):**
+&mdash; **def [collect\_builds](/recipe_modules/buildbucket/api.py#1147)(self, build_ids: Sequence[(int | str)], interval: (int | None)=None, timeout: (int | None)=None, step_name: (str | None)=None, raise_if_unsuccessful: bool=False, url_title_fn: (UrlTitleFunction | None)=None, mirror_status: bool=False, fields: Collection[str]=DEFAULT_FIELDS, cost: (engine_types.ResourceCost | None)=None, eager: bool=False):**
 
 Waits for a set of builds to end and returns their details.
 
@@ -701,7 +701,7 @@ Returns:
   [Build](https://chromium.googlesource.com/infra/luci/luci-go/+/main/buildbucket/proto/build.proto)
   for all specified builds.
 
-&mdash; **def [get](/recipe_modules/buildbucket/api.py#1103)(self, build_id: int, url_title_fn: (UrlTitleFunction | None)=None, step_name: (str | None)=None, fields: Collection[str]=DEFAULT_FIELDS, test_data: (build_pb2.Build | None)=None):**
+&mdash; **def [get](/recipe_modules/buildbucket/api.py#1104)(self, build_id: int, url_title_fn: (UrlTitleFunction | None)=None, step_name: (str | None)=None, fields: Collection[str]=DEFAULT_FIELDS, test_data: (build_pb2.Build | None)=None):**
 
 Gets a build.
 
@@ -716,7 +716,7 @@ Args:
 Returns:
   A build_pb2.Build.
 
-&mdash; **def [get\_multi](/recipe_modules/buildbucket/api.py#1036)(self, build_ids: Sequence[(int | str)], url_title_fn: (UrlTitleFunction | None)=None, step_name: (str | None)=None, fields: Collection[str]=DEFAULT_FIELDS, test_data: (Sequence[build_pb2.Build] | None)=None):**
+&mdash; **def [get\_multi](/recipe_modules/buildbucket/api.py#1037)(self, build_ids: Sequence[(int | str)], url_title_fn: (UrlTitleFunction | None)=None, step_name: (str | None)=None, fields: Collection[str]=DEFAULT_FIELDS, test_data: (Sequence[build_pb2.Build] | None)=None):**
 
 Gets multiple builds.
 
@@ -731,7 +731,7 @@ Args:
 Returns:
   A dict {build_id: build_pb2.Build}.
 
-&emsp; **@property**<br>&mdash; **def [gitiles\_commit](/recipe_modules/buildbucket/api.py#253)(self):**
+&emsp; **@property**<br>&mdash; **def [gitiles\_commit](/recipe_modules/buildbucket/api.py#254)(self):**
 
 Returns input gitiles commit. Shortcut for `.build.input.gitiles_commit`.
 
@@ -740,17 +740,17 @@ For value format, see
 
 Never returns None, but sub-fields may be empty.
 
-&mdash; **def [hide\_current\_build\_in\_gerrit](/recipe_modules/buildbucket/api.py#351)(self):**
+&mdash; **def [hide\_current\_build\_in\_gerrit](/recipe_modules/buildbucket/api.py#352)(self):**
 
 Hides the build in UI
 
-&emsp; **@host.setter**<br>&mdash; **def [host](/recipe_modules/buildbucket/api.py#145)(self, value: str):**
+&emsp; **@host.setter**<br>&mdash; **def [host](/recipe_modules/buildbucket/api.py#146)(self, value: str):**
 
-&mdash; **def [is\_critical](/recipe_modules/buildbucket/api.py#264)(self, build: (build_pb2.Build | None)=None):**
+&mdash; **def [is\_critical](/recipe_modules/buildbucket/api.py#265)(self, build: (build_pb2.Build | None)=None):**
 
 Returns True if the build is critical. Build defaults to the current one.
 
-&mdash; **def [list\_builders](/recipe_modules/buildbucket/api.py#779)(self, project: str, bucket: str, step_name: (str | None)=None):**
+&mdash; **def [list\_builders](/recipe_modules/buildbucket/api.py#780)(self, project: str, bucket: str, step_name: (str | None)=None):**
 
 Lists configured builders in a bucket.
 
@@ -762,7 +762,7 @@ Returns:
   A list of builder names, excluding the project and bucket
   (e.g. 'betty-pi-arc-release-main').
 
-&mdash; **def [run](/recipe_modules/buildbucket/api.py#379)(self, schedule_build_requests: Sequence[builds_service_pb2.ScheduleBuildRequest], collect_interval: (int | None)=None, timeout: (int | None)=None, url_title_fn: (UrlTitleFunction | None)=None, step_name: (str | None)=None, raise_if_unsuccessful: bool=False, eager: bool=False):**
+&mdash; **def [run](/recipe_modules/buildbucket/api.py#380)(self, schedule_build_requests: Sequence[builds_service_pb2.ScheduleBuildRequest], collect_interval: (int | None)=None, timeout: (int | None)=None, url_title_fn: (UrlTitleFunction | None)=None, step_name: (str | None)=None, raise_if_unsuccessful: bool=False, eager: bool=False):**
 
 Runs builds and returns results.
 
@@ -774,7 +774,7 @@ Returns:
   [Builds](https://chromium.googlesource.com/infra/luci/luci-go/+/main/buildbucket/proto/build.proto)
   in the same order as schedule_build_requests.
 
-&mdash; **def [schedule](/recipe_modules/buildbucket/api.py#649)(self, schedule_build_requests: Sequence[builds_service_pb2.ScheduleBuildRequest], url_title_fn: (UrlTitleFunction | None)=None, step_name: (str | None)=None, include_sub_invs: bool=True):**
+&mdash; **def [schedule](/recipe_modules/buildbucket/api.py#650)(self, schedule_build_requests: Sequence[builds_service_pb2.ScheduleBuildRequest], url_title_fn: (UrlTitleFunction | None)=None, step_name: (str | None)=None, include_sub_invs: bool=True):**
 
 Schedules a batch of builds.
 
@@ -805,7 +805,7 @@ Returns:
 Raises:
   `InfraFailure` if any of the requests fail.
 
-&mdash; **def [schedule\_request](/recipe_modules/buildbucket/api.py#415)(self, builder: str, project: (str | Inherit)=INHERIT, bucket: (str | Inherit)=INHERIT, properties: (Mapping[(str, Any)] | None)=None, experimental: (common_pb2.Trinary | Inherit)=INHERIT, experiments: (Mapping[(str, bool)] | None)=None, gitiles_commit: (common_pb2.GitilesCommit | Inherit)=INHERIT, gerrit_changes: (Sequence[common_pb2.GerritChange] | Inherit)=INHERIT, tags: (Sequence[common_pb2.StringPair] | None)=None, inherit_buildsets: bool=True, swarming_parent_run_id: (str | None)=None, dimensions: (Sequence[common_pb2.RequestedDimension] | None)=None, priority: ((int | None) | Inherit)=INHERIT, critical: ((bool | common_pb2.Trinary) | Inherit)=INHERIT, exe_cipd_version: ((str | Inherit) | None)=None, fields: Collection[str]=DEFAULT_FIELDS, can_outlive_parent: (bool | None)=None, as_shadow_if_parent_is_led: bool=False, led_inherit_parent: bool=False):**
+&mdash; **def [schedule\_request](/recipe_modules/buildbucket/api.py#416)(self, builder: str, project: (str | Inherit)=INHERIT, bucket: (str | Inherit)=INHERIT, properties: (Mapping[(str, Any)] | None)=None, experimental: (common_pb2.Trinary | Inherit)=INHERIT, experiments: (Mapping[(str, bool)] | None)=None, gitiles_commit: (common_pb2.GitilesCommit | Inherit)=INHERIT, gerrit_changes: (Sequence[common_pb2.GerritChange] | Inherit)=INHERIT, tags: (Sequence[common_pb2.StringPair] | None)=None, inherit_buildsets: bool=True, swarming_parent_run_id: (str | None)=None, dimensions: (Sequence[common_pb2.RequestedDimension] | None)=None, priority: ((int | None) | Inherit)=INHERIT, critical: ((bool | common_pb2.Trinary) | Inherit)=INHERIT, exe_cipd_version: ((str | Inherit) | None)=None, fields: Collection[str]=DEFAULT_FIELDS, can_outlive_parent: (bool | None)=None, as_shadow_if_parent_is_led: bool=False, led_inherit_parent: bool=False):**
 
 Creates a new `ScheduleBuildRequest` message with reasonable defaults.
 
@@ -893,7 +893,7 @@ Args:
   agent_input and exe from its parent led build. It only takes effect if
   the parent is a led build and `as_shadow_if_parent_is_led` is True.
 
-&mdash; **def [search](/recipe_modules/buildbucket/api.py#808)(self, predicate: builds_service_pb2.BuildPredicate, limit: (int | None)=None, url_title_fn: (UrlTitleFunction | None)=None, report_build: bool=True, step_name: (str | None)=None, fields: Collection[str]=DEFAULT_FIELDS, timeout: (int | None)=None, test_data: (Sequence[build_pb2.Build] | None)=None):**
+&mdash; **def [search](/recipe_modules/buildbucket/api.py#809)(self, predicate: builds_service_pb2.BuildPredicate, limit: (int | None)=None, url_title_fn: (UrlTitleFunction | None)=None, report_build: bool=True, step_name: (str | None)=None, fields: Collection[str]=DEFAULT_FIELDS, timeout: (int | None)=None, test_data: (Sequence[build_pb2.Build] | None)=None):**
 
 Searches builds with one predicate.
 
@@ -913,7 +913,7 @@ batch response as a whole and take advantage of the proto recipe for direct
 encoding/decoding. And the limit could be used as the page_size in
 SearchBuildsRequest.
 
-&mdash; **def [search\_with\_multiple\_predicates](/recipe_modules/buildbucket/api.py#885)(self, predicate: Sequence[builds_service_pb2.BuildPredicate], limit: (int | None)=None, url_title_fn: (UrlTitleFunction | None)=None, report_build: bool=True, step_name: (str | None)=None, fields: Collection[str]=DEFAULT_FIELDS, timeout: (int | None)=None, test_data: (Sequence[build_pb2.Build] | None)=None):**
+&mdash; **def [search\_with\_multiple\_predicates](/recipe_modules/buildbucket/api.py#886)(self, predicate: Sequence[builds_service_pb2.BuildPredicate], limit: (int | None)=None, url_title_fn: (UrlTitleFunction | None)=None, report_build: bool=True, step_name: (str | None)=None, fields: Collection[str]=DEFAULT_FIELDS, timeout: (int | None)=None, test_data: (Sequence[build_pb2.Build] | None)=None):**
 
 Searches for builds with multiple predicates.
 
@@ -951,7 +951,7 @@ Args:
 Returns:
   A list of builds ordered newest-to-oldest.
 
-&mdash; **def [set\_output\_gitiles\_commit](/recipe_modules/buildbucket/api.py#269)(self, gitiles_commit: common_pb2.GitilesCommit):**
+&mdash; **def [set\_output\_gitiles\_commit](/recipe_modules/buildbucket/api.py#270)(self, gitiles_commit: common_pb2.GitilesCommit):**
 
 Sets `buildbucket.v2.Build.output.gitiles_commit` field.
 
@@ -969,34 +969,34 @@ Args:
 
 Can be called at most once per build.
 
-&emsp; **@property**<br>&mdash; **def [shadowed\_bucket](/recipe_modules/buildbucket/api.py#1502)(self):**
+&emsp; **@property**<br>&mdash; **def [shadowed\_bucket](/recipe_modules/buildbucket/api.py#1503)(self):**
 
-&emsp; **@property**<br>&mdash; **def [swarming\_bot\_dimensions](/recipe_modules/buildbucket/api.py#1413)(self):**
+&emsp; **@property**<br>&mdash; **def [swarming\_bot\_dimensions](/recipe_modules/buildbucket/api.py#1414)(self):**
 
 Returns the swarming bot dimensions for the build.
 
-&mdash; **def [swarming\_bot\_dimensions\_from\_build](/recipe_modules/buildbucket/api.py#1418)(self, build: (build_pb2.Build | None)=None):**
+&mdash; **def [swarming\_bot\_dimensions\_from\_build](/recipe_modules/buildbucket/api.py#1419)(self, build: (build_pb2.Build | None)=None):**
 
 Returns the swarming bot dimensions for the provided build.
 If no build is provided, then self.build will be used.
 
-&emsp; **@property**<br>&mdash; **def [swarming\_parent\_run\_id](/recipe_modules/buildbucket/api.py#1447)(self):**
+&emsp; **@property**<br>&mdash; **def [swarming\_parent\_run\_id](/recipe_modules/buildbucket/api.py#1448)(self):**
 
 Returns the parent_run_id (swarming specific) used in the task.
 
-&emsp; **@property**<br>&mdash; **def [swarming\_priority](/recipe_modules/buildbucket/api.py#1469)(self):**
+&emsp; **@property**<br>&mdash; **def [swarming\_priority](/recipe_modules/buildbucket/api.py#1470)(self):**
 
 Returns the priority (swarming specific) of the task.
 
-&emsp; **@property**<br>&mdash; **def [swarming\_task\_service\_account](/recipe_modules/buildbucket/api.py#1486)(self):**
+&emsp; **@property**<br>&mdash; **def [swarming\_task\_service\_account](/recipe_modules/buildbucket/api.py#1487)(self):**
 
 Returns the swarming specific service account used in the task.
 
-&emsp; **@staticmethod**<br>&mdash; **def [tags](/recipe_modules/buildbucket/api.py#321)(\*\*tags: (Sequence[str] | str)):**
+&emsp; **@staticmethod**<br>&mdash; **def [tags](/recipe_modules/buildbucket/api.py#322)(\*\*tags: (Sequence[str] | str)):**
 
 Alias for tags in util.py. See doc there.
 
-&mdash; **def [use\_service\_account\_key](/recipe_modules/buildbucket/api.py#159)(self, key_path: (config_types.Path | str)):**
+&mdash; **def [use\_service\_account\_key](/recipe_modules/buildbucket/api.py#160)(self, key_path: (config_types.Path | str)):**
 
 Tells this module to start using given service account key for auth.
 
@@ -1009,7 +1009,7 @@ should not use this.
 Args:
 *  key_path: a path to JSON file with service account credentials.
 
-&emsp; **@contextlib.contextmanager**<br>&mdash; **def [with\_host](/recipe_modules/buildbucket/api.py#149)(self, host: str):**
+&emsp; **@contextlib.contextmanager**<br>&mdash; **def [with\_host](/recipe_modules/buildbucket/api.py#150)(self, host: str):**
 
 Set the buildbucket host while in context, then reverts it.
 ### *recipe_modules* / [cas](/recipe_modules/cas)
@@ -1160,7 +1160,7 @@ Attributes:
   * max_threads (int) - Number of worker threads for extracting packages.
     If 0, uses CPU count.
 
-&mdash; **def [acl\_check](/recipe_modules/cipd/api.py#412)(self, pkg_path: str, reader: bool=True, writer: bool=False, owner: bool=False):**
+&mdash; **def [acl\_check](/recipe_modules/cipd/api.py#413)(self, pkg_path: str, reader: bool=True, writer: bool=False, owner: bool=False):**
 
 Checks whether the caller has a given roles in a package.
 
@@ -1172,9 +1172,9 @@ Args:
 
 Returns True if the caller has given roles, False otherwise.
 
-&mdash; **def [add\_instance\_link](/recipe_modules/cipd/api.py#734)(self, step_result: step_data.StepData):**
+&mdash; **def [add\_instance\_link](/recipe_modules/cipd/api.py#735)(self, step_result: step_data.StepData):**
 
-&mdash; **def [build](/recipe_modules/cipd/api.py#523)(self, input_dir: (Path | str), output_package: (Path | str), package_name: str, compression_level: (CompressionLevel | None)=None, install_mode: (InstallMode | None)=None, preserve_mtime: bool=False, preserve_writable: bool=False):**
+&mdash; **def [build](/recipe_modules/cipd/api.py#524)(self, input_dir: (Path | str), output_package: (Path | str), package_name: str, compression_level: (CompressionLevel | None)=None, install_mode: (InstallMode | None)=None, preserve_mtime: bool=False, preserve_writable: bool=False):**
 
 Builds, but does not upload, a cipd package from a directory.
 
@@ -1193,7 +1193,7 @@ Args:
 
 Returns the CIPDApi.Pin instance.
 
-&mdash; **def [build\_from\_pkg](/recipe_modules/cipd/api.py#499)(self, pkg_def: PackageDefinition, output_package: (Path | str), compression_level: (CompressionLevel | None)=None):**
+&mdash; **def [build\_from\_pkg](/recipe_modules/cipd/api.py#500)(self, pkg_def: PackageDefinition, output_package: (Path | str), compression_level: (CompressionLevel | None)=None):**
 
 Builds a package based on a PackageDefinition object.
 
@@ -1205,7 +1205,7 @@ Args:
 
 Returns the CIPDApi.Pin instance.
 
-&mdash; **def [build\_from\_yaml](/recipe_modules/cipd/api.py#471)(self, pkg_def: Path, output_package: (Path | str), pkg_vars: (Mapping[(str, str)] | None)=None, compression_level: (CompressionLevel | None)=None):**
+&mdash; **def [build\_from\_yaml](/recipe_modules/cipd/api.py#472)(self, pkg_def: Path, output_package: (Path | str), pkg_vars: (Mapping[(str, str)] | None)=None, compression_level: (CompressionLevel | None)=None):**
 
 Builds a package based on on-disk YAML package definition file.
 
@@ -1219,14 +1219,14 @@ Args:
 
 Returns the CIPDApi.Pin instance.
 
-&emsp; **@contextlib.contextmanager**<br>&mdash; **def [cache\_dir](/recipe_modules/cipd/api.py#374)(self, directory: (Path | None)):**
+&emsp; **@contextlib.contextmanager**<br>&mdash; **def [cache\_dir](/recipe_modules/cipd/api.py#375)(self, directory: (Path | None)):**
 
 Sets the cache dir to use with CIPD by setting the $CIPD_CACHE_DIR
 environment variable.
 
 If directory is "None", will use no cache directory.
 
-&mdash; **def [create\_from\_pkg](/recipe_modules/cipd/api.py#785)(self, pkg_def: PackageDefinition, refs: (Sequence[str] | None)=None, tags: (Mapping[(str, str)] | None)=None, metadata: (Sequence[Metadata] | None)=None, compression_level: (CompressionLevel | None)=None, verification_timeout: (str | None)=None, attestation: (Path | None)=None):**
+&mdash; **def [create\_from\_pkg](/recipe_modules/cipd/api.py#786)(self, pkg_def: PackageDefinition, refs: (Sequence[str] | None)=None, tags: (Mapping[(str, str)] | None)=None, metadata: (Sequence[Metadata] | None)=None, compression_level: (CompressionLevel | None)=None, verification_timeout: (str | None)=None, attestation: (Path | None)=None):**
 
 Builds and uploads a package based on a PackageDefinition object.
 
@@ -1246,7 +1246,7 @@ Args:
 
 Returns the CIPDApi.Pin instance.
 
-&mdash; **def [create\_from\_yaml](/recipe_modules/cipd/api.py#740)(self, pkg_def: Path, refs: (Sequence[str] | None)=None, tags: (Mapping[(str, str)] | None)=None, metadata: (Sequence[Metadata] | None)=None, pkg_vars: (Mapping[(str, str)] | None)=None, compression_level: (CompressionLevel | None)=None, verification_timeout: (str | None)=None, attestation: (Path | None)=None):**
+&mdash; **def [create\_from\_yaml](/recipe_modules/cipd/api.py#741)(self, pkg_def: Path, refs: (Sequence[str] | None)=None, tags: (Mapping[(str, str)] | None)=None, metadata: (Sequence[Metadata] | None)=None, pkg_vars: (Mapping[(str, str)] | None)=None, compression_level: (CompressionLevel | None)=None, verification_timeout: (str | None)=None, attestation: (Path | None)=None):**
 
 Builds and uploads a package based on on-disk YAML package definition
 file.
@@ -1269,7 +1269,7 @@ Args:
 
 Returns the CIPDApi.Pin instance.
 
-&mdash; **def [describe](/recipe_modules/cipd/api.py#1086)(self, package_name: str, version: str, test_data_refs: (Sequence[str] | None)=None, test_data_tags: (Sequence[str] | None)=None):**
+&mdash; **def [describe](/recipe_modules/cipd/api.py#1087)(self, package_name: str, version: str, test_data_refs: (Sequence[str] | None)=None, test_data_tags: (Sequence[str] | None)=None):**
 
 Returns information about a package instance given its version:
 who uploaded the instance and when and a list of attached tags.
@@ -1284,7 +1284,7 @@ Args:
 
 Returns the CIPDApi.Description instance describing the package.
 
-&mdash; **def [ensure](/recipe_modules/cipd/api.py#826)(self, root: Path, ensure_file: (EnsureFile | Path), name: str='ensure_installed'):**
+&mdash; **def [ensure](/recipe_modules/cipd/api.py#827)(self, root: Path, ensure_file: (EnsureFile | Path), name: str='ensure_installed'):**
 
 Ensures that packages are installed in a given root dir.
 
@@ -1295,7 +1295,7 @@ Args:
 
 Returns the map of subdirectories to CIPDApi.Pin instances.
 
-&mdash; **def [ensure\_file\_resolve](/recipe_modules/cipd/api.py#873)(self, ensure_file: (EnsureFile | Path), name: str='cipd ensure-file-resolve'):**
+&mdash; **def [ensure\_file\_resolve](/recipe_modules/cipd/api.py#874)(self, ensure_file: (EnsureFile | Path), name: str='cipd ensure-file-resolve'):**
 
 Resolves versions of all packages for all verified platforms in an
 ensure file.
@@ -1303,7 +1303,7 @@ ensure file.
 Args:
   * ensure_file - Ensure file to resolve.
 
-&mdash; **def [ensure\_tool](/recipe_modules/cipd/api.py#1232)(self, package: str, version: str, executable_path: (str | None)=None):**
+&mdash; **def [ensure\_tool](/recipe_modules/cipd/api.py#1233)(self, package: str, version: str, executable_path: (str | None)=None):**
 
 Downloads an executable from CIPD.
 
@@ -1330,9 +1330,9 @@ Future-safe; Multiple concurrent calls for the same (package, version) will
 block on a single ensure step, and all of them get its result. That step
 runs in the context of the call that started it, including any deadline.
 
-&emsp; **@property**<br>&mdash; **def [executable](/recipe_modules/cipd/api.py#385)(self):**
+&emsp; **@property**<br>&mdash; **def [executable](/recipe_modules/cipd/api.py#386)(self):**
 
-&mdash; **def [instances](/recipe_modules/cipd/api.py#1125)(self, package_name: str, limit: (int | None)=None):**
+&mdash; **def [instances](/recipe_modules/cipd/api.py#1126)(self, package_name: str, limit: (int | None)=None):**
 
 Lists instances of a package, most recently uploaded first.
 
@@ -1343,9 +1343,9 @@ Args:
 
 Returns the list of CIPDApi.Instance instance.
 
-&mdash; **def [make\_link](/recipe_modules/cipd/api.py#730)(self, package: str, version: (str | None)=None):**
+&mdash; **def [make\_link](/recipe_modules/cipd/api.py#731)(self, package: str, version: (str | None)=None):**
 
-&mdash; **def [pkg\_deploy](/recipe_modules/cipd/api.py#1206)(self, root: Path, package_file: Path):**
+&mdash; **def [pkg\_deploy](/recipe_modules/cipd/api.py#1207)(self, root: Path, package_file: Path):**
 
 Deploys the specified package to root.
 
@@ -1359,7 +1359,7 @@ Args:
 
 Returns a Pin for the deployed package.
 
-&mdash; **def [pkg\_fetch](/recipe_modules/cipd/api.py#1168)(self, destination: Path, package_name: str, version: str):**
+&mdash; **def [pkg\_fetch](/recipe_modules/cipd/api.py#1169)(self, destination: Path, package_name: str, version: str):**
 
 Downloads the specified package to destination.
 
@@ -1375,11 +1375,11 @@ Args:
 
 Returns a Pin for the downloaded package.
 
-&emsp; **@property**<br>&mdash; **def [platform](/recipe_modules/cipd/api.py#1323)(self):**
+&emsp; **@property**<br>&mdash; **def [platform](/recipe_modules/cipd/api.py#1324)(self):**
 
 Returns the CIPD platform string, equivalent to '${platform}'.
 
-&mdash; **def [register](/recipe_modules/cipd/api.py#645)(self, package_name: str, package_path: (Path | str), refs: (Sequence[str] | None)=None, tags: (Mapping[(str, str)] | None)=None, metadata: (Sequence[Metadata] | None)=None, verification_timeout: (str | None)=None, attestation: (Path | None)=None):**
+&mdash; **def [register](/recipe_modules/cipd/api.py#646)(self, package_name: str, package_path: (Path | str), refs: (Sequence[str] | None)=None, tags: (Mapping[(str, str)] | None)=None, metadata: (Sequence[Metadata] | None)=None, verification_timeout: (str | None)=None, attestation: (Path | None)=None):**
 
 Uploads and registers package instance in the package repository.
 
@@ -1398,7 +1398,7 @@ Args:
 Returns:
   The CIPDApi.Pin instance.
 
-&mdash; **def [resolve](/recipe_modules/cipd/api.py#1047)(self, package: str, version: str, test_data_instance_id: (str | None)=None):**
+&mdash; **def [resolve](/recipe_modules/cipd/api.py#1048)(self, package: str, version: str, test_data_instance_id: (str | None)=None):**
 
 Returns concrete package instance ID(s) given a version.
 
@@ -1410,7 +1410,7 @@ Args:
 
 Returns a list of CIPDApi.Pin instances.
 
-&mdash; **def [search](/recipe_modules/cipd/api.py#1009)(self, package_name: str, tag: str, test_instances: ((Sequence[str] | int) | None)=None):**
+&mdash; **def [search](/recipe_modules/cipd/api.py#1010)(self, package_name: str, tag: str, test_instances: ((Sequence[str] | int) | None)=None):**
 
 Searches for package instances by tag, optionally constrained by package
 name.
@@ -1426,7 +1426,7 @@ Args:
 
 Returns the list of CIPDApi.Pin instances.
 
-&mdash; **def [set\_metadata](/recipe_modules/cipd/api.py#943)(self, package_name: str, version: str, metadata: Sequence[Metadata]):**
+&mdash; **def [set\_metadata](/recipe_modules/cipd/api.py#944)(self, package_name: str, version: str, metadata: Sequence[Metadata]):**
 
 Attaches metadata to a package instance.
 
@@ -1437,7 +1437,7 @@ Args:
 
 Returns the CIPDApi.Pin instance.
 
-&mdash; **def [set\_ref](/recipe_modules/cipd/api.py#976)(self, package_name: str, version: str, refs: Sequence[str]):**
+&mdash; **def [set\_ref](/recipe_modules/cipd/api.py#977)(self, package_name: str, version: str, refs: Sequence[str]):**
 
 Moves a ref to point to a given version.
 
@@ -1448,7 +1448,7 @@ Args:
 
 Returns the CIPDApi.Pin instance.
 
-&mdash; **def [set\_tag](/recipe_modules/cipd/api.py#909)(self, package_name: str, version: str, tags: Mapping[(str, str)]):**
+&mdash; **def [set\_tag](/recipe_modules/cipd/api.py#910)(self, package_name: str, version: str, tags: Mapping[(str, str)]):**
 
 Tags package of a specific version.
 
@@ -1503,7 +1503,7 @@ with api.context(cwd=api.path.start_dir / 'subdir'):
 
 #### **class [ContextApi](/recipe_modules/context/api.py#88)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&emsp; **@contextlib.contextmanager**<br>&mdash; **def [\_\_call\_\_](/recipe_modules/context/api.py#121)(self, cwd: (config_types.Path | None)=None, env_prefixes: (Mapping[(str, Sequence[(str | Path)])] | None)=None, env_suffixes: (Mapping[(str, Sequence[(str | Path)])] | None)=None, env: (Mapping[(str, (str | None))] | None)=None, infra_steps: (bool | None)=None, luciexe: (sections_pb2.LUCIExe | None)=None, realm: (str | None)=None, deadline: (sections_pb2.Deadline | None)=None):**
+&emsp; **@contextlib.contextmanager**<br>&mdash; **def [\_\_call\_\_](/recipe_modules/context/api.py#122)(self, cwd: (config_types.Path | None)=None, env_prefixes: (Mapping[(str, Sequence[(str | Path)])] | None)=None, env_suffixes: (Mapping[(str, Sequence[(str | Path)])] | None)=None, env: (Mapping[(str, (str | None))] | None)=None, infra_steps: (bool | None)=None, luciexe: (sections_pb2.LUCIExe | None)=None, realm: (str | None)=None, deadline: (sections_pb2.Deadline | None)=None):**
 
 Allows adjustment of multiple context values in a single call.
 
@@ -1553,7 +1553,7 @@ as the last path component if it is not empty.
 
 Look at the examples in "examples/" for examples of context module usage.
 
-&emsp; **@property**<br>&mdash; **def [cwd](/recipe_modules/context/api.py#290)(self):**
+&emsp; **@property**<br>&mdash; **def [cwd](/recipe_modules/context/api.py#291)(self):**
 
 Returns the current working directory that steps will run in.
 
@@ -1561,13 +1561,13 @@ Returns the current working directory that steps will run in.
 equivalent to api.path.start_dir, though only occurs if no cwd has been
 set (e.g. in the outermost context of RunSteps).
 
-&emsp; **@property**<br>&mdash; **def [deadline](/recipe_modules/context/api.py#383)(self):**
+&emsp; **@property**<br>&mdash; **def [deadline](/recipe_modules/context/api.py#384)(self):**
 
 Returns the current value (sections_pb2.Deadline) of deadline section in
 the current LUCI_CONTEXT. Returns `{grace_period: 30}` if deadline is not
 defined, per LUCI_CONTEXT spec.
 
-&emsp; **@property**<br>&mdash; **def [env](/recipe_modules/context/api.py#300)(self):**
+&emsp; **@property**<br>&mdash; **def [env](/recipe_modules/context/api.py#301)(self):**
 
 Returns modifications to the environment.
 
@@ -1578,7 +1578,7 @@ https://chromium.googlesource.com/infra/luci/recipes-py/+/refs/heads/main/doc/us
 **Returns (dict)** - The env-key -> value mapping of current environment
   modifications.
 
-&emsp; **@property**<br>&mdash; **def [env\_prefixes](/recipe_modules/context/api.py#315)(self):**
+&emsp; **@property**<br>&mdash; **def [env\_prefixes](/recipe_modules/context/api.py#316)(self):**
 
 Returns Path prefix modifications to the environment.
 
@@ -1588,7 +1588,7 @@ prefixes registered with the environment.
 **Returns (dict)** - The env-key -> value(Path) mapping of current
 environment prefix modifications.
 
-&emsp; **@property**<br>&mdash; **def [env\_suffixes](/recipe_modules/context/api.py#329)(self):**
+&emsp; **@property**<br>&mdash; **def [env\_suffixes](/recipe_modules/context/api.py#330)(self):**
 
 Returns Path suffix modifications to the environment.
 
@@ -1598,34 +1598,34 @@ suffixes registered with the environment.
 **Returns (dict)** - The env-key -> value(Path) mapping of current
 environment suffix modifications.
 
-&emsp; **@property**<br>&mdash; **def [infra\_step](/recipe_modules/context/api.py#343)(self):**
+&emsp; **@property**<br>&mdash; **def [infra\_step](/recipe_modules/context/api.py#344)(self):**
 
 Returns the current value of the infra_step setting.
 
 **Returns (bool)** - True iff steps are currently considered infra steps.
 
-&mdash; **def [initialize](/recipe_modules/context/api.py#100)(self):**
+&mdash; **def [initialize](/recipe_modules/context/api.py#101)(self):**
 
-&emsp; **@property**<br>&mdash; **def [luci\_context](/recipe_modules/context/api.py#351)(self):**
+&emsp; **@property**<br>&mdash; **def [luci\_context](/recipe_modules/context/api.py#352)(self):**
 
 Returns the currently tracked LUCI_CONTEXT sections as a dict of proto
 messages.
 
 Only contains `luciexe`, `realm`, 'resultdb' and `deadline`.
 
-&emsp; **@property**<br>&mdash; **def [luciexe](/recipe_modules/context/api.py#363)(self):**
+&emsp; **@property**<br>&mdash; **def [luciexe](/recipe_modules/context/api.py#364)(self):**
 
 Returns the current value (sections_pb2.LUCIExe) of luciexe section in
 the current LUCI_CONTEXT. Returns None if luciexe is not defined.
 
-&emsp; **@property**<br>&mdash; **def [realm](/recipe_modules/context/api.py#373)(self):**
+&emsp; **@property**<br>&mdash; **def [realm](/recipe_modules/context/api.py#374)(self):**
 
 Returns the LUCI realm of the current context.
 
 May return None if the task is not running in the realm-aware mode. This is
 a transitional period. Eventually all tasks will be associated with realms.
 
-&emsp; **@property**<br>&mdash; **def [resultdb\_invocation\_name](/recipe_modules/context/api.py#394)(self):**
+&emsp; **@property**<br>&mdash; **def [resultdb\_invocation\_name](/recipe_modules/context/api.py#395)(self):**
 
 Returns the ResultDB invocation name of the current context.
 
@@ -1641,7 +1641,7 @@ Wrapper for CV API.
 
 This module is a thin wrapper of the cv module.
 
-&mdash; **def [initialize](/recipe_modules/cq/api.py#34)(self):**
+&mdash; **def [initialize](/recipe_modules/cq/api.py#35)(self):**
 
 Apply non-default value cq module properties to the cv module.
 ### *recipe_modules* / [cv](/recipe_modules/cv)
@@ -1655,20 +1655,20 @@ Recipe API for LUCI CV, the pre-commit testing system.
 
 This module provides recipe API of LUCI CV, a pre-commit testing system.
 
-&emsp; **@property**<br>&mdash; **def [active](/recipe_modules/cv/api.py#62)(self):**
+&emsp; **@property**<br>&mdash; **def [active](/recipe_modules/cv/api.py#63)(self):**
 
 Returns whether CQ is active for this build.
 
-&mdash; **def [allow\_reuse\_for](/recipe_modules/cv/api.py#269)(self, \*modes: str):**
+&mdash; **def [allow\_reuse\_for](/recipe_modules/cv/api.py#270)(self, \*modes: str):**
 
 Instructs CQ that this build can be reused in a future Run if
 and only if its mode is in the provided modes.
 
 Overwrites all previously set values.
 
-&emsp; **@property**<br>&mdash; **def [allowed\_reuse\_modes](/recipe_modules/cv/api.py#265)(self):**
+&emsp; **@property**<br>&mdash; **def [allowed\_reuse\_modes](/recipe_modules/cv/api.py#266)(self):**
 
-&emsp; **@property**<br>&mdash; **def [attempt\_key](/recipe_modules/cv/api.py#153)(self):**
+&emsp; **@property**<br>&mdash; **def [attempt\_key](/recipe_modules/cv/api.py#154)(self):**
 
 Returns a string that is unique for a CV attempt.
 
@@ -1678,7 +1678,7 @@ attempt.
 Raises:
   CQInactive if CQ is not active for this build.
 
-&emsp; **@property**<br>&mdash; **def [cl\_group\_key](/recipe_modules/cv/api.py#165)(self):**
+&emsp; **@property**<br>&mdash; **def [cl\_group\_key](/recipe_modules/cv/api.py#166)(self):**
 
 Returns a string that is unique for a current set of Gerrit change
 patchsets (or, equivalently, buildsets).
@@ -1689,7 +1689,7 @@ same set of changes at a different time.
 Raises:
   CQInactive if CQ is not active for this build.
 
-&emsp; **@property**<br>&mdash; **def [cl\_owners](/recipe_modules/cv/api.py#191)(self):**
+&emsp; **@property**<br>&mdash; **def [cl\_owners](/recipe_modules/cv/api.py#192)(self):**
 
 Returns string(s) of the owner's email addresses used for the patchset.
 
@@ -1699,9 +1699,9 @@ will be returned.
 Raises:
   CQInactive if CQ is not active for this build.
 
-&emsp; **@property**<br>&mdash; **def [do\_not\_retry\_build](/recipe_modules/cv/api.py#247)(self):**
+&emsp; **@property**<br>&mdash; **def [do\_not\_retry\_build](/recipe_modules/cv/api.py#248)(self):**
 
-&emsp; **@property**<br>&mdash; **def [equivalent\_cl\_group\_key](/recipe_modules/cv/api.py#178)(self):**
+&emsp; **@property**<br>&mdash; **def [equivalent\_cl\_group\_key](/recipe_modules/cv/api.py#179)(self):**
 
 Returns a string that is unique for a given set of Gerrit changes
 disregarding trivial patchset differences.
@@ -1712,7 +1712,7 @@ cl_group_key will change but the equivalent_cl_group_key will stay the same.
 Raises:
   CQInactive if CQ is not active for this build.
 
-&emsp; **@property**<br>&mdash; **def [experimental](/recipe_modules/cv/api.py#77)(self):**
+&emsp; **@property**<br>&mdash; **def [experimental](/recipe_modules/cv/api.py#78)(self):**
 
 Returns whether this build is triggered for a CQ experimental builder.
 
@@ -1722,9 +1722,9 @@ config](https://chromium.googlesource.com/infra/luci/luci-go/+/main/cv/api/confi
 Raises:
   CQInactive if CQ is not active for this build.
 
-&mdash; **def [initialize](/recipe_modules/cv/api.py#50)(self):**
+&mdash; **def [initialize](/recipe_modules/cv/api.py#51)(self):**
 
-&emsp; **@property**<br>&mdash; **def [ordered\_gerrit\_changes](/recipe_modules/cv/api.py#102)(self):**
+&emsp; **@property**<br>&mdash; **def [ordered\_gerrit\_changes](/recipe_modules/cv/api.py#103)(self):**
 
 Returns list[bb_common_pb2.GerritChange] in order in which CLs should be
 applied or submitted.
@@ -1732,7 +1732,7 @@ applied or submitted.
 Raises:
   CQInactive if CQ is not active for this build.
 
-&emsp; **@property**<br>&mdash; **def [owner\_is\_googler](/recipe_modules/cv/api.py#287)(self):**
+&emsp; **@property**<br>&mdash; **def [owner\_is\_googler](/recipe_modules/cv/api.py#288)(self):**
 
 Returns whether the Run/Attempt owner is a Googler.
 
@@ -1742,7 +1742,7 @@ Raises:
   CQInactive if CQ is not active for this build.
   ValueError if the builder is not in Chrome project.
 
-&emsp; **@property**<br>&mdash; **def [props\_for\_child\_build](/recipe_modules/cv/api.py#117)(self):**
+&emsp; **@property**<br>&mdash; **def [props\_for\_child\_build](/recipe_modules/cv/api.py#118)(self):**
 
 Returns properties dict meant to be passed to child builds.
 
@@ -1763,7 +1763,7 @@ api.cv.record_triggered_builds(*child_builds)
 The contents of returned dict should be treated as opaque blob,
 it may be changed without notice.
 
-&mdash; **def [record\_triggered\_build\_ids](/recipe_modules/cv/api.py#230)(self, \*build_ids: (int | str)):**
+&mdash; **def [record\_triggered\_build\_ids](/recipe_modules/cv/api.py#231)(self, \*build_ids: (int | str)):**
 
 Adds the given Buildbucket build IDs to the list of triggered build IDs.
 
@@ -1772,7 +1772,7 @@ Must be called after some step.
 Args:
   * build_ids (list of int or string): Buildbucket build IDs.
 
-&mdash; **def [record\_triggered\_builds](/recipe_modules/cv/api.py#214)(self, \*builds: build_pb.Build):**
+&mdash; **def [record\_triggered\_builds](/recipe_modules/cv/api.py#215)(self, \*builds: build_pb.Build):**
 
 Adds IDs of given Buildbucket builds to the list of triggered build IDs.
 
@@ -1787,21 +1787,21 @@ Args:
   * [`Build`](https://chromium.googlesource.com/infra/luci/luci-go/+/main/buildbucket/proto/build.proto)
     objects, typically returned by `api.buildbucket.schedule`.
 
-&emsp; **@property**<br>&mdash; **def [run\_mode](/recipe_modules/cv/api.py#67)(self):**
+&emsp; **@property**<br>&mdash; **def [run\_mode](/recipe_modules/cv/api.py#68)(self):**
 
 Returns the mode(str) of the CQ Run that triggers this build.
 
 Raises:
   CQInactive if CQ is not active for this build.
 
-&mdash; **def [set\_do\_not\_retry\_build](/recipe_modules/cv/api.py#251)(self):**
+&mdash; **def [set\_do\_not\_retry\_build](/recipe_modules/cv/api.py#252)(self):**
 
 Instruct CQ to not retry this build.
 
 This mechanism is used to reduce duration of CQ attempt and save testing
 capacity if retrying will likely return an identical result.
 
-&emsp; **@property**<br>&mdash; **def [top\_level](/recipe_modules/cv/api.py#90)(self):**
+&emsp; **@property**<br>&mdash; **def [top\_level](/recipe_modules/cv/api.py#91)(self):**
 
 Returns whether CQ triggered this build directly.
 
@@ -1810,7 +1810,7 @@ Can be spoofed. *DO NOT USE FOR SECURITY CHECKS.*
 Raises:
   CQInactive if CQ is not active for this build.
 
-&emsp; **@property**<br>&mdash; **def [triggered\_build\_ids](/recipe_modules/cv/api.py#209)(self):**
+&emsp; **@property**<br>&mdash; **def [triggered\_build\_ids](/recipe_modules/cv/api.py#210)(self):**
 
 Returns recorded Buildbucket build IDs as a list of integers.
 ### *recipe_modules* / [defer](/recipe_modules/defer)
@@ -1884,7 +1884,7 @@ File manipulation (read/write/delete/glob) methods.
 
 #### **class [FileApi](/recipe_modules/file/api.py#102)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&mdash; **def [chmod](/recipe_modules/file/api.py#227)(self, name: str, path: (config_types.Path | str), mode: str, recursive: bool=False):**
+&mdash; **def [chmod](/recipe_modules/file/api.py#228)(self, name: str, path: (config_types.Path | str), mode: str, recursive: bool=False):**
 
 Set the access mode for a file or directory.
 
@@ -1896,7 +1896,7 @@ Args:
 
 Raises: file.Error
 
-&mdash; **def [compute\_hash](/recipe_modules/file/api.py#310)(self, name: str, paths: Sequence[(config_types.Path | str)], base_path: (config_types.Path | str), test_data: str=''):**
+&mdash; **def [compute\_hash](/recipe_modules/file/api.py#311)(self, name: str, paths: Sequence[(config_types.Path | str)], base_path: (config_types.Path | str), test_data: str=''):**
 
 Computes hash of contents of a directory/file.
 
@@ -1934,7 +1934,7 @@ Returns:
 Raises:
   file.Error and ValueError if passed paths input is not str or Path.
 
-&mdash; **def [copy](/recipe_modules/file/api.py#160)(self, name: str, source: ((config_types.Path | str) | recipe_api.Placeholder), dest: ((config_types.Path | str) | recipe_api.Placeholder)):**
+&mdash; **def [copy](/recipe_modules/file/api.py#161)(self, name: str, source: ((config_types.Path | str) | recipe_api.Placeholder), dest: ((config_types.Path | str) | recipe_api.Placeholder)):**
 
 Copies a file (including mode bits) from source to destination on the
 local filesystem.
@@ -1950,7 +1950,7 @@ Args:
 
 Raises: file.Error
 
-&mdash; **def [copytree](/recipe_modules/file/api.py#186)(self, name: str, source: (config_types.Path | str), dest: (config_types.Path | str), symlinks: bool=False, hardlink: bool=False, allow_override: bool=False):**
+&mdash; **def [copytree](/recipe_modules/file/api.py#187)(self, name: str, source: (config_types.Path | str), dest: (config_types.Path | str), symlinks: bool=False, hardlink: bool=False, allow_override: bool=False):**
 
 Recursively copies a directory tree.
 
@@ -1971,7 +1971,7 @@ Args:
 
 Raises: file.Error
 
-&mdash; **def [ensure\_directory](/recipe_modules/file/api.py#752)(self, name: str, dest: (config_types.Path | str), mode: int=511):**
+&mdash; **def [ensure\_directory](/recipe_modules/file/api.py#753)(self, name: str, dest: (config_types.Path | str), mode: int=511):**
 
 Ensures that `dest` exists and is a directory.
 
@@ -1984,7 +1984,7 @@ Args:
 
 Raises: file.Error if the path exists but is not a directory.
 
-&mdash; **def [file\_hash](/recipe_modules/file/api.py#275)(self, file_path: (config_types.Path | str), test_data: str=''):**
+&mdash; **def [file\_hash](/recipe_modules/file/api.py#276)(self, file_path: (config_types.Path | str), test_data: str=''):**
 
 Computes hash of contents of a single file.
 
@@ -2000,7 +2000,7 @@ Returns:
 Raises:
   file.Error and ValueError if passed paths input is not str or Path.
 
-&mdash; **def [filesizes](/recipe_modules/file/api.py#774)(self, name: str, files: Sequence[(config_types.Path | str)], test_data: (Sequence[int] | None)=None):**
+&mdash; **def [filesizes](/recipe_modules/file/api.py#775)(self, name: str, files: Sequence[(config_types.Path | str)], test_data: (Sequence[int] | None)=None):**
 
 Returns list of filesizes for the given files.
 
@@ -2011,7 +2011,7 @@ Args:
 
 Returns size of each file in bytes.
 
-&mdash; **def [flatten\_single\_directories](/recipe_modules/file/api.py#951)(self, name: str, path: (config_types.Path | str)):**
+&mdash; **def [flatten\_single\_directories](/recipe_modules/file/api.py#952)(self, name: str, path: (config_types.Path | str)):**
 
 Flattens singular directories, starting at path.
 
@@ -2040,7 +2040,7 @@ Args:
 
 Raises: file.Error
 
-&mdash; **def [glob\_paths](/recipe_modules/file/api.py#617)(self, name: str, source: (config_types.Path | str), pattern: str, include_hidden: bool=False, test_data: Sequence[str]=()):**
+&mdash; **def [glob\_paths](/recipe_modules/file/api.py#618)(self, name: str, source: (config_types.Path | str), pattern: str, include_hidden: bool=False, test_data: Sequence[str]=()):**
 
 Performs glob expansion on `pattern`.
 
@@ -2070,7 +2070,7 @@ Returns all paths found.
 
 Raises: file.Error.
 
-&mdash; **def [is\_executable](/recipe_modules/file/api.py#667)(self, name: str, path: (config_types.Path | str), test_data: bool=True):**
+&mdash; **def [is\_executable](/recipe_modules/file/api.py#668)(self, name: str, path: (config_types.Path | str), test_data: bool=True):**
 
 Checks if a file is executable.
 
@@ -2081,7 +2081,7 @@ Args:
 
 Returns: True if the file is executable, False otherwise.
 
-&mdash; **def [listdir](/recipe_modules/file/api.py#711)(self, name: str, source: (config_types.Path | str), recursive: bool=False, test_data: Sequence[str]=(), include_log: bool=True):**
+&mdash; **def [listdir](/recipe_modules/file/api.py#712)(self, name: str, source: (config_types.Path | str), recursive: bool=False, test_data: Sequence[str]=(), include_log: bool=True):**
 
 Lists all files inside a directory.
 
@@ -2103,7 +2103,7 @@ Returns list of entries
 
 Raises: file.Error.
 
-&mdash; **def [move](/recipe_modules/file/api.py#251)(self, name: str, source: (config_types.Path | str), dest: (config_types.Path | str)):**
+&mdash; **def [move](/recipe_modules/file/api.py#252)(self, name: str, source: (config_types.Path | str), dest: (config_types.Path | str)):**
 
 Moves a file or directory.
 
@@ -2116,7 +2116,7 @@ Args:
 
 Raises: file.Error
 
-&mdash; **def [read\_json](/recipe_modules/file/api.py#475)(self, name: str, source: (config_types.Path | str), test_data: Any='', include_log: bool=True):**
+&mdash; **def [read\_json](/recipe_modules/file/api.py#476)(self, name: str, source: (config_types.Path | str), test_data: Any='', include_log: bool=True):**
 
 Reads a file as UTF-8 encoded json.
 
@@ -2131,7 +2131,7 @@ Returns: The content of the file.
 
 Raise file.Error
 
-&mdash; **def [read\_proto](/recipe_modules/file/api.py#528)(self, name: str, source: (config_types.Path | str), msg_class: type[ProtoMessage], codec: ProtoCodec, test_proto: Any=None, include_log: bool=True, decoding_kwargs: (Mapping[(str, Any)] | None)=None):**
+&mdash; **def [read\_proto](/recipe_modules/file/api.py#529)(self, name: str, source: (config_types.Path | str), msg_class: type[ProtoMessage], codec: ProtoCodec, test_proto: Any=None, include_log: bool=True, decoding_kwargs: (Mapping[(str, Any)] | None)=None):**
 
 Reads a file into a proto message.
 
@@ -2148,7 +2148,7 @@ Args:
 
 Raises: file.Error if the file cannot be read or fails to decode.
 
-&mdash; **def [read\_raw](/recipe_modules/file/api.py#370)(self, name: str, source: (config_types.Path | str), test_data: bytes=''):**
+&mdash; **def [read\_raw](/recipe_modules/file/api.py#371)(self, name: str, source: (config_types.Path | str), test_data: bytes=''):**
 
 Reads a file as raw data.
 
@@ -2162,7 +2162,7 @@ Returns: The unencoded (binary) contents of the file.
 
 Raises: file.Error
 
-&mdash; **def [read\_text](/recipe_modules/file/api.py#417)(self, name: str, source: (config_types.Path | str), test_data: str='', include_log: bool=True):**
+&mdash; **def [read\_text](/recipe_modules/file/api.py#418)(self, name: str, source: (config_types.Path | str), test_data: str='', include_log: bool=True):**
 
 Reads a file as UTF-8 encoded text.
 
@@ -2177,7 +2177,7 @@ Returns: The content of the file.
 
 Raises: file.Error
 
-&mdash; **def [remove](/recipe_modules/file/api.py#691)(self, name: str, source: (config_types.Path | str)):**
+&mdash; **def [remove](/recipe_modules/file/api.py#692)(self, name: str, source: (config_types.Path | str)):**
 
 Removes a file.
 
@@ -2189,7 +2189,7 @@ Args:
 
 Raises: file.Error.
 
-&mdash; **def [rmcontents](/recipe_modules/file/api.py#827)(self, name: str, source: (config_types.Path | str)):**
+&mdash; **def [rmcontents](/recipe_modules/file/api.py#828)(self, name: str, source: (config_types.Path | str)):**
 
 Similar to rmtree, but removes only contents not the directory.
 
@@ -2204,7 +2204,7 @@ Args:
 
 Raises: file.Error.
 
-&mdash; **def [rmglob](/recipe_modules/file/api.py#850)(self, name: str, source: (config_types.Path | str), pattern: str, recursive: bool=True, include_hidden: bool=True):**
+&mdash; **def [rmglob](/recipe_modules/file/api.py#851)(self, name: str, source: (config_types.Path | str), pattern: str, recursive: bool=True, include_hidden: bool=True):**
 
 Removes all entries in `source` matching the glob `pattern`.
 
@@ -2233,7 +2233,7 @@ Args:
 
 Raises: file.Error.
 
-&mdash; **def [rmtree](/recipe_modules/file/api.py#805)(self, name: str, source: (config_types.Path | str)):**
+&mdash; **def [rmtree](/recipe_modules/file/api.py#806)(self, name: str, source: (config_types.Path | str)):**
 
 Recursively removes a directory.
 
@@ -2247,7 +2247,7 @@ Args:
 
 Raises: file.Error.
 
-&mdash; **def [symlink](/recipe_modules/file/api.py#902)(self, name: str, source: ((config_types.Path | str) | recipe_api.Placeholder), linkname: ((config_types.Path | str) | recipe_api.Placeholder)):**
+&mdash; **def [symlink](/recipe_modules/file/api.py#903)(self, name: str, source: ((config_types.Path | str) | recipe_api.Placeholder), linkname: ((config_types.Path | str) | recipe_api.Placeholder)):**
 
 Creates a symlink on the local filesystem.
 
@@ -2260,14 +2260,14 @@ Args:
 
 Raises: file.Error
 
-&mdash; **def [symlink\_tree](/recipe_modules/file/api.py#925)(self, root: (config_types.Path | str)):**
+&mdash; **def [symlink\_tree](/recipe_modules/file/api.py#926)(self, root: (config_types.Path | str)):**
 
 Creates a SymlinkTree, given a root directory.
 
 Args:
   * root: root of a tree of symlinks.
 
-&mdash; **def [truncate](/recipe_modules/file/api.py#933)(self, name: str, path: (config_types.Path | str), size_mb: int=100):**
+&mdash; **def [truncate](/recipe_modules/file/api.py#934)(self, name: str, path: (config_types.Path | str), size_mb: int=100):**
 
 Creates an empty file with path and size_mb on the local filesystem.
 
@@ -2278,7 +2278,7 @@ Args:
 
 Raises: file.Error
 
-&mdash; **def [write\_json](/recipe_modules/file/api.py#501)(self, name: str, dest: (config_types.Path | str), data: Any, indent: ((int | str) | None)=None, include_log: bool=True, sort_keys: bool=True):**
+&mdash; **def [write\_json](/recipe_modules/file/api.py#502)(self, name: str, dest: (config_types.Path | str), data: Any, indent: ((int | str) | None)=None, include_log: bool=True, sort_keys: bool=True):**
 
 Write the given json serializable `data` to `dest`.
 
@@ -2293,7 +2293,7 @@ Args:
 
 Raises: file.Error.
 
-&mdash; **def [write\_proto](/recipe_modules/file/api.py#583)(self, name: str, dest: (config_types.Path | str), proto_msg: google.protobuf.message, codec: ProtoCodec, include_log: bool=True, encoding_kwargs: (Mapping[(str, Any)] | None)=None):**
+&mdash; **def [write\_proto](/recipe_modules/file/api.py#584)(self, name: str, dest: (config_types.Path | str), proto_msg: google.protobuf.message, codec: ProtoCodec, include_log: bool=True, encoding_kwargs: (Mapping[(str, Any)] | None)=None):**
 
 Writes the given proto message to `dest`.
 
@@ -2306,7 +2306,7 @@ Args:
   * encoding_kwargs: Passed directly to the chosen encoder. See proto
     module for details.
 
-&mdash; **def [write\_raw](/recipe_modules/file/api.py#397)(self, name: str, dest: (config_types.Path | str), data: bytes):**
+&mdash; **def [write\_raw](/recipe_modules/file/api.py#398)(self, name: str, dest: (config_types.Path | str), data: bytes):**
 
 Write the given `data` to `dest`.
 
@@ -2317,7 +2317,7 @@ Args:
 
 Raises: file.Error.
 
-&mdash; **def [write\_text](/recipe_modules/file/api.py#449)(self, name: str, dest: (config_types.Path | str), text_data: str, include_log: bool=True):**
+&mdash; **def [write\_text](/recipe_modules/file/api.py#450)(self, name: str, dest: (config_types.Path | str), text_data: str, include_log: bool=True):**
 
 Write the given UTF-8 encoded `text_data` to `dest`.
 
@@ -2540,7 +2540,7 @@ A simple method for running steps generated by an external script.
 
 #### **class [GeneratorScriptApi](/recipe_modules/generator_script/api.py#20)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&mdash; **def [\_\_call\_\_](/recipe_modules/generator_script/api.py#89)(self, path_to_script: (config_types.Path | str), \*args: Any, checkout_dir: (config_types.Path | None)=None, \*\*_: Any):**
+&mdash; **def [\_\_call\_\_](/recipe_modules/generator_script/api.py#90)(self, path_to_script: (config_types.Path | str), \*args: Any, checkout_dir: (config_types.Path | None)=None, \*\*_: Any):**
 
 Run a script and generate the steps emitted by that script.
 
@@ -2623,14 +2623,14 @@ Methods for producing and consuming JSON.
 
 #### **class [JsonApi](/recipe_modules/json/api.py#151)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&emsp; **@staticmethod**<br>&mdash; **def [dumps](/recipe_modules/json/api.py#154)(\*args: Any, \*\*kwargs: Any):**
+&emsp; **@staticmethod**<br>&mdash; **def [dumps](/recipe_modules/json/api.py#155)(\*args: Any, \*\*kwargs: Any):**
 
 Works like `json.dumps`.
 
 By default this sorts dictionary keys (see discussion in `input()`), but you
 can pass sort_keys=False to override this behavior.
 
-&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&mdash; **def [input](/recipe_modules/json/api.py#181)(self, data: Any, sort_keys: bool=True):**
+&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&mdash; **def [input](/recipe_modules/json/api.py#182)(self, data: Any, sort_keys: bool=True):**
 
 A placeholder which will expand to a file path containing <data>.
 
@@ -2640,11 +2640,11 @@ so this is no longer necessary for determinism, and in some cases (such as
 SPDX), the 'pretty' output is in non-alphabetical order. The default remains
 `True`, however, to avoid breaking all downstream tests.
 
-&mdash; **def [is\_serializable](/recipe_modules/json/api.py#173)(self, obj: Any):**
+&mdash; **def [is\_serializable](/recipe_modules/json/api.py#174)(self, obj: Any):**
 
 Returns True if the object is JSON-serializable.
 
-&emsp; **@staticmethod**<br>&mdash; **def [loads](/recipe_modules/json/api.py#163)(data: (str | bytes), \*\*kwargs: Any):**
+&emsp; **@staticmethod**<br>&mdash; **def [loads](/recipe_modules/json/api.py#164)(data: (str | bytes), \*\*kwargs: Any):**
 
 Works like `json.loads`, but:
 * strips out unicode objects (replacing them with utf8-encoded str
@@ -2652,7 +2652,7 @@ Works like `json.loads`, but:
 * replaces 'int-like' floats with ints. These are floats whose magnitude
   is less than (2**53-1) and which don't have a decimal component.
 
-&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&mdash; **def [output](/recipe_modules/json/api.py#197)(self, add_json_log: (bool | Literal['on_failure'])=True, name: (str | None)=None, leak_to: ((config_types.Path | str) | None)=None):**
+&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&mdash; **def [output](/recipe_modules/json/api.py#198)(self, add_json_log: (bool | Literal['on_failure'])=True, name: (str | None)=None, leak_to: ((config_types.Path | str) | None)=None):**
 
 A placeholder which will expand to '/tmp/file'.
 
@@ -2665,7 +2665,7 @@ Args:
     to a step link named `name`. If this is 'on_failure', only create this
     log when the step has a non-SUCCESS status.
 
-&mdash; **def [read](/recipe_modules/json/api.py#217)(self, name: str, path: (config_types.Path | str), add_json_log: (bool | Literal['on_failure'])=True, output_name: (str | None)=None, \*\*kwargs: Any):**
+&mdash; **def [read](/recipe_modules/json/api.py#218)(self, name: str, path: (config_types.Path | str), add_json_log: (bool | Literal['on_failure'])=True, output_name: (str | None)=None, \*\*kwargs: Any):**
 
 Returns a step that reads a JSON file.
 
@@ -2695,19 +2695,19 @@ The main interface this module provides is a direct call to the led binary:
 
 See the led binary for full documentation of commands.
 
-&mdash; **def [\_\_call\_\_](/recipe_modules/led/api.py#245)(self, \*cmd: str):**
+&mdash; **def [\_\_call\_\_](/recipe_modules/led/api.py#246)(self, \*cmd: str):**
 
 Runs led with the given arguments. Wraps result in a `LedResult`.
 
-&emsp; **@property**<br>&mdash; **def [cipd\_input](/recipe_modules/led/api.py#228)(self):**
+&emsp; **@property**<br>&mdash; **def [cipd\_input](/recipe_modules/led/api.py#229)(self):**
 
 The versioned CIPD package containing the recipes code being run.
 
 If set, it will be an `InputProperties.CIPDInput` protobuf; otherwise None.
 
-&mdash; **def [initialize](/recipe_modules/led/api.py#182)(self):**
+&mdash; **def [initialize](/recipe_modules/led/api.py#183)(self):**
 
-&mdash; **def [inject\_input\_recipes](/recipe_modules/led/api.py#250)(self, led_result: LedResult):**
+&mdash; **def [inject\_input\_recipes](/recipe_modules/led/api.py#251)(self, led_result: LedResult):**
 
 Sets the version of recipes used by led to correspond to the version
 currently being used.
@@ -2719,36 +2719,36 @@ Args:
   * led_result: The `LedResult` whose job.Definition will be passed into the
     edit command.
 
-&emsp; **@property**<br>&mdash; **def [launched\_by\_led](/recipe_modules/led/api.py#205)(self):**
+&emsp; **@property**<br>&mdash; **def [launched\_by\_led](/recipe_modules/led/api.py#206)(self):**
 
 Whether the current build is a led job.
 
-&emsp; **@property**<br>&mdash; **def [led\_build](/recipe_modules/led/api.py#200)(self):**
+&emsp; **@property**<br>&mdash; **def [led\_build](/recipe_modules/led/api.py#201)(self):**
 
 Whether the current build is a led job as a real Buildbucket build.
 
-&emsp; **@property**<br>&mdash; **def [rbe\_cas\_input](/recipe_modules/led/api.py#219)(self):**
+&emsp; **@property**<br>&mdash; **def [rbe\_cas\_input](/recipe_modules/led/api.py#220)(self):**
 
 The location of the rbe-cas containing the recipes code being run.
 
 If set, it will be a `swarming.v1.CASReference` protobuf;
 otherwise, None.
 
-&emsp; **@property**<br>&mdash; **def [run\_id](/recipe_modules/led/api.py#210)(self):**
+&emsp; **@property**<br>&mdash; **def [run\_id](/recipe_modules/led/api.py#211)(self):**
 
 A unique string identifier for this led job, if it's a raw swarming task.
 
 If the current build is *not* a led job as raw swarming task, value will be
 an empty string.
 
-&emsp; **@property**<br>&mdash; **def [shadowed\_bucket](/recipe_modules/led/api.py#236)(self):**
+&emsp; **@property**<br>&mdash; **def [shadowed\_bucket](/recipe_modules/led/api.py#237)(self):**
 
 The bucket of the original build/builder the led build replicates from.
 
 If set, it will be an `InputProperties.ShadowedBucket` protobuf;
 otherwise None.
 
-&mdash; **def [trigger\_builder](/recipe_modules/led/api.py#263)(self, project_name: str, bucket_name: str, builder_name: str, properties: Mapping[(str, Any)], use_payload: bool=False):**
+&mdash; **def [trigger\_builder](/recipe_modules/led/api.py#264)(self, project_name: str, bucket_name: str, builder_name: str, properties: Mapping[(str, Any)], use_payload: bool=False):**
 
 Trigger a builder using led.
 
@@ -2779,7 +2779,7 @@ replacement for allow_subannotation feature in the legacy annotate mode.
 
 #### **class [LegacyAnnotationApi](/recipe_modules/legacy_annotation/api.py#30)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&mdash; **def [\_\_call\_\_](/recipe_modules/legacy_annotation/api.py#36)(self, name: str, cmd: Sequence[((str | config_types.Path) | Placeholder)], timeout: ((int | float) | None)=None, step_test_data: (Callable[([], recipe_test_api.StepTestData)] | None)=None, cost: (_ResourceCost | None)=_ResourceCost(), legacy_global_namespace: bool=False):**
+&mdash; **def [\_\_call\_\_](/recipe_modules/legacy_annotation/api.py#37)(self, name: str, cmd: Sequence[((str | config_types.Path) | Placeholder)], timeout: ((int | float) | None)=None, step_test_data: (Callable[([], recipe_test_api.StepTestData)] | None)=None, cost: (_ResourceCost | None)=_ResourceCost(), legacy_global_namespace: bool=False):**
 
 Runs cmd that is emitting legacy @@@annotation@@@.
 
@@ -2802,7 +2802,7 @@ See go/luci-analysis for more info.
 
 #### **class [LuciAnalysisApi](/recipe_modules/luci_analysis/api.py#53)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&mdash; **def [lookup\_bug](/recipe_modules/luci_analysis/api.py#329)(self, bug_id: str, system: str='monorail'):**
+&mdash; **def [lookup\_bug](/recipe_modules/luci_analysis/api.py#330)(self, bug_id: str, system: str='monorail'):**
 
 Looks up the rule associated with a given bug.
 
@@ -2818,7 +2818,7 @@ Args:
 Returns:
   list of rules (str), Format: projects/{project}/rules/{rule_id}
 
-&mdash; **def [query\_cluster\_failures](/recipe_modules/luci_analysis/api.py#367)(self, cluster_name: str):**
+&mdash; **def [query\_cluster\_failures](/recipe_modules/luci_analysis/api.py#368)(self, cluster_name: str):**
 
 Queries examples of failures in the given cluster.
 
@@ -2834,7 +2834,7 @@ Returns:
   For value format, see [`DistinctClusterFailure` message]
   (https://bit.ly/DistinctClusterFailure)
 
-&mdash; **def [query\_failure\_rate](/recipe_modules/luci_analysis/api.py#126)(self, test_and_variant_list: Sequence[Mapping[(str, str)]], project: str='chromium'):**
+&mdash; **def [query\_failure\_rate](/recipe_modules/luci_analysis/api.py#127)(self, test_and_variant_list: Sequence[Mapping[(str, str)]], project: str='chromium'):**
 
 Queries LUCI Analysis for failure rates
 
@@ -2845,7 +2845,7 @@ Args:
 Returns:
   List of TestVariantFailureRateAnalysis protos
 
-&mdash; **def [query\_stability](/recipe_modules/luci_analysis/api.py#164)(self, test_variant_position_list: Sequence[Mapping[(str, Any)]], project: str='chromium'):**
+&mdash; **def [query\_stability](/recipe_modules/luci_analysis/api.py#165)(self, test_variant_position_list: Sequence[Mapping[(str, Any)]], project: str='chromium'):**
 
 Queries LUCI Analysis for test stability.
 
@@ -2858,7 +2858,7 @@ Returns:
 Raises:
   StepFailure if query is invalid or service returns unexpected responses.
 
-&mdash; **def [query\_test\_history](/recipe_modules/luci_analysis/api.py#210)(self, test_id: str, project: str='chromium', sub_realm: (str | None)=None, variant_predicate: (predicate_pb.VariantPredicate | None)=None, partition_time_range: (common_pb.TimeRange | None)=None, submitted_filter: (common_pb.SubmittedFilter | None)=None, page_size: int=1000, page_token: (str | None)=None):**
+&mdash; **def [query\_test\_history](/recipe_modules/luci_analysis/api.py#211)(self, test_id: str, project: str='chromium', sub_realm: (str | None)=None, variant_predicate: (predicate_pb.VariantPredicate | None)=None, partition_time_range: (common_pb.TimeRange | None)=None, submitted_filter: (common_pb.SubmittedFilter | None)=None, page_size: int=1000, page_token: (str | None)=None):**
 
 A wrapper method to use `luci.analysis.v1.TestHistory` `Query` API.
 
@@ -2889,7 +2889,7 @@ Args:
 Returns:
   (list of parsed luci.analysis.v1.TestVerdict objects, next page token)
 
-&mdash; **def [query\_variants](/recipe_modules/luci_analysis/api.py#276)(self, test_id: str, project: str='chromium', sub_realm: (str | None)=None, variant_predicate: (predicate_pb.VariantPredicate | None)=None, page_size: int=1000, page_token: (str | None)=None):**
+&mdash; **def [query\_variants](/recipe_modules/luci_analysis/api.py#277)(self, test_id: str, project: str='chromium', sub_realm: (str | None)=None, variant_predicate: (predicate_pb.VariantPredicate | None)=None, page_size: int=1000, page_token: (str | None)=None):**
 
 A wrapper method to use `luci.analysis.v1.TestHistory` `QueryVariants`
 API.
@@ -2916,7 +2916,7 @@ Returns:
   (list of VariantInfo { variant_hash: str, variant: { def: dict } },
    next page token)
 
-&mdash; **def [rule\_name\_to\_cluster\_name](/recipe_modules/luci_analysis/api.py#355)(self, rule: str):**
+&mdash; **def [rule\_name\_to\_cluster\_name](/recipe_modules/luci_analysis/api.py#356)(self, rule: str):**
 
 Convert the resource name for a rule to its corresponding cluster.
 Args:
@@ -2936,13 +2936,13 @@ Module for polling and parsing luci config files via the luci-config API.
 Depends on `prpc` binary being available in $PATH:
     https://godoc.org/go.chromium.org/luci/grpc/cmd/prpc
 
-&mdash; **def [buildbucket](/recipe_modules/luci_config/api.py#180)(self, \*\*kwargs: Any):**
+&mdash; **def [buildbucket](/recipe_modules/luci_config/api.py#181)(self, \*\*kwargs: Any):**
 
-&mdash; **def [clear\_cache](/recipe_modules/luci_config/api.py#41)(self):**
+&mdash; **def [clear\_cache](/recipe_modules/luci_config/api.py#42)(self):**
 
-&mdash; **def [commit\_queue](/recipe_modules/luci_config/api.py#185)(self, config_name: (str | None)=None, \*\*kwargs: Any):**
+&mdash; **def [commit\_queue](/recipe_modules/luci_config/api.py#186)(self, config_name: (str | None)=None, \*\*kwargs: Any):**
 
-&mdash; **def [fetch\_config](/recipe_modules/luci_config/api.py#97)(self, config_name: str, message_type: type[MessageType], project: (str | None)=None, local_dir: (config_types.Path | None)=None, allow_unknown_fields: bool=False, allow_cache: bool=True):**
+&mdash; **def [fetch\_config](/recipe_modules/luci_config/api.py#98)(self, config_name: str, message_type: type[MessageType], project: (str | None)=None, local_dir: (config_types.Path | None)=None, allow_unknown_fields: bool=False, allow_cache: bool=True):**
 
 Fetch and parse config file from the luci-config API as a proto.
 
@@ -2969,7 +2969,7 @@ Args:
     allow_cache: Allow retrieving from a cache if we've already retrieved
         this config before.
 
-&mdash; **def [fetch\_config\_raw](/recipe_modules/luci_config/api.py#44)(self, config_name: str, project: (str | None)=None, local_dir: (config_types.Path | None)=None, allow_cache: bool=True):**
+&mdash; **def [fetch\_config\_raw](/recipe_modules/luci_config/api.py#45)(self, config_name: str, project: (str | None)=None, local_dir: (config_types.Path | None)=None, allow_cache: bool=True):**
 
 Fetch and parse config file from the luci-config API as a proto.
 
@@ -2989,9 +2989,9 @@ Args:
     allow_cache: Allow retrieving from a cache if we've already retrieved
         this config before.
 
-&mdash; **def [milo](/recipe_modules/luci_config/api.py#194)(self, \*\*kwargs: Any):**
+&mdash; **def [milo](/recipe_modules/luci_config/api.py#195)(self, \*\*kwargs: Any):**
 
-&mdash; **def [scheduler](/recipe_modules/luci_config/api.py#197)(self, \*\*kwargs: Any):**
+&mdash; **def [scheduler](/recipe_modules/luci_config/api.py#198)(self, \*\*kwargs: Any):**
 ### *recipe_modules* / [milo](/recipe_modules/milo)
 
 [DEPS](/recipe_modules/milo/__init__.py#23): [buildbucket](#recipe_modules-buildbucket), [json](#recipe_modules-json), [path](#recipe_modules-path), [platform](#recipe_modules-platform), [raw\_io](#recipe_modules-raw_io), [resultdb](#recipe_modules-resultdb), [runtime](#recipe_modules-runtime), [step](#recipe_modules-step), [uuid](#recipe_modules-uuid)
@@ -3095,7 +3095,7 @@ collection of anchor points. The built-in anchor points are:
 
 #### **class [PathApi](/recipe_modules/path/api.py#356)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&emsp; **@recipe_api.ignore_warnings('recipe_engine/CHECKOUT_DIR_DEPRECATED')**<br>&mdash; **def [\_\_contains\_\_](/recipe_modules/path/api.py#619)(self, pathname: NamedBasePathsType):**
+&emsp; **@recipe_api.ignore_warnings('recipe_engine/CHECKOUT_DIR_DEPRECATED')**<br>&mdash; **def [\_\_contains\_\_](/recipe_modules/path/api.py#620)(self, pathname: NamedBasePathsType):**
 
 This method is DEPRECATED.
 
@@ -3110,7 +3110,7 @@ In the past, the base paths that this module knew about were extensible via
 a very complicated 'config' system. All of that has been removed, but this
 method remains for now.
 
-&emsp; **@recipe_api.ignore_warnings('recipe_engine/CHECKOUT_DIR_DEPRECATED')**<br>&mdash; **def [abs\_to\_path](/recipe_modules/path/api.py#555)(self, abs_string_path: str):**
+&emsp; **@recipe_api.ignore_warnings('recipe_engine/CHECKOUT_DIR_DEPRECATED')**<br>&mdash; **def [abs\_to\_path](/recipe_modules/path/api.py#556)(self, abs_string_path: str):**
 
 Converts an absolute path string `abs_string_path` to a real Path
 object, using the most appropriate known base path.
@@ -3138,22 +3138,22 @@ api.path.abs_to_path("/basis/dir/for/recipe/some/other/dir") ->
 Raises an ValueError if the preconditions are not met, otherwise returns the
 Path object.
 
-&mdash; **def [abspath](/recipe_modules/path/api.py#775)(self, path: (config_types.Path | str)):**
+&mdash; **def [abspath](/recipe_modules/path/api.py#776)(self, path: (config_types.Path | str)):**
 
 Equivalent to os.abspath.
 
-&mdash; **def [assert\_absolute](/recipe_modules/path/api.py#490)(self, path: (config_types.Path | str)):**
+&mdash; **def [assert\_absolute](/recipe_modules/path/api.py#491)(self, path: (config_types.Path | str)):**
 
 Raises AssertionError if the given path is not an absolute path.
 
 Args:
   * path - The path to check.
 
-&mdash; **def [basename](/recipe_modules/path/api.py#779)(self, path: (config_types.Path | str)):**
+&mdash; **def [basename](/recipe_modules/path/api.py#780)(self, path: (config_types.Path | str)):**
 
 Equivalent to os.path.basename.
 
-&emsp; **@property**<br>&mdash; **def [cache\_dir](/recipe_modules/path/api.py#709)(self):**
+&emsp; **@property**<br>&mdash; **def [cache\_dir](/recipe_modules/path/api.py#710)(self):**
 
 This directory is provided by whatever's running the recipe.
 
@@ -3176,7 +3176,7 @@ As the base Path.
 Note that directories created under here /may/ be evicted in between runs of
 the recipe (i.e. to relieve disk pressure).
 
-&mdash; **def [cast\_to\_path](/recipe_modules/path/api.py#743)(self, strpath: str):**
+&mdash; **def [cast\_to\_path](/recipe_modules/path/api.py#744)(self, strpath: str):**
 
 This returns a Path for strpath which can be used anywhere a Path is
 required.
@@ -3189,18 +3189,18 @@ This means that if strpath is a subdirectory of a known path (say,
 cache_dir), the returned Path will be based on that known path. This is
 important for test compatibility.
 
-&emsp; **@checkout_dir.setter**<br>&mdash; **def [checkout\_dir](/recipe_modules/path/api.py#648)(self, path: config_types.Path):**
+&emsp; **@checkout_dir.setter**<br>&mdash; **def [checkout\_dir](/recipe_modules/path/api.py#649)(self, path: config_types.Path):**
 
 Sets the global variable `api.path.checkout_dir` to the given path.
 
-&emsp; **@property**<br>&mdash; **def [cleanup\_dir](/recipe_modules/path/api.py#734)(self):**
+&emsp; **@property**<br>&mdash; **def [cleanup\_dir](/recipe_modules/path/api.py#735)(self):**
 
 This directory is guaranteed to be cleaned up (eventually) after the
 execution of this recipe.
 
 This directory is guaranteed to be empty when the recipe starts.
 
-&mdash; **def [dirname](/recipe_modules/path/api.py#783)(self, path: (config_types.Path | str)):**
+&mdash; **def [dirname](/recipe_modules/path/api.py#784)(self, path: (config_types.Path | str)):**
 
 For "foo/bar/baz", return "foo/bar".
 
@@ -3213,53 +3213,53 @@ Args:
 
 Returns dirname of path
 
-&mdash; **def [exists](/recipe_modules/path/api.py#912)(self, path: ((config_types.Path | str) | util.InputPlaceholder)):**
+&mdash; **def [exists](/recipe_modules/path/api.py#913)(self, path: ((config_types.Path | str) | util.InputPlaceholder)):**
 
 Equivalent to os.path.exists.
 
 The presence or absence of paths can be mocked during the execution of the
 recipe by using the mock_* methods.
 
-&mdash; **def [expanduser](/recipe_modules/path/api.py#886)(self, path: str):**
+&mdash; **def [expanduser](/recipe_modules/path/api.py#887)(self, path: str):**
 
 Mostly equivalent to os.path.expanduser.
 
 This only handles "~", not "~user".
 
-&mdash; **def [expandvars](/recipe_modules/path/api.py#899)(self, path: str):**
+&mdash; **def [expandvars](/recipe_modules/path/api.py#900)(self, path: str):**
 
 Mostly equivalent to os.path.expandvars, with some limitations.
 
 This is limited to variables set in the context module. Also, variables
 must be of the form '${VARNAME}', not just '$VARNAME'.
 
-&emsp; **@property**<br>&mdash; **def [home\_dir](/recipe_modules/path/api.py#691)(self):**
+&emsp; **@property**<br>&mdash; **def [home\_dir](/recipe_modules/path/api.py#692)(self):**
 
 This is the path to the current $HOME directory.
 
 It is generally recommended to avoid using this, because it is an indicator
 that the recipe is non-hermetic.
 
-&mdash; **def [initialize](/recipe_modules/path/api.py#465)(self):**
+&mdash; **def [initialize](/recipe_modules/path/api.py#466)(self):**
 
 This is called by the recipe engine immediately after __init__(), but
 with `self._paths_client` initialized.
 
-&mdash; **def [isdir](/recipe_modules/path/api.py#925)(self, path: ((config_types.Path | str) | util.InputPlaceholder)):**
+&mdash; **def [isdir](/recipe_modules/path/api.py#926)(self, path: ((config_types.Path | str) | util.InputPlaceholder)):**
 
 Equivalent to os.path.isdir.
 
 The presence or absence of paths can be mocked during the execution of the
 recipe by using the mock_* methods.
 
-&mdash; **def [isfile](/recipe_modules/path/api.py#938)(self, path: ((config_types.Path | str) | util.InputPlaceholder)):**
+&mdash; **def [isfile](/recipe_modules/path/api.py#939)(self, path: ((config_types.Path | str) | util.InputPlaceholder)):**
 
 Equivalent to os.path.isfile.
 
 The presence or absence of paths can be mocked during the execution of the
 recipe by using the mock_* methods.
 
-&mdash; **def [join](/recipe_modules/path/api.py#802)(self, path: (config_types.Path | str), \*paths: (config_types.Path | str)):**
+&mdash; **def [join](/recipe_modules/path/api.py#803)(self, path: (config_types.Path | str), \*paths: (config_types.Path | str)):**
 
 Equivalent to os.path.join.
 
@@ -3273,7 +3273,7 @@ If your path is rooted in one of the path module's root paths (i.e. those
 retrieved with api.path.something), then you can convert from a string path
 back to a Path with the `abs_to_path` method.
 
-&mdash; **def [mkdtemp](/recipe_modules/path/api.py#499)(self, prefix: str=tempfile.template):**
+&mdash; **def [mkdtemp](/recipe_modules/path/api.py#500)(self, prefix: str=tempfile.template):**
 
 Makes a new temporary directory, returns Path to it.
 
@@ -3282,7 +3282,7 @@ Args:
 
 Returns a Path to the new directory.
 
-&mdash; **def [mkstemp](/recipe_modules/path/api.py#525)(self, prefix: str=tempfile.template):**
+&mdash; **def [mkstemp](/recipe_modules/path/api.py#526)(self, prefix: str=tempfile.template):**
 
 Makes a new temporary file, returns Path to it.
 
@@ -3297,23 +3297,23 @@ need the full security properties of mkstemp, please outsource this to e.g.
 either a resource script of your recipe module or recipe.
 ***
 
-&mdash; **def [mock\_add\_directory](/recipe_modules/path/api.py#963)(self, path: config_types.Path):**
+&mdash; **def [mock\_add\_directory](/recipe_modules/path/api.py#964)(self, path: config_types.Path):**
 
 For testing purposes, mark that file |path| exists.
 
-&mdash; **def [mock\_add\_file](/recipe_modules/path/api.py#959)(self, path: config_types.Path):**
+&mdash; **def [mock\_add\_file](/recipe_modules/path/api.py#960)(self, path: config_types.Path):**
 
 For testing purposes, mark that file |path| exists.
 
-&mdash; **def [mock\_add\_paths](/recipe_modules/path/api.py#951)(self, path: config_types.Path, kind: FileType=FileType.FILE):**
+&mdash; **def [mock\_add\_paths](/recipe_modules/path/api.py#952)(self, path: config_types.Path, kind: FileType=FileType.FILE):**
 
 For testing purposes, mark that |path| exists.
 
-&mdash; **def [mock\_copy\_paths](/recipe_modules/path/api.py#967)(self, source: config_types.Path, dest: config_types.Path):**
+&mdash; **def [mock\_copy\_paths](/recipe_modules/path/api.py#968)(self, source: config_types.Path, dest: config_types.Path):**
 
 For testing purposes, copy |source| to |dest|.
 
-&mdash; **def [mock\_remove\_paths](/recipe_modules/path/api.py#975)(self, path: config_types.Path, should_remove: Callable[([str], bool)]=(lambda p: True)):**
+&mdash; **def [mock\_remove\_paths](/recipe_modules/path/api.py#976)(self, path: config_types.Path, should_remove: Callable[([str], bool)]=(lambda p: True)):**
 
 For testing purposes, mark that |path| doesn't exist.
 
@@ -3322,34 +3322,34 @@ Args:
   should_remove: Called for every candidate path. Return True to remove this
     path.
 
-&mdash; **def [normpath](/recipe_modules/path/api.py#882)(self, path: (config_types.Path | str)):**
+&mdash; **def [normpath](/recipe_modules/path/api.py#883)(self, path: (config_types.Path | str)):**
 
 Equivalent to os.path.normpath.
 
-&emsp; **@property**<br>&mdash; **def [pardir](/recipe_modules/path/api.py#760)(self):**
+&emsp; **@property**<br>&mdash; **def [pardir](/recipe_modules/path/api.py#761)(self):**
 
 Equivalent to os.pardir.
 
-&emsp; **@property**<br>&mdash; **def [pathsep](/recipe_modules/path/api.py#770)(self):**
+&emsp; **@property**<br>&mdash; **def [pathsep](/recipe_modules/path/api.py#771)(self):**
 
 Equivalent to os.pathsep.
 
-&mdash; **def [realpath](/recipe_modules/path/api.py#868)(self, path: (config_types.Path | str)):**
+&mdash; **def [realpath](/recipe_modules/path/api.py#869)(self, path: (config_types.Path | str)):**
 
 Equivalent to os.path.realpath.
 
-&mdash; **def [relpath](/recipe_modules/path/api.py#872)(self, path: (config_types.Path | str), start: (config_types.Path | str)):**
+&mdash; **def [relpath](/recipe_modules/path/api.py#873)(self, path: (config_types.Path | str), start: (config_types.Path | str)):**
 
 Roughly equivalent to os.path.relpath.
 
 Unlike os.path.relpath, `start` is _required_. If you want the 'current
 directory', use the `recipe_engine/context` module's `cwd` property.
 
-&emsp; **@property**<br>&mdash; **def [sep](/recipe_modules/path/api.py#765)(self):**
+&emsp; **@property**<br>&mdash; **def [sep](/recipe_modules/path/api.py#766)(self):**
 
 Equivalent to os.sep.
 
-&mdash; **def [split](/recipe_modules/path/api.py#821)(self, path: (config_types.Path | str)):**
+&mdash; **def [split](/recipe_modules/path/api.py#822)(self, path: (config_types.Path | str)):**
 
 For "foo/bar/baz", return ("foo/bar", "baz").
 
@@ -3363,7 +3363,7 @@ Args:
 
 Returns (dirname(path), basename(path)).
 
-&mdash; **def [splitext](/recipe_modules/path/api.py#844)(self, path: (config_types.Path | str)):**
+&mdash; **def [splitext](/recipe_modules/path/api.py#845)(self, path: (config_types.Path | str)):**
 
 For "foo/bar.baz", return ("foo/bar", ".baz").
 
@@ -3378,7 +3378,7 @@ Args:
 Returns:
   (name, extension_including_dot).
 
-&emsp; **@property**<br>&mdash; **def [start\_dir](/recipe_modules/path/api.py#680)(self):**
+&emsp; **@property**<br>&mdash; **def [start\_dir](/recipe_modules/path/api.py#681)(self):**
 
 This is the directory that the recipe started in. it's similar to `cwd`,
 except that it's constant for the duration of the entire program.
@@ -3387,7 +3387,7 @@ If you want to modify the current working directory for a set of steps,
 See the 'recipe_engine/context' module which allows modifying the cwd safely
 via a context manager.
 
-&emsp; **@property**<br>&mdash; **def [tmp\_base\_dir](/recipe_modules/path/api.py#700)(self):**
+&emsp; **@property**<br>&mdash; **def [tmp\_base\_dir](/recipe_modules/path/api.py#701)(self):**
 
 This directory is the system-configured temp dir.
 
@@ -3398,7 +3398,7 @@ be removed in the future (or converted to an alias of 'cleanup').
 
 Mockable system platform identity functions.
 
-#### **class [PlatformApi](/recipe_modules/platform/api.py#26)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
+#### **class [PlatformApi](/recipe_modules/platform/api.py#28)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
 Provides host-platform-detection properties.
 
@@ -3407,13 +3407,13 @@ Mocks:
     sys.platform.
   * bits (int): Either 32 or 64.
 
-&emsp; **@property**<br>&mdash; **def [arch](/recipe_modules/platform/api.py#111)(self):**
+&emsp; **@property**<br>&mdash; **def [arch](/recipe_modules/platform/api.py#115)(self):**
 
 Returns the current CPU architecture.
 
 Can return "arm" or "intel".
 
-&emsp; **@property**<br>&mdash; **def [bits](/recipe_modules/platform/api.py#101)(self):**
+&emsp; **@property**<br>&mdash; **def [bits](/recipe_modules/platform/api.py#105)(self):**
 
 Returns the bitness of the userland for the current system (either 32 or
 64 bit).
@@ -3421,37 +3421,37 @@ Returns the bitness of the userland for the current system (either 32 or
 TODO: If anyone needs to query for the kernel bitness, another accessor
 should be added.
 
-&emsp; **@property**<br>&mdash; **def [cpu\_count](/recipe_modules/platform/api.py#128)(self):**
+&emsp; **@property**<br>&mdash; **def [cpu\_count](/recipe_modules/platform/api.py#132)(self):**
 
 The number of logical CPU cores (i.e. including hyper-threaded cores),
 according to `psutil.cpu_count(True)`.
 
-&mdash; **def [initialize](/recipe_modules/platform/api.py#36)(self):**
+&mdash; **def [initialize](/recipe_modules/platform/api.py#40)(self):**
 
-&emsp; **@property**<br>&mdash; **def [is\_linux](/recipe_modules/platform/api.py#87)(self):**
+&emsp; **@property**<br>&mdash; **def [is\_linux](/recipe_modules/platform/api.py#91)(self):**
 
 Returns True iff the recipe is running on Linux.
 
-&emsp; **@property**<br>&mdash; **def [is\_mac](/recipe_modules/platform/api.py#82)(self):**
+&emsp; **@property**<br>&mdash; **def [is\_mac](/recipe_modules/platform/api.py#86)(self):**
 
 Returns True iff the recipe is running on OS X.
 
-&emsp; **@property**<br>&mdash; **def [is\_win](/recipe_modules/platform/api.py#77)(self):**
+&emsp; **@property**<br>&mdash; **def [is\_win](/recipe_modules/platform/api.py#81)(self):**
 
 Returns True iff the recipe is running on Windows.
 
-&emsp; **@property**<br>&mdash; **def [name](/recipe_modules/platform/api.py#92)(self):**
+&emsp; **@property**<br>&mdash; **def [name](/recipe_modules/platform/api.py#96)(self):**
 
 Returns the current platform name which will be in:
 * win
 * mac
 * linux
 
-&emsp; **@staticmethod**<br>&mdash; **def [normalize\_platform\_name](/recipe_modules/platform/api.py#134)(plat: str):**
+&emsp; **@staticmethod**<br>&mdash; **def [normalize\_platform\_name](/recipe_modules/platform/api.py#138)(plat: str):**
 
 One of python's sys.platform values -> 'win', 'linux' or 'mac'.
 
-&emsp; **@property**<br>&mdash; **def [total\_memory](/recipe_modules/platform/api.py#119)(self):**
+&emsp; **@property**<br>&mdash; **def [total\_memory](/recipe_modules/platform/api.py#123)(self):**
 
 The total physical memory in MiB.
 
@@ -3482,7 +3482,7 @@ random-access global variable).
 PropertiesApi implements all the standard Mapping functions, so you
 can use it like a read-only dict.
 
-&mdash; **def [thaw](/recipe_modules/properties/api.py#61)(self):**
+&mdash; **def [thaw](/recipe_modules/properties/api.py#62)(self):**
 
 Returns a read-write copy of all of the properties.
 ### *recipe_modules* / [proto](/recipe_modules/proto)
@@ -3495,7 +3495,7 @@ filesystem.
 
 #### **class [ProtoApi](/recipe_modules/proto/api.py#114)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&emsp; **@staticmethod**<br>&mdash; **def [decode](/recipe_modules/proto/api.py#213)(data: (str | bytes), msg_class: type[message.Message], codec: Codec, \*\*decoding_kwargs: Any):**
+&emsp; **@staticmethod**<br>&mdash; **def [decode](/recipe_modules/proto/api.py#214)(data: (str | bytes), msg_class: type[message.Message], codec: Codec, \*\*decoding_kwargs: Any):**
 
 Decodes a proto message from a string.
 
@@ -3507,7 +3507,7 @@ Args:
 
 Returns the decoded proto object.
 
-&emsp; **@staticmethod**<br>&mdash; **def [encode](/recipe_modules/proto/api.py#196)(proto_msg: message.Message, codec: Codec, \*\*encoding_kwargs: Any):**
+&emsp; **@staticmethod**<br>&mdash; **def [encode](/recipe_modules/proto/api.py#197)(proto_msg: message.Message, codec: Codec, \*\*encoding_kwargs: Any):**
 
 Encodes a proto message to a string.
 
@@ -3518,7 +3518,7 @@ Args:
 
 Returns the encoded proto message.
 
-&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&mdash; **def [input](/recipe_modules/proto/api.py#121)(self, proto_msg: message.Message, codec: Codec, \*\*encoding_kwargs: Any):**
+&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&mdash; **def [input](/recipe_modules/proto/api.py#122)(self, proto_msg: message.Message, codec: Codec, \*\*encoding_kwargs: Any):**
 
 A placeholder which will expand to a file path containing the encoded
 `proto_msg`.
@@ -3542,7 +3542,7 @@ Args:
 
 Returns an InputPlaceholder.
 
-&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&mdash; **def [output](/recipe_modules/proto/api.py#157)(self, msg_class: type[message.Message], codec: Codec, add_json_log: (bool | Literal['on_failure'])=True, name: (str | None)=None, leak_to: (config_types.Path | None)=None, \*\*decoding_kwargs: Any):**
+&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&mdash; **def [output](/recipe_modules/proto/api.py#158)(self, msg_class: type[message.Message], codec: Codec, add_json_log: (bool | Literal['on_failure'])=True, name: (str | None)=None, leak_to: (config_types.Path | None)=None, \*\*decoding_kwargs: Any):**
 
 A placeholder which expands to a file path and then reads an encoded
 proto back from that location when the step finishes.
@@ -3584,9 +3584,9 @@ Example:
       api.random.shuffle(my_list)
       # my_list is now random!
 
-#### **class [RandomApi](/recipe_modules/random/api.py#35)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
+#### **class [RandomApi](/recipe_modules/random/api.py#37)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&mdash; **def [\_\_getattr\_\_](/recipe_modules/random/api.py#49)(self, name: str):**
+&mdash; **def [\_\_getattr\_\_](/recipe_modules/random/api.py#53)(self, name: str):**
 
 Access a member of `random.Random`.
 ### *recipe_modules* / [raw\_io](/recipe_modules/raw_io)
@@ -3598,7 +3598,7 @@ Provides objects for reading and writing raw data to and from steps.
 
 #### **class [RawIOApi](/recipe_modules/raw_io/api.py#350)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [input](/recipe_modules/raw_io/api.py#353)(data: (bytes | str), suffix: str='', name: (str | None)=None):**
+&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [input](/recipe_modules/raw_io/api.py#354)(data: (bytes | str), suffix: str='', name: (str | None)=None):**
 
 Returns a Placeholder for use as a step argument.
 
@@ -3617,7 +3617,7 @@ tempfile.mkstemp.
 
 See examples/full.py for usage example.
 
-&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [input\_text](/recipe_modules/raw_io/api.py#382)(data: (bytes | str), suffix: str='', name: (str | None)=None):**
+&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [input\_text](/recipe_modules/raw_io/api.py#383)(data: (bytes | str), suffix: str='', name: (str | None)=None):**
 
 Returns a Placeholder for use as a step argument.
 
@@ -3632,7 +3632,7 @@ encoded data. Note that, the support of type 'bytes' is for backwards
 compatibility to Python 2, we may drop this support in the future after
 recipe becomes Python 3 only.
 
-&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [output](/recipe_modules/raw_io/api.py#407)(suffix: str='', leak_to: ((config_types.Path | str) | None)=None, name: (str | None)=None, add_output_log: (bool | Literal['on_failure'])=False):**
+&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [output](/recipe_modules/raw_io/api.py#408)(suffix: str='', leak_to: ((config_types.Path | str) | None)=None, name: (str | None)=None, add_output_log: (bool | Literal['on_failure'])=False):**
 
 Returns a Placeholder for use as a step argument, or for std{out,err}.
 
@@ -3648,7 +3648,7 @@ Args:
      to a step link named `name`. If this is 'on_failure', only create this
      log when the step has a non-SUCCESS status.
 
-&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&mdash; **def [output\_dir](/recipe_modules/raw_io/api.py#457)(self, leak_to: ((config_types.Path | str) | None)=None, name: (str | None)=None):**
+&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&mdash; **def [output\_dir](/recipe_modules/raw_io/api.py#458)(self, leak_to: ((config_types.Path | str) | None)=None, name: (str | None)=None):**
 
 Returns a directory Placeholder for use as a step argument.
 
@@ -3680,7 +3680,7 @@ del result.raw_io.output_dir[some_file]
 result.raw_io.output_dir[some_file] -> raises KeyError
 ```
 
-&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [output\_text](/recipe_modules/raw_io/api.py#433)(suffix: str='', leak_to: ((config_types.Path | str) | None)=None, name: (str | None)=None, add_output_log: (bool | Literal['on_failure'])=False):**
+&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [output\_text](/recipe_modules/raw_io/api.py#434)(suffix: str='', leak_to: ((config_types.Path | str) | None)=None, name: (str | None)=None, add_output_log: (bool | Literal['on_failure'])=False):**
 
 Returns a Placeholder for use as a step argument, or for std{out,err}.
 
@@ -3707,9 +3707,9 @@ https://godoc.org/go.chromium.org/luci/resultdb/cmd/rdb
 
 A module for interacting with ResultDB.
 
-&mdash; **def [assert\_enabled](/recipe_modules/resultdb/api.py#72)(self):**
+&mdash; **def [assert\_enabled](/recipe_modules/resultdb/api.py#73)(self):**
 
-&mdash; **def [config\_test\_presentation](/recipe_modules/resultdb/api.py#965)(self, column_keys: Sequence[str]=(), grouping_keys: Sequence[str]=('status',)):**
+&mdash; **def [config\_test\_presentation](/recipe_modules/resultdb/api.py#966)(self, column_keys: Sequence[str]=(), grouping_keys: Sequence[str]=('status',)):**
 
 Specifies how the test results should be rendered.
 
@@ -3731,15 +3731,15 @@ Args:
     Caveat: test variants with only expected results are not affected by
     this setting and are always in their own group.
 
-&emsp; **@property**<br>&mdash; **def [current\_invocation](/recipe_modules/resultdb/api.py#64)(self):**
+&emsp; **@property**<br>&mdash; **def [current\_invocation](/recipe_modules/resultdb/api.py#65)(self):**
 
-&emsp; **@property**<br>&mdash; **def [enabled](/recipe_modules/resultdb/api.py#68)(self):**
+&emsp; **@property**<br>&mdash; **def [enabled](/recipe_modules/resultdb/api.py#69)(self):**
 
-&mdash; **def [exclude\_invocations](/recipe_modules/resultdb/api.py#86)(self, invocations: Sequence[str], step_name: (str | None)=None):**
+&mdash; **def [exclude\_invocations](/recipe_modules/resultdb/api.py#87)(self, invocations: Sequence[str], step_name: (str | None)=None):**
 
 Shortcut for resultdb.update_included_invocations().
 
-&mdash; **def [exonerate](/recipe_modules/resultdb/api.py#193)(self, test_exonerations: Sequence[test_exoneration_pb.TestExoneration], step_name: (str | None)=None):**
+&mdash; **def [exonerate](/recipe_modules/resultdb/api.py#194)(self, test_exonerations: Sequence[test_exoneration_pb.TestExoneration], step_name: (str | None)=None):**
 
 Exonerates test variants in the current invocation.
 
@@ -3747,7 +3747,7 @@ Args:
   test_exonerations (list): A list of test_result_pb2.TestExoneration.
   step_name (str): name of the step.
 
-&mdash; **def [get\_included\_invocations](/recipe_modules/resultdb/api.py#133)(self, inv_name: (str | None)=None, step_name: (str | None)=None):**
+&mdash; **def [get\_included\_invocations](/recipe_modules/resultdb/api.py#134)(self, inv_name: (str | None)=None, step_name: (str | None)=None):**
 
 Returns names of included invocations of the input invocation.
 
@@ -3759,7 +3759,7 @@ Args:
 Returns:
   A list of invocation name strs.
 
-&mdash; **def [get\_invocation\_instructions](/recipe_modules/resultdb/api.py#163)(self, inv_name: (str | None)=None, step_name: (str | None)=None):**
+&mdash; **def [get\_invocation\_instructions](/recipe_modules/resultdb/api.py#164)(self, inv_name: (str | None)=None, step_name: (str | None)=None):**
 
 Returns instructions from the input invocation.
 
@@ -3771,11 +3771,11 @@ Args:
 Returns:
   instruction_pb2.Instructions of the invocation requested.
 
-&mdash; **def [include\_invocations](/recipe_modules/resultdb/api.py#78)(self, invocations: Sequence[str], step_name: (str | None)=None):**
+&mdash; **def [include\_invocations](/recipe_modules/resultdb/api.py#79)(self, invocations: Sequence[str], step_name: (str | None)=None):**
 
 Shortcut for resultdb.update_included_invocations().
 
-&mdash; **def [invocation\_ids](/recipe_modules/resultdb/api.py#245)(self, inv_names: Sequence[str]):**
+&mdash; **def [invocation\_ids](/recipe_modules/resultdb/api.py#246)(self, inv_names: Sequence[str]):**
 
 Returns invocation IDs by parsing invocation names.
 
@@ -3785,7 +3785,7 @@ Args:
 Returns:
   A list of invocation_ids.
 
-&mdash; **def [query](/recipe_modules/resultdb/api.py#261)(self, inv_ids: Sequence[str], variants_with_unexpected_results: bool=False, merge: bool=False, limit: (int | None)=None, step_name: (str | None)=None, tr_fields: (Sequence[str] | None)=None, test_invocations: (Mapping[(str, common.Invocation)] | None)=None, test_regex: (str | None)=None):**
+&mdash; **def [query](/recipe_modules/resultdb/api.py#262)(self, inv_ids: Sequence[str], variants_with_unexpected_results: bool=False, merge: bool=False, limit: (int | None)=None, step_name: (str | None)=None, tr_fields: (Sequence[str] | None)=None, test_invocations: (Mapping[(str, common.Invocation)] | None)=None, test_regex: (str | None)=None):**
 
 Returns test results in the invocations.
 
@@ -3825,7 +3825,7 @@ Args:
 Returns:
   A dict {invocation_id: api.Invocation}.
 
-&mdash; **def [query\_new\_test\_variants](/recipe_modules/resultdb/api.py#581)(self, invocation: str, baseline: str, step_name: (str | None)=None, step_test_data: (Mapping[(str, Any)] | None)=None):**
+&mdash; **def [query\_new\_test\_variants](/recipe_modules/resultdb/api.py#582)(self, invocation: str, baseline: str, step_name: (str | None)=None, step_test_data: (Mapping[(str, Any)] | None)=None):**
 
 Query ResultDB for new tests.
 
@@ -3840,7 +3840,7 @@ Returns:
  A QueryNewTestVariantsResponse proto message with is_baseline_ready and
  new_test_variants.
 
-&mdash; **def [query\_test\_result\_statistics](/recipe_modules/resultdb/api.py#346)(self, invocations: (Sequence[str] | None)=None, step_name: (str | None)=None):**
+&mdash; **def [query\_test\_result\_statistics](/recipe_modules/resultdb/api.py#347)(self, invocations: (Sequence[str] | None)=None, step_name: (str | None)=None):**
 
 Retrieve stats of test results for the given invocations.
 
@@ -3856,7 +3856,7 @@ Returns:
   A QueryTestResultStatisticsResponse proto message with statistics for the
   queried invocations.
 
-&mdash; **def [query\_test\_results](/recipe_modules/resultdb/api.py#446)(self, invocations: Sequence[str], test_id_regexp: (str | None)=None, variant_predicate: (predicate.VariantPredicate | None)=None, field_mask_paths: (Sequence[str] | None)=None, page_size: int=100, page_token: (str | None)=None, step_name: (str | None)=None):**
+&mdash; **def [query\_test\_results](/recipe_modules/resultdb/api.py#447)(self, invocations: Sequence[str], test_id_regexp: (str | None)=None, variant_predicate: (predicate.VariantPredicate | None)=None, field_mask_paths: (Sequence[str] | None)=None, page_size: int=100, page_token: (str | None)=None, step_name: (str | None)=None):**
 
 Retrieve test results from an invocation, recursively.
 
@@ -3889,7 +3889,7 @@ Returns:
   For value format, see [`QueryTestResultsResponse` message]
   (https://bit.ly/3dsChbo)
 
-&mdash; **def [query\_test\_variants](/recipe_modules/resultdb/api.py#513)(self, invocations: Sequence[str], test_variant_status: (str | None)=None, field_mask_paths: (Sequence[str] | None)=None, page_size: int=100, page_token: (str | None)=None, step_name: (str | None)=None):**
+&mdash; **def [query\_test\_variants](/recipe_modules/resultdb/api.py#514)(self, invocations: Sequence[str], test_variant_status: (str | None)=None, field_mask_paths: (Sequence[str] | None)=None, page_size: int=100, page_token: (str | None)=None, step_name: (str | None)=None):**
 
 Retrieve test variants from an invocation, recursively.
 
@@ -3923,7 +3923,7 @@ Returns:
   For value format, see [`QueryTestVariantsResponse` message]
   (http://shortn/_hv3edsXidO)
 
-&mdash; **def [unwrap](/recipe_modules/resultdb/api.py#951)(self, cmd: Sequence[str]):**
+&mdash; **def [unwrap](/recipe_modules/resultdb/api.py#952)(self, cmd: Sequence[str]):**
 
 Reverses the wrap command
 
@@ -3933,7 +3933,7 @@ return the unwrapped command.
 Args:
   cmd (list of strings): the command line to attempt to unwrap
 
-&mdash; **def [update\_included\_invocations](/recipe_modules/resultdb/api.py#94)(self, add_invocations: (Sequence[str] | None)=None, remove_invocations: (Sequence[str] | None)=None, step_name: (str | None)=None):**
+&mdash; **def [update\_included\_invocations](/recipe_modules/resultdb/api.py#95)(self, add_invocations: (Sequence[str] | None)=None, remove_invocations: (Sequence[str] | None)=None, step_name: (str | None)=None):**
 
 Add and/or remove included invocations to/from the current invocation.
 
@@ -3946,7 +3946,7 @@ Args:
 This updates the inclusions of the current invocation specified in the
 LUCI_CONTEXT.
 
-&mdash; **def [update\_invocation](/recipe_modules/resultdb/api.py#622)(self, parent_inv: str='', step_name: (str | None)=None, source_spec: (invocation_pb2.SourceSpec | None)=None, is_source_spec_final: (bool | None)=None, baseline_id: (str | None)=None, instructions: (instruction_pb.Instructions | None)=None, raise_on_failure: bool=True):**
+&mdash; **def [update\_invocation](/recipe_modules/resultdb/api.py#623)(self, parent_inv: str='', step_name: (str | None)=None, source_spec: (invocation_pb2.SourceSpec | None)=None, is_source_spec_final: (bool | None)=None, baseline_id: (str | None)=None, instructions: (instruction_pb.Instructions | None)=None, raise_on_failure: bool=True):**
 
 Makes a call to the UpdateInvocation API to update the invocation
 
@@ -3967,7 +3967,7 @@ Args:
   raise_on_failure (bool): If set, and `status` is not SUCCESS, raise
     the appropriate exception.
 
-&mdash; **def [upload\_invocation\_artifacts](/recipe_modules/resultdb/api.py#385)(self, artifacts: Mapping[(str, Mapping[(str, (str | bytes))])], parent_inv: (str | None)=None, step_name: (str | None)=None):**
+&mdash; **def [upload\_invocation\_artifacts](/recipe_modules/resultdb/api.py#386)(self, artifacts: Mapping[(str, Mapping[(str, (str | bytes))])], parent_inv: (str | None)=None, step_name: (str | None)=None):**
 
 Create artifacts with the given content type and contents or gcs_uri.
 
@@ -3987,7 +3987,7 @@ Returns:
   A BatchCreateArtifactsResponse proto message listing the artifacts that
   were created.
 
-&mdash; **def [wrap](/recipe_modules/resultdb/api.py#752)(self, cmd: Sequence[((str | config_types.Path) | Placeholder)], module_name: str='', module_scheme: str='', base_variant: (Mapping[(str, str)] | None)=None, test_location_base: str='', base_tags: (Sequence[tuple[(str, str)]] | None)=None, coerce_negative_duration: bool=False, include: bool=False, realm: str='', location_tags_file: str='', require_build_inv: bool=True, exonerate_unexpected_pass: bool=False, inv_properties: str='', inv_properties_file: str='', inherit_sources: bool=False, sources: str='', sources_file: str='', baseline_id: str='', inv_extended_properties_dir: str='', previous_test_id_prefix: (str | None)=None, test_id_prefix: str='', shorten_ids: bool=False):**
+&mdash; **def [wrap](/recipe_modules/resultdb/api.py#753)(self, cmd: Sequence[((str | config_types.Path) | Placeholder)], module_name: str='', module_scheme: str='', base_variant: (Mapping[(str, str)] | None)=None, test_location_base: str='', base_tags: (Sequence[tuple[(str, str)]] | None)=None, coerce_negative_duration: bool=False, include: bool=False, realm: str='', location_tags_file: str='', require_build_inv: bool=True, exonerate_unexpected_pass: bool=False, inv_properties: str='', inv_properties_file: str='', inherit_sources: bool=False, sources: str='', sources_file: str='', baseline_id: str='', inv_extended_properties_dir: str='', previous_test_id_prefix: (str | None)=None, test_id_prefix: str='', shorten_ids: bool=False):**
 
 Wraps the command with ResultSink.
 
@@ -4067,13 +4067,13 @@ Args:
 ### *recipe_modules* / [runtime](/recipe_modules/runtime)
 
 
-#### **class [RuntimeApi](/recipe_modules/runtime/api.py#15)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
+#### **class [RuntimeApi](/recipe_modules/runtime/api.py#17)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
 This module assists in experimenting with production recipes.
 
 For example, when migrating builders from Buildbot to pure LUCI stack.
 
-&emsp; **@property**<br>&mdash; **def [in\_global\_shutdown](/recipe_modules/runtime/api.py#40)(self):**
+&emsp; **@property**<br>&mdash; **def [in\_global\_shutdown](/recipe_modules/runtime/api.py#44)(self):**
 
 True iff this recipe is currently in the 'grace_period' specified by
 `LUCI_CONTEXT['deadline']`.
@@ -4096,7 +4096,7 @@ time out, and this could be used anywhere to skip 'cleanup' behavior in
 
 https://chromium.googlesource.com/infra/luci/luci-py/+/HEAD/client/LUCI_CONTEXT.md
 
-&emsp; **@property**<br>&mdash; **def [is\_experimental](/recipe_modules/runtime/api.py#27)(self):**
+&emsp; **@property**<br>&mdash; **def [is\_experimental](/recipe_modules/runtime/api.py#31)(self):**
 
 True if this recipe is currently running in experimental mode.
 
@@ -4124,7 +4124,7 @@ RPCExplorer available at
 
 A module for interacting with LUCI Scheduler service.
 
-&mdash; **def [emit\_trigger](/recipe_modules/scheduler/api.py#255)(self, trigger: Trigger, project: str, jobs: Iterable[str], step_name: (str | None)=None):**
+&mdash; **def [emit\_trigger](/recipe_modules/scheduler/api.py#256)(self, trigger: Trigger, project: str, jobs: Iterable[str], step_name: (str | None)=None):**
 
 Emits trigger to one or more jobs of a given project.
 
@@ -4135,7 +4135,7 @@ Args:
   jobs (iterable of str): job names per LUCI Scheduler config for the given
     project. These typically are the same as builder names.
 
-&mdash; **def [emit\_triggers](/recipe_modules/scheduler/api.py#273)(self, trigger_project_jobs: Iterable[tuple[(Trigger, str, Iterable[str])]], timestamp_usec: (int | None)=None, step_name: (str | None)=None):**
+&mdash; **def [emit\_triggers](/recipe_modules/scheduler/api.py#274)(self, trigger_project_jobs: Iterable[tuple[(Trigger, str, Iterable[str])]], timestamp_usec: (int | None)=None, step_name: (str | None)=None):**
 
 Emits a batch of triggers spanning one or more projects.
 
@@ -4149,30 +4149,30 @@ Args:
     Useful for idempotency of calls if your recipe is doing its own retries.
     https://chromium.googlesource.com/infra/luci/luci-go/+/main/scheduler/api/scheduler/v1/triggers.proto
 
-&emsp; **@property**<br>&mdash; **def [host](/recipe_modules/scheduler/api.py#64)(self):**
+&emsp; **@property**<br>&mdash; **def [host](/recipe_modules/scheduler/api.py#65)(self):**
 
 Returns the backend hostname used by this module.
 
-&emsp; **@property**<br>&mdash; **def [invocation\_id](/recipe_modules/scheduler/api.py#85)(self):**
+&emsp; **@property**<br>&mdash; **def [invocation\_id](/recipe_modules/scheduler/api.py#86)(self):**
 
 Returns the invocation ID of the current build as an int64 integer.
 
 Returns None if the current build was not triggered by the scheduler.
 
-&emsp; **@property**<br>&mdash; **def [job\_id](/recipe_modules/scheduler/api.py#77)(self):**
+&emsp; **@property**<br>&mdash; **def [job\_id](/recipe_modules/scheduler/api.py#78)(self):**
 
 Returns the job ID of the current build as "<project>/<job>".
 
 Returns None if the current build was not triggered by the scheduler.
 
-&mdash; **def [set\_host](/recipe_modules/scheduler/api.py#69)(self, host: str):**
+&mdash; **def [set\_host](/recipe_modules/scheduler/api.py#70)(self, host: str):**
 
 Changes the backend hostname used by this module.
 
 Args:
   host (str): server host (e.g. 'luci-scheduler.appspot.com').
 
-&emsp; **@property**<br>&mdash; **def [triggers](/recipe_modules/scheduler/api.py#56)(self):**
+&emsp; **@property**<br>&mdash; **def [triggers](/recipe_modules/scheduler/api.py#57)(self):**
 
 Returns a list of triggers that triggered the current build.
 
@@ -4217,7 +4217,7 @@ Step is the primary API for running steps (external programs, etc.)
 
 #### **class [StepApi](/recipe_modules/step/api.py#36)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&emsp; **@property**<br>&mdash; **def [InfraFailure](/recipe_modules/step/api.py#157)(self):**
+&emsp; **@property**<br>&mdash; **def [InfraFailure](/recipe_modules/step/api.py#158)(self):**
 
 InfraFailure is a subclass of StepFailure, and will translate to a purple
 build.
@@ -4225,15 +4225,15 @@ build.
 This exception is raised from steps which are marked as `infra_step`s when
 they fail.
 
-&emsp; **@property**<br>&mdash; **def [MAX\_CPU](/recipe_modules/step/api.py#129)(self):**
+&emsp; **@property**<br>&mdash; **def [MAX\_CPU](/recipe_modules/step/api.py#130)(self):**
 
 Returns the maximum number of millicores this system has.
 
-&emsp; **@property**<br>&mdash; **def [MAX\_MEMORY](/recipe_modules/step/api.py#134)(self):**
+&emsp; **@property**<br>&mdash; **def [MAX\_MEMORY](/recipe_modules/step/api.py#135)(self):**
 
 Returns the maximum amount of memory on the system in MB.
 
-&mdash; **def [ResourceCost](/recipe_modules/step/api.py#58)(self, cpu: int=500, memory: int=50, disk: int=0, net: int=0):**
+&mdash; **def [ResourceCost](/recipe_modules/step/api.py#59)(self, cpu: int=500, memory: int=50, disk: int=0, net: int=0):**
 
 A structure defining the resources that a given step may need.
 
@@ -4292,7 +4292,7 @@ Returns:
   that passing `None` to api.step for the cost kwarg is equivalent to
   `ResourceCost(0, 0, 0, 0)`.
 
-&emsp; **@property**<br>&mdash; **def [StepFailure](/recipe_modules/step/api.py#139)(self):**
+&emsp; **@property**<br>&mdash; **def [StepFailure](/recipe_modules/step/api.py#140)(self):**
 
 This is the base Exception class for all step failures.
 
@@ -4302,12 +4302,12 @@ Usage:
   * `raise api.StepFailure("some reason")`
   * `except api.StepFailure:`
 
-&emsp; **@property**<br>&mdash; **def [StepWarning](/recipe_modules/step/api.py#151)(self):**
+&emsp; **@property**<br>&mdash; **def [StepWarning](/recipe_modules/step/api.py#152)(self):**
 
 StepWarning is a subclass of StepFailure, and will translate to a yellow
 build.
 
-&mdash; **def [\_\_call\_\_](/recipe_modules/step/api.py#678)(self, name: str, cmd: (Sequence[(((int | str) | Placeholder) | Path)] | None), ok_ret: ((Sequence[int] | Literal['any']) | Literal['all'])=(0,), infra_step: bool=False, raise_on_failure: bool=True, wrapper: Sequence[(((int | str) | Placeholder) | Path)]=(), timeout: ((int | timedelta) | None)=None, stdout: (Placeholder | None)=None, stderr: (Placeholder | None)=None, stdin: (Placeholder | None)=None, step_test_data: (Callable[([], StepTestData)] | None)=None, cost: _ResourceCost=_ResourceCost()):**
+&mdash; **def [\_\_call\_\_](/recipe_modules/step/api.py#679)(self, name: str, cmd: (Sequence[(((int | str) | Placeholder) | Path)] | None), ok_ret: ((Sequence[int] | Literal['any']) | Literal['all'])=(0,), infra_step: bool=False, raise_on_failure: bool=True, wrapper: Sequence[(((int | str) | Placeholder) | Path)]=(), timeout: ((int | timedelta) | None)=None, stdout: (Placeholder | None)=None, stderr: (Placeholder | None)=None, stdin: (Placeholder | None)=None, step_test_data: (Callable[([], StepTestData)] | None)=None, cost: _ResourceCost=_ResourceCost()):**
 
 Runs a step (subprocess).
 
@@ -4366,7 +4366,7 @@ Args:
 
 Returns a `step_data.StepData` for the running step.
 
-&emsp; **@property**<br>&mdash; **def [active\_result](/recipe_modules/step/api.py#167)(self):**
+&emsp; **@property**<br>&mdash; **def [active\_result](/recipe_modules/step/api.py#168)(self):**
 
 The currently active (open) result from the last step that was run. This
 is a `step_data.StepData` object.
@@ -4397,7 +4397,7 @@ finally:
     api.step.active_result.presentation.step_text = new_step_text
 ```
 
-&mdash; **def [close\_non\_nest\_step](/recipe_modules/step/api.py#200)(self):**
+&mdash; **def [close\_non\_nest\_step](/recipe_modules/step/api.py#201)(self):**
 
 Call this to explicitly terminate the currently open non-nest step.
 
@@ -4406,7 +4406,7 @@ context (if any).
 
 No-op if there's no currently active non-nest step.
 
-&mdash; **def [empty](/recipe_modules/step/api.py#312)(self, name: str, status: str='SUCCESS', step_text: (str | None)=None, log_text: ((str | Sequence[str]) | None)=None, log_name: str='stdout', raise_on_failure: bool=True):**
+&mdash; **def [empty](/recipe_modules/step/api.py#313)(self, name: str, status: str='SUCCESS', step_text: (str | None)=None, log_text: ((str | Sequence[str]) | None)=None, log_name: str='stdout', raise_on_failure: bool=True):**
 
 Runs an "empty" step (one without any command).
 
@@ -4428,7 +4428,7 @@ Args:
 
 Returns step_data.StepData.
 
-&mdash; **def [funcall](/recipe_modules/step/api.py#797)(self, name: (str | None), func: Callable[(..., _T)], \*args: Any, \*\*kwargs: Any):**
+&mdash; **def [funcall](/recipe_modules/step/api.py#798)(self, name: (str | None), func: Callable[(..., _T)], \*args: Any, \*\*kwargs: Any):**
 
 Call a function and store the results and exception in a step.
 
@@ -4436,7 +4436,7 @@ Sample usage:
 
 >>> api.step.funcall(None, some_function, 4, json=True)
 
-&emsp; **@contextlib.contextmanager**<br>&mdash; **def [nest](/recipe_modules/step/api.py#210)(self, name: str, status: Literal[('worst', 'last')]='worst'):**
+&emsp; **@contextlib.contextmanager**<br>&mdash; **def [nest](/recipe_modules/step/api.py#211)(self, name: str, status: Literal[('worst', 'last')]='worst'):**
 
 Nest allows you to nest steps hierarchically on the build UI.
 
@@ -4498,7 +4498,7 @@ Args:
 Yields a StepPresentation for this dummy step, which you may update as you
 please.
 
-&mdash; **def [raise\_on\_failure](/recipe_modules/step/api.py#492)(self, result: step_data.StepData, status_override: (str | None)=None):**
+&mdash; **def [raise\_on\_failure](/recipe_modules/step/api.py#493)(self, result: step_data.StepData, status_override: (str | None)=None):**
 
 Raise an appropriate exception if a step is not successful.
 
@@ -4520,7 +4520,7 @@ Raises:
   * StepWarning if the step's status is WARNING
   * InfraFailure if the step's status is EXCEPTION or CANCELED
 
-&mdash; **def [sub\_build](/recipe_modules/step/api.py#536)(self, name: str, cmd: Sequence[(((int | str) | Placeholder) | Path)], build: build_pb2.Build, raise_on_failure: bool=True, output_path: ((str | Path) | None)=None, legacy_global_namespace: bool=False, merge_output_properties_to: (Sequence[str] | None)=None, timeout: (((int | float) | timedelta) | None)=None, step_test_data: (Callable[([], StepTestData)] | None)=None, cost: (_ResourceCost | None)=_ResourceCost()):**
+&mdash; **def [sub\_build](/recipe_modules/step/api.py#537)(self, name: str, cmd: Sequence[(((int | str) | Placeholder) | Path)], build: build_pb2.Build, raise_on_failure: bool=True, output_path: ((str | Path) | None)=None, legacy_global_namespace: bool=False, merge_output_properties_to: (Sequence[str] | None)=None, timeout: (((int | float) | timedelta) | None)=None, step_test_data: (Callable[([], StepTestData)] | None)=None, cost: (_ResourceCost | None)=_ResourceCost()):**
 
 Launch a sub-build by invoking a LUCI executable. All steps in the
 sub-build will appear as child steps of this step (Merge Step).
@@ -4617,11 +4617,11 @@ http://go.chromium.org/luci/client/cmd/swarming.
 This module will deploy the client to [CACHE]/swarming_client/; users should
 add this path to the named cache for their builder.
 
-&emsp; **@property**<br>&mdash; **def [bot\_id](/recipe_modules/swarming/api.py#1306)(self):**
+&emsp; **@property**<br>&mdash; **def [bot\_id](/recipe_modules/swarming/api.py#1307)(self):**
 
 Swarming bot ID executing this task.
 
-&mdash; **def [collect](/recipe_modules/swarming/api.py#1469)(self, name: str, tasks: Sequence[(str | TaskRequestMetadata)], output_dir: (config_types.Path | None)=None, task_output_stdout: ((str | config_types.Path) | Sequence[(str | config_types.Path)])='json', timeout: (str | None)=None, eager: bool=False, verbose: bool=False):**
+&mdash; **def [collect](/recipe_modules/swarming/api.py#1470)(self, name: str, tasks: Sequence[(str | TaskRequestMetadata)], output_dir: (config_types.Path | None)=None, task_output_stdout: ((str | config_types.Path) | Sequence[(str | config_types.Path)])='json', timeout: (str | None)=None, eager: bool=False, verbose: bool=False):**
 
 Waits on a set of Swarming tasks.
 
@@ -4647,15 +4647,15 @@ Args:
 Returns:
   A list of TaskResult objects.
 
-&emsp; **@property**<br>&mdash; **def [current\_server](/recipe_modules/swarming/api.py#1316)(self):**
+&emsp; **@property**<br>&mdash; **def [current\_server](/recipe_modules/swarming/api.py#1317)(self):**
 
 Swarming server executing this task.
 
-&mdash; **def [ensure\_client](/recipe_modules/swarming/api.py#1346)(self):**
+&mdash; **def [ensure\_client](/recipe_modules/swarming/api.py#1347)(self):**
 
-&mdash; **def [initialize](/recipe_modules/swarming/api.py#1321)(self):**
+&mdash; **def [initialize](/recipe_modules/swarming/api.py#1322)(self):**
 
-&mdash; **def [list\_bots](/recipe_modules/swarming/api.py#1632)(self, step_name: str, dimensions: (Mapping[(str, str)] | None)=None, fields: (Sequence[str] | None)=None):**
+&mdash; **def [list\_bots](/recipe_modules/swarming/api.py#1633)(self, step_name: str, dimensions: (Mapping[(str, str)] | None)=None, fields: (Sequence[str] | None)=None):**
 
 List bots matching the given options.
 
@@ -4669,7 +4669,7 @@ Args:
 Returns:
   A list of BotMetadata objects.
 
-&mdash; **def [list\_tasks](/recipe_modules/swarming/api.py#1688)(self, step_name: str, start: (float | None)=None, tags: (Sequence[str] | None)=None, server: (str | None)=None):**
+&mdash; **def [list\_tasks](/recipe_modules/swarming/api.py#1689)(self, step_name: str, start: (float | None)=None, tags: (Sequence[str] | None)=None, server: (str | None)=None):**
 
 List tasks matching the given options.
 
@@ -4685,7 +4685,7 @@ Args:
 Returns:
   Json listing the resulting tasks.
 
-&emsp; **@contextlib.contextmanager**<br>&mdash; **def [on\_path](/recipe_modules/swarming/api.py#1370)(self):**
+&emsp; **@contextlib.contextmanager**<br>&mdash; **def [on\_path](/recipe_modules/swarming/api.py#1371)(self):**
 
 This context manager ensures the go swarming client is available on
 $PATH.
@@ -4695,7 +4695,7 @@ Example:
     with api.swarming.on_path():
       # do your steps which require the swarming binary on path
 
-&mdash; **def [show\_request](/recipe_modules/swarming/api.py#1592)(self, name: str, task: (str | TaskRequestMetadata)):**
+&mdash; **def [show\_request](/recipe_modules/swarming/api.py#1593)(self, name: str, task: (str | TaskRequestMetadata)):**
 
 Retrieve the TaskRequest for a Swarming task.
 
@@ -4707,11 +4707,11 @@ Args:
 Returns:
   TaskRequest objects.
 
-&emsp; **@property**<br>&mdash; **def [task\_id](/recipe_modules/swarming/api.py#1311)(self):**
+&emsp; **@property**<br>&mdash; **def [task\_id](/recipe_modules/swarming/api.py#1312)(self):**
 
 This task's Swarming ID.
 
-&mdash; **def [task\_request](/recipe_modules/swarming/api.py#1384)(self):**
+&mdash; **def [task\_request](/recipe_modules/swarming/api.py#1385)(self):**
 
 Creates a new TaskRequest object.
 
@@ -4721,14 +4721,14 @@ into a full task.
 Once your TaskRequest is complete, you can pass it to `trigger` in order to
 have it start running on the swarming server.
 
-&mdash; **def [task\_request\_from\_jsonish](/recipe_modules/swarming/api.py#1395)(self, json_d: Mapping[(str, Any)]):**
+&mdash; **def [task\_request\_from\_jsonish](/recipe_modules/swarming/api.py#1396)(self, json_d: Mapping[(str, Any)]):**
 
 Creates a new TaskRequest object from a JSON-serializable dict.
 
 The input argument should match the schema as the output of
 TaskRequest.to_jsonish().
 
-&mdash; **def [trigger](/recipe_modules/swarming/api.py#1403)(self, step_name: str, requests: Sequence[TaskRequest], verbose: bool=False, server: (str | None)=None):**
+&mdash; **def [trigger](/recipe_modules/swarming/api.py#1404)(self, step_name: str, requests: Sequence[TaskRequest], verbose: bool=False, server: (str | None)=None):**
 
 Triggers a set of Swarming tasks.
 
@@ -4752,7 +4752,7 @@ Allows mockable access to the current time.
 
 #### **class [TimeApi](/recipe_modules/time/api.py#123)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&mdash; **def [exponential\_retry](/recipe_modules/time/api.py#169)(self, retries: int, delay: datetime.timedelta, condition: Callable[([Exception], bool)]=None, raise_on_failure: bool=True):**
+&mdash; **def [exponential\_retry](/recipe_modules/time/api.py#170)(self, retries: int, delay: datetime.timedelta, condition: Callable[([Exception], bool)]=None, raise_on_failure: bool=True):**
 
 Adds exponential retry to a function.
 
@@ -4824,11 +4824,11 @@ def RunSteps(api):
   helper_funciton(api)
 ```
 
-&mdash; **def [ms\_since\_epoch](/recipe_modules/time/api.py#252)(self):**
+&mdash; **def [ms\_since\_epoch](/recipe_modules/time/api.py#253)(self):**
 
 Returns current timestamp as an int number of milliseconds since epoch.
 
-&mdash; **def [sleep](/recipe_modules/time/api.py#134)(self, secs: (float | int), with_step: (bool | None)=None, step_result: (step_data.StepData | None)=None):**
+&mdash; **def [sleep](/recipe_modules/time/api.py#135)(self, secs: (float | int), with_step: (bool | None)=None, step_result: (step_data.StepData | None)=None):**
 
 Suspend execution of |secs| (float) seconds, waiting for GLOBAL_SHUTDOWN.
   Does nothing in testing.
@@ -4844,11 +4844,11 @@ Args:
   * step_result - Result of running a step. Should be None if with_step is
     True or None.
 
-&mdash; **def [time](/recipe_modules/time/api.py#244)(self):**
+&mdash; **def [time](/recipe_modules/time/api.py#245)(self):**
 
 Returns current timestamp as a float number of seconds since epoch.
 
-&mdash; **def [timeout](/recipe_modules/time/api.py#278)(self, seconds: ((float | int) | datetime.timedelta)):**
+&mdash; **def [timeout](/recipe_modules/time/api.py#279)(self, seconds: ((float | int) | datetime.timedelta)):**
 
 Provides a context that times out after the given time.
 
@@ -4864,7 +4864,7 @@ deadline will not be updated, making this a no-op. For example, if
 `api.time.timeout(timedelta(minutes=10))` is used in a builder that has a
 5-minute execution timeout, it will not have any effect.
 
-&mdash; **def [utcnow](/recipe_modules/time/api.py#256)(self):**
+&mdash; **def [utcnow](/recipe_modules/time/api.py#257)(self):**
 
 Returns current UTC time as a datetime.datetime.
 ### *recipe_modules* / [tricium](/recipe_modules/tricium)
@@ -4941,7 +4941,7 @@ Methods for interacting with HTTP(s) URLs.
 
 #### **class [UrlApi](/recipe_modules/url/api.py#22)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&mdash; **def [get\_file](/recipe_modules/url/api.py#146)(self, url: str, path: (config_types.Path | str), step_name: (str | None)=None, headers: (Mapping[(str, str)] | None)=None, transient_retry: (bool | int)=True, strip_prefix: (str | None)=None):**
+&mdash; **def [get\_file](/recipe_modules/url/api.py#147)(self, url: str, path: (config_types.Path | str), step_name: (str | None)=None, headers: (Mapping[(str, str)] | None)=None, transient_retry: (bool | int)=True, strip_prefix: (str | None)=None):**
 
 GET data at given URL and writes it to file.
 
@@ -4966,7 +4966,7 @@ Raises:
   * HTTPError, InfraHTTPError: if the request failed.
   * ValueError: If the request was invalid.
 
-&mdash; **def [get\_json](/recipe_modules/url/api.py#263)(self, url: str, step_name: (str | None)=None, headers: (Mapping[(str, str)] | None)=None, transient_retry: (bool | int)=True, strip_prefix: (str | None)=None, log: bool=False, default_test_data: Any=None):**
+&mdash; **def [get\_json](/recipe_modules/url/api.py#264)(self, url: str, step_name: (str | None)=None, headers: (Mapping[(str, str)] | None)=None, transient_retry: (bool | int)=True, strip_prefix: (str | None)=None, log: bool=False, default_test_data: Any=None):**
 
 GET data at given URL and writes it to file.
 
@@ -4992,7 +4992,7 @@ Raises:
   * HTTPError, InfraHTTPError: if the request failed.
   * ValueError: If the request was invalid.
 
-&mdash; **def [get\_raw](/recipe_modules/url/api.py#225)(self, url: str, step_name: (str | None)=None, headers: (Mapping[(str, str)] | None)=None, transient_retry: (bool | int)=True, default_test_data: (bytes | None)=None):**
+&mdash; **def [get\_raw](/recipe_modules/url/api.py#226)(self, url: str, step_name: (str | None)=None, headers: (Mapping[(str, str)] | None)=None, transient_retry: (bool | int)=True, default_test_data: (bytes | None)=None):**
 
 GET data at given URL and writes it to file.
 
@@ -5014,7 +5014,7 @@ Raises:
   * HTTPError, InfraHTTPError: if the request failed.
   * ValueError: If the request was invalid.
 
-&mdash; **def [get\_text](/recipe_modules/url/api.py#188)(self, url: str, step_name: (str | None)=None, headers: (Mapping[(str, str)] | None)=None, transient_retry: (bool | int)=True, default_test_data: (str | None)=None):**
+&mdash; **def [get\_text](/recipe_modules/url/api.py#189)(self, url: str, step_name: (str | None)=None, headers: (Mapping[(str, str)] | None)=None, transient_retry: (bool | int)=True, default_test_data: (str | None)=None):**
 
 GET data at given URL and writes it to file.
 
@@ -5036,7 +5036,7 @@ Raises:
   * HTTPError, InfraHTTPError: if the request failed.
   * ValueError: If the request was invalid.
 
-&mdash; **def [join](/recipe_modules/url/api.py#108)(self, \*parts: str):**
+&mdash; **def [join](/recipe_modules/url/api.py#109)(self, \*parts: str):**
 
 Constructs a URL path from composite parts.
 
@@ -5045,7 +5045,7 @@ Args:
       will be stripped from intermediate strings to ensure that they join
       together. Trailing slashes will not be stripped from the last part.
 
-&mdash; **def [validate\_url](/recipe_modules/url/api.py#124)(self, v: str):**
+&mdash; **def [validate\_url](/recipe_modules/url/api.py#125)(self, v: str):**
 
 Validates that "v" is a valid URL.
 
@@ -5092,9 +5092,9 @@ behavior).
 
 Allows recipe modules to issue warnings in simulation test.
 
-#### **class [WarningApi](/recipe_modules/warning/api.py#12)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
+#### **class [WarningApi](/recipe_modules/warning/api.py#14)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&mdash; **def [issue](/recipe_modules/warning/api.py#13)(self, name: str):**
+&mdash; **def [issue](/recipe_modules/warning/api.py#17)(self, name: str):**
 
 Issues an execution warning.
 

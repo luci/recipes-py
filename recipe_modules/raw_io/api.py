@@ -349,6 +349,7 @@ class OutputDataDirPlaceholder(recipe_util.OutputPlaceholder):
 
 class RawIOApi(recipe_api.RecipeApi):
   m: raw_io.DEPS
+  test_api: raw_io.TEST_API
 
   @recipe_util.returns_placeholder
   @staticmethod

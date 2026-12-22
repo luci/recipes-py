@@ -34,13 +34,14 @@ from PB.go.chromium.org.luci.scheduler.api.scheduler.v1 import (
 )
 
 if TYPE_CHECKING:  # pragma: no cover
-  from RECIPE_MODULES.recipe_engine import findings  # noqa: F401
+  from RECIPE_MODULES.recipe_engine import scheduler
 
 
 class SchedulerApi(recipe_api.RecipeApi):
   """A module for interacting with LUCI Scheduler service."""
 
-  m: scheduler.DEPS  # noqa: F821
+  m: scheduler.DEPS
+  test_api: scheduler.TEST_API
 
   def __init__(
     self, props: properties_pb.InputProperties, **kwargs: Any

@@ -6,6 +6,8 @@
 
 from __future__ import annotations
 
+from RECIPE_MODULES.recipe_engine import platform as platform_mod
+
 import platform
 import sys
 
@@ -32,6 +34,8 @@ class PlatformApi(recipe_api.RecipeApi):
       sys.platform.
     * bits (int): Either 32 or 64.
   """
+
+  test_api: platform_mod.TEST_API
 
   def initialize(self) -> None:
     self._name = PlatformApi.normalize_platform_name(sys.platform)

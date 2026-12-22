@@ -113,6 +113,7 @@ Codec = Literal[BINARY, JSONPB, TEXTPB]
 
 class ProtoApi(recipe_api.RecipeApi):
   m: proto.DEPS
+  test_api: proto.TEST_API
 
   BINARY = BINARY
   JSONPB = JSONPB

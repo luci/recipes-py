@@ -355,6 +355,7 @@ class fake_path:
 
 class PathApi(recipe_api.RecipeApi):
   m: path.DEPS
+  test_api: path.TEST_API
 
   _paths_client: recipe_api.PathsClient | recipe_api.UnresolvedRequirement = (
     recipe_api.RequireClient('paths')

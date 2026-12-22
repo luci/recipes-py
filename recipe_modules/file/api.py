@@ -101,6 +101,7 @@ class SymlinkTree:
 
 class FileApi(recipe_api.RecipeApi):
   m: file.DEPS
+  test_api: file.TEST_API
 
   ProtoCodec = proto_api.Codec
 

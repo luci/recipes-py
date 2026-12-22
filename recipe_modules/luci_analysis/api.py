@@ -52,6 +52,7 @@ CLUSTER_STEP_NAME = 'cluster failing test results with luci analysis'
 
 class LuciAnalysisApi(recipe_api.RecipeApi):
   m: luci_analysis.DEPS
+  test_api: luci_analysis.TEST_API
 
   def _run(
     self,

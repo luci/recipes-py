@@ -41,6 +41,7 @@ class LedApi(recipe_api.RecipeApi):
   """
 
   m: led.DEPS
+  test_api: led.TEST_API
 
   @attr.s(frozen=True, slots=True)
   class LedLaunchData:

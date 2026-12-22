@@ -27,6 +27,7 @@ class CVApi(recipe_api.RecipeApi):
   """This module provides recipe API of LUCI CV, a pre-commit testing system."""
 
   m: cv.DEPS
+  test_api: cv.TEST_API
 
   # Common Run modes.
   NEW_PATCHSET_RUN = 'NEW_PATCHSET_RUN'
