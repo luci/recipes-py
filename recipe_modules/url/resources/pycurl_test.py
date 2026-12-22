@@ -9,23 +9,29 @@
 from __future__ import annotations
 
 import io
+import logging
 import os
-import requests
 import sys
 import tempfile
+from typing import TYPE_CHECKING
 import unittest
 from unittest import mock
 
-import pycurl
+import requests
+
+if TYPE_CHECKING:
+  from . import pycurl
+else:
+  import pycurl
 
 
 class PyCurlTest(unittest.TestCase):
   def setUp(self):
-    mock.patch('requests.Session').start()
+    self.mock_session = mock.patch('requests.Session').start()
     self.addCleanup(mock.patch.stopall)
 
   def testSuccess(self):
-    r = requests.Session().get()
+    r = self.mock_session().get()
     r.status_code = requests.codes.ok
     r.headers = {'Content-Length': '2'}
     r.raw = io.BytesIO(b'ok')
@@ -36,7 +42,7 @@ class PyCurlTest(unittest.TestCase):
     self.assertTrue(total == 2)
 
   def testShortRead(self):
-    r = requests.Session().get()
+    r = self.mock_session().get()
     r.status_code = requests.codes.ok
     r.headers = {'Content-Length': '6'}
     r.raw = io.BytesIO(b'short')
@@ -47,7 +53,7 @@ class PyCurlTest(unittest.TestCase):
     self.assertTrue('Expected content length:' in str(context.exception))
 
   def testInvalidContentLength(self):
-    r = requests.Session().get()
+    r = self.mock_session().get()
     r.status_code = requests.codes.ok
     r.headers = {'Content-Length': 'abc'}
     r.raw = io.BytesIO(b'anything')
@@ -58,7 +64,7 @@ class PyCurlTest(unittest.TestCase):
     self.assertTrue('invalid literal for int()' in str(context.exception))
 
   def testWithoutContentLength(self):
-    r = requests.Session().get()
+    r = self.mock_session().get()
     r.status_code = requests.codes.ok
     r.headers = {}
     r.raw = io.BytesIO(b'anything')
@@ -69,7 +75,7 @@ class PyCurlTest(unittest.TestCase):
     self.assertTrue(total == 8)
 
   def testStripPrefix(self):
-    r = requests.Session().get()
+    r = self.mock_session().get()
     r.status_code = requests.codes.ok
     r.headers = {}
     r.raw = io.BytesIO(b")]}'\nok")
@@ -84,5 +90,5 @@ class PyCurlTest(unittest.TestCase):
 
 if __name__ == '__main__':
   if '-v' in sys.argv:
-    logging.basicConfig(level=logging.DEBUG)  # noqa: F821
+    logging.basicConfig(level=logging.DEBUG)
   unittest.main()

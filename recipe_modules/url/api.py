@@ -114,13 +114,13 @@ class UrlApi(recipe_api.RecipeApi):
           will be stripped from intermediate strings to ensure that they join
           together. Trailing slashes will not be stripped from the last part.
     """
-    if parts:
-      parts = list(parts)
-      if len(parts) > 1:
-        for i, p in enumerate(parts[:-1]):
-          parts[i] = p.strip('/')
-      parts[-1] = parts[-1].lstrip('/')
-    return '/'.join(parts)
+    part_list = list(parts)
+    if part_list:
+      if len(part_list) > 1:
+        for i, p in enumerate(part_list[:-1]):
+          part_list[i] = p.strip('/')
+      part_list[-1] = part_list[-1].lstrip('/')
+    return '/'.join(part_list)
 
   def validate_url(self, v: str) -> bool:
     """Validates that "v" is a valid URL.

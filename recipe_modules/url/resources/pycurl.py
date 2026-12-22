@@ -19,7 +19,7 @@ import requests
 import requests.adapters
 import requests.exceptions
 import requests.models
-from requests.packages.urllib3.util.retry import Retry
+import urllib3.util.retry
 
 # Size of chunks (4MiB).
 CHUNK_SIZE = 1024 * 1024 * 4
@@ -33,7 +33,7 @@ def _download(url, outfile, headers, transient_retry, strip_prefix):
   retry = None
   if transient_retry > 0:
     # See http://urllib3.readthedocs.io/en/latest/reference/urllib3.util.html
-    retry = Retry(
+    retry = urllib3.util.retry.Retry(
       total=transient_retry,
       connect=5,
       read=5,
