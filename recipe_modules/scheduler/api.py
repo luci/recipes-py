@@ -14,7 +14,7 @@ RPCExplorer available at
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any, TYPE_CHECKING
 from recipe_engine import recipe_test_api
 from PB.go.chromium.org.luci.buildbucket.proto import build as build_pb
@@ -55,7 +55,7 @@ class SchedulerApi(recipe_api.RecipeApi):
     self._fake_uuid_count = 0
 
   @property
-  def triggers(self) -> list[triggers_pb2.Trigger]:
+  def triggers(self) -> Sequence[triggers_pb2.Trigger]:
     """Returns a list of triggers that triggered the current build.
 
     A trigger is an instance of triggers_pb2.Trigger.
@@ -131,23 +131,25 @@ class SchedulerApi(recipe_api.RecipeApi):
       )
       t['url'] = self._url if self._url else api_self.m.buildbucket.build_url()
 
-      tags = {}
+      tags: dict[str, str | None] = {}
       if self._inherit_tags:
-        tags = self._tags_for_child_build(
-          api_self.m.buildbucket.build, add_parent_tags=self._add_parent_tags
-        ).copy()
+        tags.update(
+          self._tags_for_child_build(
+            api_self.m.buildbucket.build, add_parent_tags=self._add_parent_tags
+          )
+        )
       if self._tags:
         tags.update(self._tags)
       self._cleanup_tags(tags)
-      tags = list(
+      tag_list = list(
         map(':'.join, sorted((k, v) for k, v in tags.items() if v is not None))
       )
 
       base = {}
       if self._properties:
         base['properties'] = self._properties
-      if tags:
-        base['tags'] = tags
+      if tag_list:
+        base['tags'] = tag_list
 
       t.update(self._serialize_payload(base))
       return t
@@ -289,7 +291,7 @@ class SchedulerApi(recipe_api.RecipeApi):
         Useful for idempotency of calls if your recipe is doing its own retries.
         https://chromium.googlesource.com/infra/luci/luci-go/+/main/scheduler/api/scheduler/v1/triggers.proto
     """
-    req = {
+    req: dict[str, Any] = {
       'batches': [
         {
           'trigger': trigger._serialize(self),
