@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from typing import Any
 from recipe_engine import recipe_test_api
 
 from PB.recipe_modules.recipe_engine.tricium.tests import (
@@ -69,7 +70,7 @@ def RunSteps(
   props: add_comment_validation_pb.InputProperties,
 ) -> None:
   # Set valid default.
-  kwargs = dict(
+  kwargs: dict[str, Any] = dict(
     category='test',
     message='msg',
     path='path/to/file',

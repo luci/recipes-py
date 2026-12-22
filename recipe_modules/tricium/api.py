@@ -119,7 +119,7 @@ class TriciumApi(recipe_api.RecipeApi):
     )
 
     for s in suggestions:
-      json_format.ParseDict(s, comment.suggestions.add())
+      json_format.ParseDict(dict(s), comment.suggestions.add())
 
       # convert to LUCI Finding fixes.
       fix = finding.fixes.add(description=s.get('description', ''))

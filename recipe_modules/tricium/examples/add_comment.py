@@ -59,7 +59,7 @@ COMMENT_1 = {
   'path': 'path/to/file',
 }
 
-COMMENT_2 = {
+COMMENT_2: dict[str, Any] = {
   'category': 'another category',
   'message': 'another test message',
   'path': 'path/to/file/2',
@@ -107,7 +107,7 @@ def CreateExpectedFinding(
     'change': cl.change,
     'patchset': cl.patchset,
   }
-  expected = {
+  expected: dict[str, Any] = {
     'category': input_comment['category'],
     'location': {
       'gerrit_change_ref': gerrit_ref,
