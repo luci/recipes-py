@@ -3709,7 +3709,7 @@ A module for interacting with ResultDB.
 
 &mdash; **def [assert\_enabled](/recipe_modules/resultdb/api.py#73)(self):**
 
-&mdash; **def [config\_test\_presentation](/recipe_modules/resultdb/api.py#966)(self, column_keys: Sequence[str]=(), grouping_keys: Sequence[str]=('status',)):**
+&mdash; **def [config\_test\_presentation](/recipe_modules/resultdb/api.py#970)(self, column_keys: Sequence[str]=(), grouping_keys: Sequence[str]=('status',)):**
 
 Specifies how the test results should be rendered.
 
@@ -3825,7 +3825,7 @@ Args:
 Returns:
   A dict {invocation_id: api.Invocation}.
 
-&mdash; **def [query\_new\_test\_variants](/recipe_modules/resultdb/api.py#582)(self, invocation: str, baseline: str, step_name: (str | None)=None, step_test_data: (Mapping[(str, Any)] | None)=None):**
+&mdash; **def [query\_new\_test\_variants](/recipe_modules/resultdb/api.py#584)(self, invocation: str, baseline: str, step_name: (str | None)=None, step_test_data: (Mapping[(str, Any)] | None)=None):**
 
 Query ResultDB for new tests.
 
@@ -3856,7 +3856,7 @@ Returns:
   A QueryTestResultStatisticsResponse proto message with statistics for the
   queried invocations.
 
-&mdash; **def [query\_test\_results](/recipe_modules/resultdb/api.py#447)(self, invocations: Sequence[str], test_id_regexp: (str | None)=None, variant_predicate: (predicate.VariantPredicate | None)=None, field_mask_paths: (Sequence[str] | None)=None, page_size: int=100, page_token: (str | None)=None, step_name: (str | None)=None):**
+&mdash; **def [query\_test\_results](/recipe_modules/resultdb/api.py#451)(self, invocations: Sequence[str], test_id_regexp: (str | None)=None, variant_predicate: (predicate.VariantPredicate | None)=None, field_mask_paths: (Sequence[str] | None)=None, page_size: int=100, page_token: (str | None)=None, step_name: (str | None)=None):**
 
 Retrieve test results from an invocation, recursively.
 
@@ -3889,7 +3889,7 @@ Returns:
   For value format, see [`QueryTestResultsResponse` message]
   (https://bit.ly/3dsChbo)
 
-&mdash; **def [query\_test\_variants](/recipe_modules/resultdb/api.py#514)(self, invocations: Sequence[str], test_variant_status: (str | None)=None, field_mask_paths: (Sequence[str] | None)=None, page_size: int=100, page_token: (str | None)=None, step_name: (str | None)=None):**
+&mdash; **def [query\_test\_variants](/recipe_modules/resultdb/api.py#518)(self, invocations: Sequence[str], test_variant_status: (str | None)=None, field_mask_paths: (Sequence[str] | None)=None, page_size: int=100, page_token: (str | None)=None, step_name: (str | None)=None):**
 
 Retrieve test variants from an invocation, recursively.
 
@@ -3923,7 +3923,7 @@ Returns:
   For value format, see [`QueryTestVariantsResponse` message]
   (http://shortn/_hv3edsXidO)
 
-&mdash; **def [unwrap](/recipe_modules/resultdb/api.py#952)(self, cmd: Sequence[str]):**
+&mdash; **def [unwrap](/recipe_modules/resultdb/api.py#956)(self, cmd: Sequence[str]):**
 
 Reverses the wrap command
 
@@ -3946,7 +3946,7 @@ Args:
 This updates the inclusions of the current invocation specified in the
 LUCI_CONTEXT.
 
-&mdash; **def [update\_invocation](/recipe_modules/resultdb/api.py#623)(self, parent_inv: str='', step_name: (str | None)=None, source_spec: (invocation_pb2.SourceSpec | None)=None, is_source_spec_final: (bool | None)=None, baseline_id: (str | None)=None, instructions: (instruction_pb.Instructions | None)=None, raise_on_failure: bool=True):**
+&mdash; **def [update\_invocation](/recipe_modules/resultdb/api.py#625)(self, parent_inv: str='', step_name: (str | None)=None, source_spec: (invocation_pb2.SourceSpec | None)=None, is_source_spec_final: (bool | None)=None, baseline_id: (str | None)=None, instructions: (instruction_pb.Instructions | None)=None, raise_on_failure: bool=True):**
 
 Makes a call to the UpdateInvocation API to update the invocation
 
@@ -3987,7 +3987,7 @@ Returns:
   A BatchCreateArtifactsResponse proto message listing the artifacts that
   were created.
 
-&mdash; **def [wrap](/recipe_modules/resultdb/api.py#753)(self, cmd: Sequence[((str | config_types.Path) | Placeholder)], module_name: str='', module_scheme: str='', base_variant: (Mapping[(str, str)] | None)=None, test_location_base: str='', base_tags: (Sequence[tuple[(str, str)]] | None)=None, coerce_negative_duration: bool=False, include: bool=False, realm: str='', location_tags_file: str='', require_build_inv: bool=True, exonerate_unexpected_pass: bool=False, inv_properties: str='', inv_properties_file: str='', inherit_sources: bool=False, sources: str='', sources_file: str='', baseline_id: str='', inv_extended_properties_dir: str='', previous_test_id_prefix: (str | None)=None, test_id_prefix: str='', shorten_ids: bool=False):**
+&mdash; **def [wrap](/recipe_modules/resultdb/api.py#755)(self, cmd: Sequence[((str | config_types.Path) | Placeholder)], module_name: str='', module_scheme: str='', base_variant: (Mapping[(str, str)] | None)=None, test_location_base: str='', base_tags: (Sequence[tuple[(str, str)]] | None)=None, coerce_negative_duration: bool=False, include: bool=False, realm: str='', location_tags_file: str='', require_build_inv: bool=True, exonerate_unexpected_pass: bool=False, inv_properties: str='', inv_properties_file: str='', inherit_sources: bool=False, sources: str='', sources_file: str='', baseline_id: str='', inv_extended_properties_dir: str='', previous_test_id_prefix: (str | None)=None, test_id_prefix: str='', shorten_ids: bool=False):**
 
 Wraps the command with ResultSink.
 

@@ -416,15 +416,19 @@ class ResultDBAPI(recipe_api.RecipeApi):
         return s
       return s.encode()
 
+    def ensure_str(s: str | bytes) -> str:
+      assert isinstance(s, str), s
+      return s
+
     req = recorder.BatchCreateArtifactsRequest(
       requests=[
         recorder.CreateArtifactRequest(
           parent=parent_inv or self.current_invocation,
           artifact=artifact.Artifact(
             artifact_id=art_id,
-            content_type=art.get('content_type', ''),
+            content_type=ensure_str(art.get('content_type', '')),
             contents=ensure_bytes(art.get('contents', b'')),
-            gcs_uri=art.get('gcs_uri', ''),
+            gcs_uri=ensure_str(art.get('gcs_uri', '')),
           ),
         )
         for art_id, art in artifacts.items()
@@ -554,9 +558,7 @@ class ResultDBAPI(recipe_api.RecipeApi):
     """
     predicate = None
     if test_variant_status:
-      predicate = test_variant.TestVariantPredicate(
-        status=test_variant.TestVariantStatus.Value(test_variant_status)
-      )
+      predicate = test_variant.TestVariantPredicate(status=test_variant_status)
     req = resultdb.QueryTestVariantsRequest(
       invocations=invocations,
       predicate=predicate,
@@ -733,11 +735,11 @@ class ResultDBAPI(recipe_api.RecipeApi):
     stdin: Placeholder | None = None,
     stdout: Placeholder | None = None,
     step_test_data: Callable[[], recipe_test_api.StepTestData] | None = None,
-    timeout: int | float | timedelta | None = None,
+    timeout: int | timedelta | None = None,
     raise_on_failure: bool = True,
   ) -> step_data.StepData:
     """Runs rdb tool."""
-    cmdline = ['rdb', subcommand] + (args or [])
+    cmdline = ['rdb', subcommand] + list(args or ())
 
     return self.m.step(
       step_name or ('rdb ' + subcommand),
@@ -882,12 +884,12 @@ class ResultDBAPI(recipe_api.RecipeApi):
       inv_extended_properties_dir
     )
     assert isinstance(test_id_prefix, (type(None), str)), test_id_prefix
-    assert isinstance(previous_test_id_prefix, (type(None), str)), (
-      previous_test_id_prefix
-    )
+    assert previous_test_id_prefix is None or isinstance(
+      previous_test_id_prefix, str
+    ), previous_test_id_prefix
     assert isinstance(shorten_ids, bool), shorten_ids
 
-    ret = ['rdb', 'stream']
+    ret: list[str | config_types.Path | Placeholder] = ['rdb', 'stream']
 
     if module_name:
       ret += ['-module-name', module_name]
@@ -911,7 +913,9 @@ class ResultDBAPI(recipe_api.RecipeApi):
       ret += ['-coerce-negative-duration']
 
     if include:
-      ret += ['-new', '-realm', realm or self.m.context.realm, '-include']
+      target_realm = realm or self.m.context.realm
+      assert target_realm is not None
+      ret += ['-new', '-realm', target_realm, '-include']
 
     if location_tags_file:
       ret += ['-location-tags-file', location_tags_file]
@@ -960,8 +964,8 @@ class ResultDBAPI(recipe_api.RecipeApi):
     """
 
     if len(cmd) < 1 or cmd[0] != 'rdb' or '--' not in cmd:
-      return cmd
-    return cmd[cmd.index('--') + 1 :]
+      return list(cmd)
+    return list(cmd[cmd.index('--') + 1 :])
 
   def config_test_presentation(
     self,

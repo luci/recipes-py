@@ -35,7 +35,7 @@ class ResultDBTestApi(recipe_test_api.RecipeTestApi):
     self,
     inv_bundle: Mapping[str, common.Invocation],
     step_name: str | None = None,
-  ) -> recipe_test_api.StepTestData:
+  ) -> recipe_test_api.TestData:
     """Emulates query() return value.
 
     Args:
@@ -52,7 +52,7 @@ class ResultDBTestApi(recipe_test_api.RecipeTestApi):
     self,
     invs: Sequence[str],
     step_name: str = 'get_included_invocations',
-  ) -> recipe_test_api.StepTestData:
+  ) -> recipe_test_api.TestData:
     """Emulates get_included_invocations() step output.
 
     Args:
@@ -67,7 +67,7 @@ class ResultDBTestApi(recipe_test_api.RecipeTestApi):
     self,
     instructions: instruction_pb.Instructions,
     step_name: str = 'get_invocation_instructions',
-  ) -> recipe_test_api.StepTestData:
+  ) -> recipe_test_api.TestData:
     """Emulates get_invocation_instructions() step output.
 
     Args:
@@ -83,7 +83,7 @@ class ResultDBTestApi(recipe_test_api.RecipeTestApi):
     self,
     res: resultdb.QueryTestResultStatisticsResponse,
     step_name: str = 'query_test_result_statistics',
-  ) -> recipe_test_api.StepTestData:
+  ) -> recipe_test_api.TestData:
     """Emulates query_test_result_statistics() return value.
 
     Args:
@@ -97,7 +97,7 @@ class ResultDBTestApi(recipe_test_api.RecipeTestApi):
     self,
     res: recorder.BatchCreateArtifactsResponse,
     step_name: str = 'upload_invocation_artifacts',
-  ) -> recipe_test_api.StepTestData:
+  ) -> recipe_test_api.TestData:
     """Emulates upload_invocation_artifacts() return value.
 
     Args:
@@ -111,7 +111,7 @@ class ResultDBTestApi(recipe_test_api.RecipeTestApi):
     self,
     res: resultdb.QueryTestResultsResponse,
     step_name: str = 'query_test_results',
-  ) -> recipe_test_api.StepTestData:
+  ) -> recipe_test_api.TestData:
     """Emulates query_test_results() return value.
 
     Args:
@@ -124,7 +124,7 @@ class ResultDBTestApi(recipe_test_api.RecipeTestApi):
     self,
     res: resultdb.QueryTestVariantsResponse,
     step_name: str = 'query_test_variants',
-  ) -> recipe_test_api.StepTestData:
+  ) -> recipe_test_api.TestData:
     """Emulates query_test_variants() return value.
 
     Args:
@@ -137,7 +137,7 @@ class ResultDBTestApi(recipe_test_api.RecipeTestApi):
     self,
     res: resultdb.QueryNewTestVariantsResponse,
     step_name: str = 'query_new_test_variants',
-  ) -> recipe_test_api.StepTestData:
+  ) -> recipe_test_api.TestData:
     """Emulates query_new_test_results() return value
 
     Args:
@@ -148,7 +148,7 @@ class ResultDBTestApi(recipe_test_api.RecipeTestApi):
 
   def _proto_step_result(
     self, message: message_pb.Message, step_name: str
-  ) -> recipe_test_api.StepTestData:
+  ) -> recipe_test_api.TestData:
     """Utility method that converts a proto into JSON-formatted step data."""
     res = json_format.MessageToDict(message)
     return self.step_data(

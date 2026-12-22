@@ -102,7 +102,7 @@ def deserialize(data: str) -> dict[str, Invocation]:
 
   _M = TypeVar('_M', bound=message.Message)
 
-  def parse_msg(msg: _M, body: Mapping[str, Any]) -> _M:
+  def parse_msg(msg: _M, body: dict[str, Any]) -> _M:
     return json_format.ParseDict(
       body,
       msg,
