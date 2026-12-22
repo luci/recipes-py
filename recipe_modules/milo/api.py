@@ -64,11 +64,9 @@ class MiloApi(recipe_api.RecipeApi):
         Each commit must have host, project and id.
         ID must match r'^[0-9a-f]{40}$' (git revision).
     """
-    gitiles_commits = [
-      _as_msg(c, common_pb2.GitilesCommit) for c in gitiles_commits
-    ]
+    commits = [_as_msg(c, common_pb2.GitilesCommit) for c in gitiles_commits]
     # Validate commit object.
-    for c in gitiles_commits:
+    for c in commits:
       assert isinstance(c, common_pb2.GitilesCommit), c
 
       assert c.host
@@ -88,7 +86,7 @@ class MiloApi(recipe_api.RecipeApi):
     res = self.m.step('set blamelist pins', cmd=None)
     prop_name = '$recipe_engine/milo/blamelist_pins'
     res.presentation.properties[prop_name] = [
-      json_format.MessageToDict(c) for c in gitiles_commits
+      json_format.MessageToDict(c) for c in commits
     ]
 
 
