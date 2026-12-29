@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from PB.go.chromium.org.luci.buildbucket.proto import build as build_pb2
+from PB.recipes.recipe_engine import placeholder as placeholder_pb
 from recipe_engine import engine_types
 from recipe_engine import post_process_inputs
 from recipe_engine import recipe_test_api
@@ -98,7 +99,7 @@ def RunSteps(api: DEPS, properties: InputProps) -> result_pb2.RawResult:
       Status.CANCELED: 'CANCELED',
     }.get(step_pb.status, 'SUCCESS')
     pres.had_timeout = step_pb.timeout
-    pres.was_canceled = step_pb.canceled
+    pres.was_cancelled = step_pb.canceled
 
     pres.properties = json_format.MessageToDict(step_pb.set_properties)
 
@@ -129,7 +130,9 @@ def RunSteps(api: DEPS, properties: InputProps) -> result_pb2.RawResult:
 
         if fake_step.duration_secs > 0:
           api.time.sleep(
-            fake_step.duration_secs, with_step=False, step_result=pres
+            fake_step.duration_secs,
+            with_step=False,
+            step_result=api.step.active_result,
           )
 
         for child in fake_step.children:
@@ -208,7 +211,7 @@ def RunSteps(api: DEPS, properties: InputProps) -> result_pb2.RawResult:
         pres.step_text = 'turboci.write_nodes failed'
         pres.logs['exception'] = f'{type(ex).__name__}: {ex}'
 
-  def TurboCIWrites(step_name: str, req: TurboCIWrites) -> None:
+  def TurboCIWrites(step_name: str, req: placeholder_pb.TurboCIWrites) -> None:
     count = req.count or 1
 
     def _write_check(i: int) -> None:
@@ -233,7 +236,7 @@ def RunSteps(api: DEPS, properties: InputProps) -> result_pb2.RawResult:
       for f in futs:
         f.result()
 
-  def TurboCIQuery(step_name: str, req: TurboCIQuery) -> None:
+  def TurboCIQuery(step_name: str, req: placeholder_pb.TurboCIQuery) -> None:
     workplan_id = None
     if req.workplan_id:
       workplan_id = turboci.to_id(req.workplan_id).work_plan
