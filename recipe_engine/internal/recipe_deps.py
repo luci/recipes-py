@@ -36,7 +36,7 @@ All DEPS evaluation is also handled in this file.
 from __future__ import annotations
 
 import bdb
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 import dataclasses
 import functools
 import importlib
@@ -47,7 +47,7 @@ import re
 import sys
 import types
 import typing
-from typing import Any, TYPE_CHECKING
+from typing import Any, TYPE_CHECKING, TypeVar, cast
 
 import attr
 import future.utils
@@ -69,6 +69,9 @@ from .test import test_util
 from .warn import definition as warn_def
 
 if TYPE_CHECKING:
+  from PB.recipe_engine import recipes_cfg as recipes_cfg_pb
+  from PB.recipe_engine import warning as warning_pb
+
   from .. import config
   from . import engine as engine_mod
 
@@ -89,7 +92,9 @@ class RecipeDeps:
   """
 
   # The mapping of repo_name -> RecipeRepo for all known repos.
-  repos: dict[str, RecipeRepo] = attr.ib(converter=engine_types.freeze)
+  repos: engine_types.FrozenDict[str, RecipeRepo] = attr.ib(
+    converter=engine_types.freeze
+  )
 
   @repos.validator
   def check(self, attrib: Any, value: Any) -> None:
@@ -137,7 +142,7 @@ class RecipeDeps:
     return os.path.join(self.recipe_deps_path, '.previous_test_failures')
 
   @functools.cached_property
-  def warning_definitions(self) -> dict[str, warn_def.Definition]:
+  def warning_definitions(self) -> dict[str, warning_pb.Definition]:
     """Returns warning definitions for all repos in this RecipeDeps.
 
     Key is fully-qualified warning name (i.e. `$repo_name/WARNING_NAME`).
@@ -306,7 +311,9 @@ class RecipeRepo:
   )
 
   # Mapping of module name -> RecipeModule for all recipe modules in this repo.
-  modules: dict[str, RecipeModule] = attr.ib(converter=engine_types.freeze)
+  modules: engine_types.FrozenDict[str, RecipeModule] = attr.ib(
+    converter=engine_types.freeze
+  )
 
   @modules.validator
   def check(self, attrib: Any, value: Any) -> None:
@@ -316,7 +323,9 @@ class RecipeRepo:
     attr_util.attr_dict_type(str, RecipeModule)(self, attrib, value)
 
   # Mapping of recipe name -> Recipe for all recipes in this repo.
-  recipes: dict[str, Recipe] = attr.ib(converter=engine_types.freeze)
+  recipes: engine_types.FrozenDict[str, Recipe] = attr.ib(
+    converter=engine_types.freeze
+  )
 
   @recipes.validator
   def check(self, attrib: Any, value: Any) -> None:  # noqa: F811
@@ -349,7 +358,7 @@ class RecipeRepo:
     self.recipes.on_missing = _raise_missing_recipe
 
   @functools.cached_property
-  def recipes_cfg_pb2(self) -> google.protobuf.message.Message:
+  def recipes_cfg_pb2(self) -> recipes_cfg_pb.RepoSpec:
     """Read recipes.cfg as a recipes_cfg_pb2.RepoSpec proto message.
 
     If successful, the return value is cached.
@@ -379,7 +388,7 @@ class RecipeRepo:
     return os.path.join(self.recipes_root_path, 'README.recipes.md')
 
   @functools.cached_property
-  def warning_definitions(self) -> dict[str, warn_def.Definition]:
+  def warning_definitions(self) -> dict[str, warning_pb.Definition]:
     """The warnings defined (a dict of warning name to warning.Definition proto
     message) in this repo. Empty dict if not defined.
     """
@@ -548,7 +557,9 @@ class RecipeModule:
   #
   # Note: the names of these will be e.g. `examples\full`. Use the Recipe's
   # .name field to get the repo-importable name `module:examples\full`.
-  recipes: dict[str, Recipe] = attr.ib(converter=engine_types.freeze)
+  recipes: engine_types.FrozenDict[str, Recipe] = attr.ib(
+    converter=engine_types.freeze
+  )
 
   @recipes.validator
   def check(self, attrib: Any, value: Any) -> None:
@@ -975,7 +986,7 @@ class Recipe:
     `repo::module:run/recipe`)."""
     return '%s::%s' % (self.repo.name, self.name)
 
-  def gen_tests(self) -> Iterator[recipe_test_api.BaseTestData]:
+  def gen_tests(self) -> Iterator[recipe_test_api.TestData]:
     """Runs this recipe's GenTests function.
 
     Yields all TestData fixtures for this recipe. Fills in the .expect_file
@@ -991,7 +1002,9 @@ class Recipe:
     }
 
     test_deps_cls = self.global_symbols.get('TEST_DEPS')
-    if dataclasses.is_dataclass(test_deps_cls):
+    if isinstance(test_deps_cls, type) and dataclasses.is_dataclass(
+      test_deps_cls
+    ):
       api = test_deps_cls(**filtered_deps)
     else:
       api = recipe_test_api.RecipeTestApi(module=None)
@@ -1037,7 +1050,9 @@ class Recipe:
   def mk_api(
     self,
     engine: engine_mod.RecipeEngine,
-    test_data: recipe_test_api.BaseTestData | None = None,
+    test_data: (
+      recipe_test_api.TestData | recipe_test_api.DisabledTestData | None
+    ) = None,
   ) -> recipe_api.RecipeScriptApi:
     """Makes a RecipeScriptApi, suitable for use with run_steps.
 
@@ -1070,8 +1085,10 @@ class Recipe:
     deps = {k: v for k, v in resolved_deps.items() if v is not None}
 
     deps_cls = self.global_symbols.get('DEPS')
-    if dataclasses.is_dataclass(deps_cls):
-      return deps_cls(test_data_inst, resource_path, repo_path, **deps)
+    if isinstance(deps_cls, type) and dataclasses.is_dataclass(deps_cls):
+      return cast(Callable[..., recipe_api.RecipeScriptApi], deps_cls)(
+        test_data_inst, resource_path, repo_path, **deps
+      )
 
     api = recipe_api.RecipeScriptApi(test_data_inst, resource_path, repo_path)
     api.__dict__.update(deps)
@@ -1102,7 +1119,9 @@ class Recipe:
 
     # ENV_PROPERTIES only supported in protobuf mode.
     if proto_support.is_message_class(properties_def) or env_properties_def:
-      args = [api]
+      args: list[
+        recipe_api.RecipeScriptApi | google.protobuf.message.Message
+      ] = [api]
 
       if properties_def:
         # New-style Protobuf PROPERTIES.
@@ -1126,7 +1145,7 @@ class Recipe:
       recipe_result = property_invoker.invoke_with_properties(
         self.global_symbols['RunSteps'],
         engine.properties,
-        engine.environ,
+        cast(Mapping[str, str], engine.environ),
         properties_def,
         api=api,
       )
@@ -1247,7 +1266,8 @@ def parse_deps_spec(
     # dependencies can look like:
     #  * name            # uses current repo_name
     #  * repo_name/name  # explicit repo_name
-    return tuple(name.split('/', 1)) if '/' in name else (repo_name, name)
+    head, sep, tail = name.partition('/')
+    return (head, tail) if sep else (repo_name, name)
 
   # Sequence declaration
   if isinstance(deps_spec, (list, tuple)):
@@ -1268,7 +1288,7 @@ def parse_deps_spec(
     }
 
   # Dataclass declaration
-  elif dataclasses.is_dataclass(deps_spec):
+  elif isinstance(deps_spec, type) and dataclasses.is_dataclass(deps_spec):
     deps = _parse_deps_class(deps_spec, source, globalns)
 
   elif not deps_spec:
@@ -1283,7 +1303,7 @@ def parse_deps_spec(
 
 
 def _parse_deps_class(
-  deps_spec: object,
+  deps_spec: type[object],
   source: str,
   globalns: Mapping[str, Any] | None = None,
 ) -> dict[str, tuple[str, str]]:
@@ -1317,15 +1337,18 @@ def _parse_deps_class(
   return deps
 
 
+_WarningRootT = TypeVar('_WarningRootT', bound=RecipeModule | Recipe)
+
+
 def _collect_import_warnings(
-  root: RecipeModule | Recipe,
-) -> set[tuple[str, RecipeModule | Recipe]]:
+  root: _WarningRootT,
+) -> set[tuple[str, _WarningRootT | RecipeModule]]:
   """Traverses the dependency tree from root and collects all import warnings.
 
   Returns a set of (fully-qualified warning name, importing recipe or
   recipe module) tuple.
   """
-  ret = set()
+  ret: set[tuple[str, _WarningRootT | RecipeModule]] = set()
   recipe_deps = root.repo.recipe_deps
   for _, (repo_name, module_name) in root.normalized_DEPS.items():
     module = recipe_deps.repos[repo_name].modules[module_name]
@@ -1366,7 +1389,7 @@ def _instantiate_test_api(
 
 def _instantiate_api(
   engine: engine_mod.RecipeEngine,
-  test_data: recipe_test_api.BaseTestData,
+  test_data: recipe_test_api.TestData | recipe_test_api.DisabledTestData,
   fqname: str,
   module: RecipeModule,
   test_api: recipe_test_api.RecipeTestApi,
@@ -1421,6 +1444,7 @@ def _instantiate_api(
 
     # TODO(iannucci): deduplicate this with recipe invocation code.
     if properties_def:
+      assert isinstance(properties_def, type)
       args.append(
         _parse_properties_message(
           engine.properties.get('$' + fqname, {}), properties_def
@@ -1444,11 +1468,16 @@ def _instantiate_api(
     inst = module.API(*args, **kwargs)
   else:
     # Old-style Property dict.
+    assert isinstance(properties_def, dict)
     # NOTE: late import to avoid early protobuf import
     from . import property_invoker
 
     inst = property_invoker.invoke_with_properties(
-      module.API, engine.properties, engine.environ, properties_def, **kwargs
+      module.API,
+      engine.properties,
+      cast(Mapping[str, str], engine.environ),
+      properties_def,
+      **kwargs,
     )
 
   inst.test_api = test_api
@@ -1476,7 +1505,9 @@ def _resolve(
   deps_spec: Mapping[str, tuple[str, str]],
   variant: str,
   engine: engine_mod.RecipeEngine | None,
-  test_data: recipe_test_api.BaseTestData | None,
+  test_data: (
+    recipe_test_api.TestData | recipe_test_api.DisabledTestData | None
+  ),
 ) -> dict[str, Any]:
   """Resolves a deps_spec to a map of {local_name: api instance}
 
