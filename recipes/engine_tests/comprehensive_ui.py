@@ -73,11 +73,11 @@ def RunSteps(api: DEPS) -> result_pb2.RawResult:
       result.presentation.step_text = 'HI THERE I AM STEP TEXT, 💩'
 
       result = named_step(api, 'step_summary')
-      result.presentation.step_summary = 'HI THERE I AM STEP SUMMARY, 💩'
+      result.presentation.step_summary_text = 'HI THERE I AM STEP SUMMARY, 💩'
 
       result = named_step(api, 'all text')
       result.presentation.step_text = 'HI THERE I AM STEP TEXT, 💩'
-      result.presentation.step_summary = 'HI THERE I AM STEP SUMMARY, 💩'
+      result.presentation.step_summary_text = 'HI THERE I AM STEP SUMMARY, 💩'
 
     with api.step.nest('links'):
       result = named_step(api, 'links')

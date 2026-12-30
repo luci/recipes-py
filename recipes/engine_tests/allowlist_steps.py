@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from typing import Any
-from recipe_engine import post_process_inputs
 from recipe_engine import recipe_test_api
+from recipe_engine.internal.test import magic_check_fn
 
 from PB.recipes.recipe_engine.engine_tests import (
   allowlist_steps as allowlist_steps_pb,
@@ -86,8 +86,8 @@ def GenTests(api: TEST_DEPS) -> Iterator[recipe_test_api.TestData]:
   yield api.test('result') + api.post_process(Filter('$result'))
 
   def assert_stuff(
-    check: post_process_inputs.Checker,
-    results: post_process_inputs.Stepodict,
+    check: magic_check_fn.Checker,
+    results: post_process.StepODict,
   ) -> dict[str, Any]:
     check('something important' in results)
     if check('another important' in results):

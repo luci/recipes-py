@@ -166,7 +166,8 @@
     ],
     "name": "presentation.text.step_summary",
     "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_SUMMARY_TEXT@HI THERE I AM STEP SUMMARY, \ud83d\udca9@@@"
     ]
   },
   {
@@ -178,7 +179,8 @@
     "name": "presentation.text.all text",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@HI THERE I AM STEP TEXT, \ud83d\udca9@@@"
+      "@@@STEP_TEXT@HI THERE I AM STEP TEXT, \ud83d\udca9@@@",
+      "@@@STEP_SUMMARY_TEXT@HI THERE I AM STEP SUMMARY, \ud83d\udca9@@@"
     ]
   },
   {

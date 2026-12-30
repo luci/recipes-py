@@ -47,7 +47,7 @@ class DEPS(RecipeScriptApi):
 
 @dataclass
 class TEST_DEPS(RecipeTestApi):
-  properties: properties.API
+  properties: properties.TEST_API
 
 
 def RunSteps(

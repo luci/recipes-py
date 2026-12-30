@@ -29,7 +29,9 @@ class TEST_DEPS(RecipeTestApi):
 
 def RunSteps(api: DEPS) -> None:
   target = 'production'
+  assert api._test_data is not None
   if api._test_data.enabled:
+    assert isinstance(api._test_data, recipe_test_api.ModuleTestData)
     if 'target' in api._test_data:
       target = api._test_data['target']
   api.step('echo', ['echo', target])

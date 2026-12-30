@@ -51,9 +51,7 @@ def RunSteps(api: DEPS, props: early_termination.InputProperties) -> None:
   if not running_touchfile:
     running_touchfile = api.path.cleanup_dir.joinpath('running_touchfile')
   # make sure touchfile is there
-  api.file.write_text(
-    "ensure output_touchfile", output_touchfile, "meep".encode('utf-8')
-  )
+  api.file.write_text("ensure output_touchfile", output_touchfile, "meep")
 
   # note that our helper script
   #  * Looks for the output touchfile as the first arg
@@ -128,9 +126,7 @@ def RunSteps(api: DEPS, props: early_termination.InputProperties) -> None:
   work.append(api.futures.spawn_immediate(_pure_sleep))
 
   # all greenlets running, write our running file
-  api.file.write_text(
-    "ensure running_touchfile", running_touchfile, "meep".encode('utf-8')
-  )
+  api.file.write_text("ensure running_touchfile", running_touchfile, "meep")
 
   for w in work:
     w.exception()  # mark exception as handled.

@@ -55,6 +55,7 @@ def RunSteps(api: DEPS, props: long_sleep.InputProperties) -> None:
     except (api.step.StepFailure, exceptions.CancelledBuild) as ex:
       assert recipe_api.was_cancelled(ex)
       if props.HasField('check_retcode'):
+        assert isinstance(ex, recipe_api.StepFailure)
         check_retcode = props.check_retcode
         expected = (
           check_retcode.retcode if check_retcode.HasField('retcode') else None

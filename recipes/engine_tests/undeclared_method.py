@@ -51,7 +51,7 @@ def RunSteps(api: DEPS, props: undeclared_method_pb.InputProperties) -> None:
   if props.from_recipe:
     api.missing_module('baz')
   if props.attribute:
-    api.cipd.missing_method('baz')
+    api.cipd.missing_method('baz')  # type: ignore[attr-defined]
   if props.module:
     api.cipd.m.missing_module('baz')
 

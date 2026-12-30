@@ -17,5 +17,5 @@ child = subprocess.Popen(
   creationflags=DETACHED_PROCESS,
 )
 sys.stdout.flush()
-print("parent leaves", child._handle, child.pid)
+print("parent leaves", getattr(child, '_handle'), child.pid)
 sys.exit(0)
