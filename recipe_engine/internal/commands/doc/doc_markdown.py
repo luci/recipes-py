@@ -241,7 +241,7 @@ class Printer:
       self._links[link_name] = url
     return self.generic_link(displayname, link_name, ref=True)
 
-  def objlink(self, obj: doc_pb.Doc.Object) -> str:
+  def objlink(self, obj: doc_pb.Doc.Known.Object) -> str:
     """Returns a markdown link to a well-known object `obj`"""
     if obj.generic:
       return str(obj.generic)

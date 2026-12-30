@@ -120,6 +120,7 @@ def _main_impl(args: argparse.Namespace) -> int:
   turboci_token = turboci_ctx.get('token') if turboci_ctx else None
   if turboci_experiment and turboci_endpoint:
     if turboci_grpc_experiment:
+      assert wpid is not None
       LOG.info('TurboCI: Initializing gRPC client.')
       turboci_common.CLIENT = turboci_grpc.TurboCIGRPCClient(
         turboci_endpoint, wpid=wpid, token=turboci_token
@@ -151,7 +152,7 @@ def _main_impl(args: argparse.Namespace) -> int:
         os.environ,
         os.getcwd(),
         luci_context.read_full(),
-        psutil.cpu_count(),
+        psutil.cpu_count() or 1,
         psutil.virtual_memory().total,
       )
       stream_engine.write_result(raw_result)

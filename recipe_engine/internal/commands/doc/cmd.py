@@ -281,7 +281,6 @@ def _extract_classes_funcs(
   body_ast: ast.ClassDef | ast.Module,
   relpath: str,
   imports: dict[str, Any],
-  do_fixup: bool = True,
 ) -> tuple[dict[str, doc_pb.Doc.Class], dict[str, doc_pb.Doc.Func]]:
   """Extracts the classes and functions from the AST suite.
 
@@ -292,11 +291,6 @@ def _extract_classes_funcs(
       with the code in body_ast.
     * imports (Dict[str, object]) - The objects which should be available while
       evaluating body_ast.
-    * do_fixup (bool) - If True, fixes all scanned classes so that any base
-      classes they have which are defined in body_ast will be patched up as
-      such. So if you have a `class A(B)`, and also `class B(object)` in the
-      same file, the returned `classes['A'].bases[0] is classes['B']` will be
-      True.
 
   Returns (classes : Dict[str, Doc.Class], funcs : Dict[str, Doc.Func]) for all
   classes and functions found in body_ast.
@@ -316,15 +310,6 @@ def _extract_classes_funcs(
       )
       if ok:
         funcs[node.name] = parse_func(node, relpath, imports)
-
-  if do_fixup:
-    # frequently classes in a file inherit from other classes in the same file.
-    # Do a best effort scan to re-attribute class bases when possible.
-    for v in classes.values():
-      for i, b in enumerate(v.bases):
-        if isinstance(b, str):
-          if b in classes:
-            v.bases[i] = classes[b]
 
   return classes, funcs
 
@@ -347,7 +332,7 @@ def parse_class(
   """
   assert isinstance(class_ast, ast.ClassDef), type(class_ast)
 
-  classes, funcs = _extract_classes_funcs(class_ast, relpath, imports, False)
+  classes, funcs = _extract_classes_funcs(class_ast, relpath, imports)
 
   ret = doc_pb.Doc.Class(
     relpath=relpath,
@@ -642,7 +627,7 @@ def parse_repo(repo: recipe_deps_mod.RecipeRepo) -> doc_pb.Doc.Repo:
 
   readme = join(repo.recipes_root_path, 'README.recipes.intro.md')
   if os.path.isfile(readme):
-    with open(readme, 'rb') as f:
+    with open(readme, 'r', encoding='utf-8') as f:
       ret.docstring = f.read()
 
   for module in repo.modules.values():
@@ -684,7 +669,12 @@ def _set_known_objects(base: doc_pb.Doc.Repo) -> None:
         #   def Target(...)
         base.known_objects[key].func.CopyFrom(parse_func(node, relpath, {}))
         return
-      elif isinstance(node, ast.Assign) and node.targets[0].id == target:
+      elif (
+        isinstance(node, ast.Assign)
+        and isinstance(node.targets[0], ast.Name)
+        and node.targets[0].id == target
+        and isinstance(node.value, ast.Name)
+      ):
         # This is an alias in the form of:
         #   Target = RealImplementation
         _add_it(key, fname, node.value.id)
@@ -719,7 +709,9 @@ def regenerate_doc(
   """
   assert isinstance(repo, recipe_deps_mod.RecipeRepo), type(repo)
   node = parse_repo(repo)
-  _set_known_objects(node)
+  assert node is not None
+  if isinstance(node, doc_pb.Doc.Repo):
+    _set_known_objects(node)
   doc_markdown.Emit(doc_markdown.Printer(output_file), node)
 
 
@@ -781,7 +773,9 @@ def main(args: argparse.Namespace) -> int | None:
   else:
     node = parse_repo(repo)
 
-  _set_known_objects(node)
+  assert node is not None
+  if isinstance(node, doc_pb.Doc.Repo):
+    _set_known_objects(node)
 
   if args.kind == 'jsonpb':
     sys.stdout.write(
@@ -792,7 +786,7 @@ def main(args: argparse.Namespace) -> int | None:
       )
     )
   elif args.kind == 'binarypb':
-    sys.stdout.write(node.SerializeToString())
+    sys.stdout.buffer.write(node.SerializeToString())
   elif args.kind == 'textpb':
     sys.stdout.write(textpb.MessageToString(node))
   elif args.kind == 'markdown':

@@ -176,5 +176,7 @@ def main(args: argparse.Namespace) -> int | None:
 
   if args.json_output:
     out = args.json_output
-    output_json(sys.stdout if out == '-' else open(out, 'wb'), ret)
+    output_json(
+      sys.stdout if out == '-' else open(out, 'w', encoding='utf-8'), ret
+    )
   return None

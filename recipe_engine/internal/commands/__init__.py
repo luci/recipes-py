@@ -13,11 +13,12 @@ from __future__ import annotations
 import argparse
 from collections.abc import Sequence
 import errno
+import importlib
 import logging
 import os
 import pkgutil
 import sys
-from typing import Any
+from typing import Any, cast
 
 # pylint: disable=wrong-import-position
 from .. import recipe_deps as recipe_deps_mod
@@ -43,8 +44,8 @@ LOG = logging.getLogger(__name__)
 # will be loaded under two different names; classes will fail isinstance checks
 # even though they are "the same").
 _COMMANDS = [
-  loader.find_module(module_name).load_module(module_name)
-  for (loader, module_name, _) in pkgutil.walk_packages(
+  importlib.import_module(module_name)
+  for (_, module_name, _) in pkgutil.walk_packages(
     __path__, prefix=__name__ + '.'
   )
   if '.' not in module_name[len(__name__) + 1 :]
@@ -68,8 +69,9 @@ _COMMANDS.sort(
 # fail to find the dependencies on this behavior).
 def _patch_our_attrs() -> None:
   self = sys.modules[__name__]
-  self.__all__ = [mod.__name__[len(__name__) + 1 :] for mod in _COMMANDS]
-  for modname, mod in zip(self.__all__, _COMMANDS):
+  all_names = [mod.__name__[len(__name__) + 1 :] for mod in _COMMANDS]
+  setattr(self, '__all__', all_names)
+  for modname, mod in zip(all_names, _COMMANDS):
     setattr(self, modname, mod)
 
 
@@ -167,17 +169,17 @@ def _common_post_process(args: argparse.Namespace) -> None:
   # Allows:
   #   import RECIPE_MODULES.repo_name.module_name.submodule
   sys.meta_path = [
-    recipe_module_importer.RecipeModuleImporter(args.recipe_deps)
+    cast(Any, recipe_module_importer.RecipeModuleImporter(args.recipe_deps))
   ] + sys.meta_path
 
   _cleanup_pyc(args.recipe_deps)
 
   # Remove flags that subcommands shouldn't use; everything from this point on
   # should ONLY use args.recipe_deps.
-  del args.main_repo_path
-  del args.verbose
-  del args.repo_override
-  del args.proto_override
+  delattr(args, 'main_repo_path')
+  delattr(args, 'verbose')
+  delattr(args, 'repo_override')
+  delattr(args, 'proto_override')
 
 
 def _add_common_args(parser: argparse.ArgumentParser) -> None:
@@ -338,7 +340,7 @@ def parse_and_run() -> int | None:
 
   subp = parser.add_subparsers(dest='command', required=True)
   for module in _COMMANDS:
-    description = module.__doc__
+    description = module.__doc__ or ''
     helplines = []
     for line in description.splitlines():
       line = line.strip()

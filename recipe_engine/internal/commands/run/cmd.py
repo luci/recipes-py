@@ -71,11 +71,12 @@ def _main_impl(args: argparse.Namespace) -> int:
     os.environ,
     os.path.abspath(workdir),
     luci_context.read_full(),
-    psutil.cpu_count(),
+    psutil.cpu_count() or 1,
     psutil.virtual_memory().total,
     emit_initial_properties=True,
   )
   result = legacy.to_legacy_result(raw_result)
+  assert result is not None
 
   if args.output_result_json:
     with open(args.output_result_json, 'w') as fil:
