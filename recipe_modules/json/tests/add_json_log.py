@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from recipe_engine import recipe_test_api
 
 from dataclasses import dataclass
@@ -52,9 +52,9 @@ def RunSteps(api: DEPS) -> None:
     step_result = api.step.active_result
     assert step_result.stdout == example_dict
     assert 'json.output[log2]' in step_result.presentation.logs
-    actual_log_dict = api.json.loads(
-      '\n'.join(step_result.presentation.logs['json.output[log2]'])
-    )
+    log = step_result.presentation.logs['json.output[log2]']
+    assert isinstance(log, Sequence)
+    actual_log_dict = api.json.loads('\n'.join(log))
     assert actual_log_dict == example_dict
 
 

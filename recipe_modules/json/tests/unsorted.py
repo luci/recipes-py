@@ -6,7 +6,8 @@
 
 from __future__ import annotations
 
-from recipe_engine import post_process_inputs
+from recipe_engine import post_process
+from recipe_engine.internal.test import magic_check_fn
 
 from collections.abc import Iterator
 from recipe_engine import recipe_test_api
@@ -50,8 +51,8 @@ def GenTests(api: TEST_DEPS) -> Iterator[recipe_test_api.TestData]:
   # reverse order. If python is randomizing dictionary order (which it does not
   # after python 3.7), then this test should catch it.
   def check_order(
-    check: post_process.Checker,  # noqa: F821
-    steps: post_process_inputs.StepOrderedDict,
+    check: magic_check_fn.Checker,
+    steps: post_process.StepODict,
     stepname: str,
     alphabet: str,
   ) -> None:

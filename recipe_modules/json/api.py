@@ -6,7 +6,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal
+from typing import Any, Literal, cast
 from recipe_engine import config_types, engine_types, recipe_test_api, step_data
 
 from RECIPE_MODULES.recipe_engine import json as json_mod
@@ -138,7 +138,7 @@ class JsonOutputPlaceholder(recipe_util.OutputPlaceholder):
             # reflect ~exactly what the program output.
             # sort_keys = True
           )
-        presentation.logs[self.label] = listio.lines
+        presentation.logs[self.label] = cast(list[str], listio.lines)
       else:
         presentation.logs[self.label + ' (invalid)'] = raw_data.splitlines()
         presentation.logs[self.label + ' (exception)'] = (

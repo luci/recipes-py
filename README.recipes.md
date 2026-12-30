@@ -5945,12 +5945,12 @@ This tests metadata features of the Future object.
 &mdash; **def [RunSteps](/recipe_modules/json/tests/add_json_log.py#30)(api: DEPS):**
 ### *recipes* / [json:tests/unsorted](/recipe_modules/json/tests/unsorted.py)
 
-[DEPS](/recipe_modules/json/tests/unsorted.py#29): [json](#recipe_modules-json), [step](#recipe_modules-step)
+[DEPS](/recipe_modules/json/tests/unsorted.py#30): [json](#recipe_modules-json), [step](#recipe_modules-step)
 
 
 Test to assert that sort_keys=False preserves insertion order.
 
-&mdash; **def [RunSteps](/recipe_modules/json/tests/unsorted.py#39)(api: DEPS):**
+&mdash; **def [RunSteps](/recipe_modules/json/tests/unsorted.py#40)(api: DEPS):**
 ### *recipes* / [led:tests/full](/recipe_modules/led/tests/full.py)
 
 [DEPS](/recipe_modules/led/tests/full.py#37): [buildbucket](#recipe_modules-buildbucket), [led](#recipe_modules-led), [properties](#recipe_modules-properties), [proto](#recipe_modules-proto), [step](#recipe_modules-step)
