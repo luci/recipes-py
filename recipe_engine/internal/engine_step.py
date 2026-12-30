@@ -91,7 +91,7 @@ class StepConfig:
   # Step resource cost.
   cost: engine_types.ResourceCost | None = attr.ib(
     default=None,
-    validator=attr_util.attr_type(engine_types.ResourceCost, type(None)),
+    validator=attr_util.attr_type((engine_types.ResourceCost, type(None))),
   )
 
   # Overrides for environment variables
@@ -245,7 +245,7 @@ class StepConfig:
           continue
         # cribbed from attr/_make.py; the goal is to compute the attribute's
         # default value.
-        if isinstance(attrib.default, attr.Factory):
+        if isinstance(attrib.default, getattr(attr, 'Factory')):
           if attrib.default.takes_self:
             val = attrib.default.factory(self)
           else:

@@ -18,7 +18,7 @@ import shlex
 import sys
 import traceback
 import types
-from typing import Any
+from typing import Any, cast
 
 import attr
 import gevent
@@ -59,7 +59,7 @@ class _ActiveStep:
   """The object type that we keep in RecipeEngine._step_stack."""
 
   step_data: step_data_mod.StepData | None = attr.ib()
-  step_stream: stream_mod.StepStream | None = attr.ib()
+  step_stream: stream_mod.StreamEngine.StepStream | None = attr.ib()
   is_parent: bool = attr.ib()
 
   children_presentations: list[engine_types.StepPresentation] = attr.ib(
@@ -73,6 +73,7 @@ class _ActiveStep:
     """
     gevent.wait(self.greenlets)
     if self.step_data:
+      assert self.step_stream is not None
       self.step_data.presentation.finalize(self.step_stream)
       self.step_stream.close()
 
@@ -316,7 +317,8 @@ class RecipeEngine:
 
     def _runner() -> Any:
       for fn in to_run:
-        fn()
+        if fn is not None:
+          fn()
       try:
         return func(*args, **kwargs)
       finally:
@@ -324,14 +326,14 @@ class RecipeEngine:
 
     ret = gevent.spawn(_runner)
     if greenlet_name is not None:
-      ret.name = greenlet_name
+      cast(Any, ret).name = greenlet_name
     # need stack frames here, rather than greenlet 'lightweight' stack
     f: types.FrameType | None = sys._getframe()
     frames = []
     while f:
       frames.append(f)
       f = f.f_back
-    ret.spawning_frames = frames
+    cast(Any, ret).spawning_frames = frames
     current_step.greenlets.append(ret)
     return ret
 
@@ -417,10 +419,9 @@ class RecipeEngine:
       step_data.presentation = presentation
       step_data.finalize()
 
-      active_step = _ActiveStep(
-        step_data, self._stream_engine.new_step_stream(name_tokens, False), True
-      )
-      active_step.step_stream.mark_running()
+      step_stream = self._stream_engine.new_step_stream(name_tokens, False)
+      active_step = _ActiveStep(step_data, step_stream, True)
+      step_stream.mark_running()
       self._step_stack.append(active_step)
     except:  # noqa: E722
       _log_crash(self._stream_engine, "parent_step(%r)" % (name_tokens))
@@ -621,7 +622,9 @@ class RecipeEngine:
     num_logical_cores: int,
     memory_mb: int,
     emit_initial_properties: bool = False,
-    test_data: recipe_test_api.BaseTestData | None = None,
+    test_data: (
+      recipe_test_api.TestData | recipe_test_api.DisabledTestData | None
+    ) = None,
     skip_setup_build: bool = False,
   ) -> tuple[
     result_pb.RawResult,
@@ -845,7 +848,7 @@ def _set_initial_status(
 def _update_merge_step_presentation(
   presentation: engine_types.StepPresentation,
   sub_build: build_pb.Build | None,
-  user_namespace: Sequence[str],
+  user_namespace: str | None,
   infra_step: bool,
 ) -> None:
   """Update the step presentation for merge step based on the result sub build.
@@ -869,8 +872,9 @@ def _update_merge_step_presentation(
 
   def append_step_text(text: str) -> None:
     if presentation.step_text:
-      presentation.step_text += '\n'
-    presentation.step_text += text
+      presentation.step_text += '\n' + text
+    else:
+      presentation.step_text = text
 
   if presentation.status != 'SUCCESS':
     # Something went wrong already before we check the sub build proto.
@@ -958,12 +962,14 @@ def _resolve_output_placeholders(
         debug.write_line('  cleaning %r' % (itm,))
         itm.cleanup(test_data.enabled)
       else:
+        assert isinstance(itm, util.OutputPlaceholder)
         debug.write_line('  finding result of %r' % (itm,))
         step_data.assign_placeholder(
           itm, itm.result(step_data.presentation, test_data)
         )
 
   if step_config.stdin:
+    assert isinstance(step_config.stdin, util.InputPlaceholder)
     debug.write_line('  cleaning stdin: %r' % (step_config.stdin,))
     step_config.stdin.cleanup(
       step_runner.handle_placeholder(name_tokens, 'stdin').enabled
@@ -984,7 +990,7 @@ def _render_config(
   name_tokens: tuple[str, ...],
   step_config: engine_step.StepConfig,
   step_runner: step_runner_mod.StepRunner,
-  step_stream: stream_mod.StepStream,
+  step_stream: stream_mod.StreamEngine.StepStream,
   environ: Mapping[str, str] | engine_env.FakeEnviron,
   start_dir: str,
 ) -> tuple[step_runner_mod.Step | None, str | None]:
@@ -1022,10 +1028,13 @@ def _render_config(
     else:
       std_handle_reqs[handle] = True
   if std_handle_reqs:
-    handles.update(step_stream.open_std_handles(**std_handle_reqs))
+    std_handles = step_stream.open_std_handles(**std_handle_reqs)
+    assert std_handles is not None
+    handles.update(std_handles)
 
   debug.write_line('merging envs')
   pathsep = step_config.env_suffixes.pathsep
+  assert pathsep is not None
   # TODO(iannucci): remove second return value from merge_envs, it's not needed
   # any more.
   env, _ = engine_env.merge_envs(
@@ -1047,6 +1056,7 @@ def _render_config(
       step_luci_context = dict(step_luci_context) if step_luci_context else {}
       d = step_luci_context.get('deadline', None)
       if d:
+        assert isinstance(d, sections_pb.Deadline)
         d = copy.deepcopy(d)
         if d.soft_deadline:  # finite
           d.soft_deadline = min(ideal_soft_deadline, d.soft_deadline)
@@ -1058,6 +1068,7 @@ def _render_config(
         )
       step_luci_context['deadline'] = d
 
+    assert step_luci_context is not None
     section_values = {
       key: jsonpb.MessageToDict(pb_val) if pb_val is not None else None
       for key, pb_val in step_luci_context.items()
@@ -1085,7 +1096,7 @@ def _render_config(
     debug.write_line('  no read perms: %r' % (cwd,))
     return None, 'no read perms on cwd %r' % (cwd,)
 
-  path = env.get('PATH', '').split(pathsep)
+  path = (env.get('PATH') or '').split(pathsep)
   debug.write_line('resolving cmd0 %r' % (cmd[0],))
   debug.write_line('  in PATH: %s' % (path,))
   debug.write_line('  with cwd: %s' % (cwd,))
@@ -1113,7 +1124,7 @@ def _render_config(
 def _run_step(
   debug_log: stream_mod.StreamEngine.Stream,
   step_data: step_data_mod.StepData,
-  step_stream: stream_mod.StepStream,
+  step_stream: stream_mod.StreamEngine.StepStream,
   step_runner: step_runner_mod.StepRunner,
   step_config: engine_step.StepConfig,
   base_environ: Mapping[str, str] | engine_env.FakeEnviron,
@@ -1184,6 +1195,7 @@ def _run_step(
       step_data.exc_result = step_data_mod.ExecutionResult(had_exception=True)
       step_data.presentation.step_text = render_err
     else:
+      assert rendered_step is not None
       debug_log.write_line('Executing step')
       try:
         step_data.exc_result = step_runner.run(
