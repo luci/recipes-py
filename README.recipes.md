@@ -3596,9 +3596,9 @@ Access a member of `random.Random`.
 
 Provides objects for reading and writing raw data to and from steps.
 
-#### **class [RawIOApi](/recipe_modules/raw_io/api.py#350)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
+#### **class [RawIOApi](/recipe_modules/raw_io/api.py#358)([RecipeApi](/recipe_engine/recipe_api.py#481)):**
 
-&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [input](/recipe_modules/raw_io/api.py#354)(data: (bytes | str), suffix: str='', name: (str | None)=None):**
+&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [input](/recipe_modules/raw_io/api.py#362)(data: (bytes | str), suffix: str='', name: (str | None)=None):**
 
 Returns a Placeholder for use as a step argument.
 
@@ -3617,7 +3617,7 @@ tempfile.mkstemp.
 
 See examples/full.py for usage example.
 
-&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [input\_text](/recipe_modules/raw_io/api.py#383)(data: (bytes | str), suffix: str='', name: (str | None)=None):**
+&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [input\_text](/recipe_modules/raw_io/api.py#391)(data: (bytes | str), suffix: str='', name: (str | None)=None):**
 
 Returns a Placeholder for use as a step argument.
 
@@ -3632,7 +3632,7 @@ encoded data. Note that, the support of type 'bytes' is for backwards
 compatibility to Python 2, we may drop this support in the future after
 recipe becomes Python 3 only.
 
-&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [output](/recipe_modules/raw_io/api.py#408)(suffix: str='', leak_to: ((config_types.Path | str) | None)=None, name: (str | None)=None, add_output_log: (bool | Literal['on_failure'])=False):**
+&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [output](/recipe_modules/raw_io/api.py#416)(suffix: str='', leak_to: ((config_types.Path | str) | None)=None, name: (str | None)=None, add_output_log: (bool | Literal['on_failure'])=False):**
 
 Returns a Placeholder for use as a step argument, or for std{out,err}.
 
@@ -3648,7 +3648,7 @@ Args:
      to a step link named `name`. If this is 'on_failure', only create this
      log when the step has a non-SUCCESS status.
 
-&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&mdash; **def [output\_dir](/recipe_modules/raw_io/api.py#458)(self, leak_to: ((config_types.Path | str) | None)=None, name: (str | None)=None):**
+&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&mdash; **def [output\_dir](/recipe_modules/raw_io/api.py#466)(self, leak_to: ((config_types.Path | str) | None)=None, name: (str | None)=None):**
 
 Returns a directory Placeholder for use as a step argument.
 
@@ -3680,7 +3680,7 @@ del result.raw_io.output_dir[some_file]
 result.raw_io.output_dir[some_file] -> raises KeyError
 ```
 
-&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [output\_text](/recipe_modules/raw_io/api.py#434)(suffix: str='', leak_to: ((config_types.Path | str) | None)=None, name: (str | None)=None, add_output_log: (bool | Literal['on_failure'])=False):**
+&emsp; **@[returns\_placeholder](/recipe_engine/util.py#184)**<br>&emsp; **@staticmethod**<br>&mdash; **def [output\_text](/recipe_modules/raw_io/api.py#442)(suffix: str='', leak_to: ((config_types.Path | str) | None)=None, name: (str | None)=None, add_output_log: (bool | Literal['on_failure'])=False):**
 
 Returns a Placeholder for use as a step argument, or for std{out,err}.
 

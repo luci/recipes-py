@@ -25,6 +25,7 @@ import sys
 import tempfile
 
 from recipe_engine import recipe_api
+from recipe_engine import recipe_test_api
 from recipe_engine import util as recipe_util
 
 
@@ -92,7 +93,7 @@ class InputDataPlaceholder(recipe_util.InputPlaceholder):
   def backing_file(self) -> str | None:
     return self._backing_file
 
-  def render(self, test: recipe_util.PlaceholderTestData) -> list[str]:
+  def render(self, test: recipe_test_api.PlaceholderTestData) -> list[str]:
     assert not self._backing_file, 'Placeholder can be used only once'
     if test.enabled:
       # cheat and pretend like we're going to pass the data on the
@@ -111,6 +112,7 @@ class InputDataPlaceholder(recipe_util.InputPlaceholder):
     self._backing_file = None
 
   def write_data(self, fd: int) -> None:  # pragma: no cover
+    assert isinstance(self.data, bytes)
     with io.open(fd, mode='wb') as f:
       f.write(self.data)
 
@@ -119,6 +121,7 @@ class InputDataPlaceholder(recipe_util.InputPlaceholder):
     # TODO(yiwzhang): change errors to backslashreplace after python2 support
     # is dropped so that the expectation will display the escaped raw bytes
     # instead of a replacement character.
+    assert isinstance(self.data, bytes)
     return self.data.decode('utf-8', errors='replace')
 
 
@@ -130,11 +133,13 @@ class InputTextPlaceholder(InputDataPlaceholder):
     assert isinstance(data, str)
 
   def write_data(self, fd: int) -> None:  # pragma: no cover
+    assert isinstance(self.data, str)
     with io.open(fd, mode='w', encoding='utf-8', errors='replace') as f:
       f.write(self.data)
 
   @property
   def readable_test_data(self) -> str:
+    assert isinstance(self.data, str)
     return self.data
 
 
@@ -152,14 +157,14 @@ class OutputDataPlaceholder(recipe_util.OutputPlaceholder):
     self.suffix = suffix
     self.leak_to = leak_to
     self.add_output_log = add_output_log
-    self._backing_file = None
+    self._backing_file: str | None = None
     super().__init__(name=name)
 
   @property
   def backing_file(self) -> str | None:
     return self._backing_file
 
-  def render(self, test: recipe_util.PlaceholderTestData) -> list[str]:
+  def render(self, test: recipe_test_api.PlaceholderTestData) -> list[str]:
     assert not self._backing_file, 'Placeholder can be used only once'
     if self.leak_to:
       self._backing_file = str(self.leak_to)
@@ -174,7 +179,7 @@ class OutputDataPlaceholder(recipe_util.OutputPlaceholder):
   def result(
     self,
     presentation: engine_types.StepPresentation,
-    test: recipe_util.PlaceholderTestData,
+    test: recipe_test_api.PlaceholderTestData,
   ) -> bytes | str | None:
     assert self._backing_file
     ret = None
@@ -210,11 +215,12 @@ class OutputDataPlaceholder(recipe_util.OutputPlaceholder):
     return ret
 
   def read_data(self) -> bytes | str:  # pragma: no cover
+    assert self._backing_file is not None
     with io.open(self._backing_file, 'rb') as f:
       return f.read()
 
   def read_test_data(
-    self, test: recipe_util.PlaceholderTestData
+    self, test: recipe_test_api.PlaceholderTestData
   ) -> bytes | str:
     test_data = test.data or b''
     if not isinstance(test_data, bytes):
@@ -230,12 +236,13 @@ class OutputTextPlaceholder(OutputDataPlaceholder):
   def read_data(self) -> str:  # pragma: no cover
     # This ensures that the raw result bytes we got are, in fact, valid utf-8,
     # replacing invalid bytes with �.
+    assert self._backing_file is not None
     with io.open(
       self._backing_file, mode='r', encoding='utf-8', errors='replace'
     ) as f:
       return f.read()
 
-  def read_test_data(self, test: recipe_util.PlaceholderTestData) -> str:
+  def read_test_data(self, test: recipe_test_api.PlaceholderTestData) -> str:
     test_data = test.data or ''
     if not isinstance(test_data, str):
       raise TypeError('test data must be text data, got {!r}'.format(test_data))
@@ -298,7 +305,7 @@ class OutputDataDirPlaceholder(recipe_util.OutputPlaceholder):
       'Output dir placeholders cannot be used for std{in,out,err}.'
     )
 
-  def render(self, test: recipe_util.PlaceholderTestData) -> list[str]:
+  def render(self, test: recipe_test_api.PlaceholderTestData) -> list[str]:
     if self._used:  # pragma: no cover
       raise AssertionError('Placeholder can be used only once')
     self._used = True
@@ -316,7 +323,7 @@ class OutputDataDirPlaceholder(recipe_util.OutputPlaceholder):
   def result(
     self,
     presentation: engine_types.StepPresentation,
-    test: recipe_util.PlaceholderTestData,
+    test: recipe_test_api.PlaceholderTestData,
   ) -> _LazyDirectoryReader:
     if not self._used:  # pragma: no cover
       raise AssertionError(
@@ -324,9 +331,10 @@ class OutputDataDirPlaceholder(recipe_util.OutputPlaceholder):
       )
 
     if test.enabled:
-      data = test.data or {}
-      return _LazyDirectoryReader(list(data), data.get)
+      data: dict[str, bytes] = test.data or {}
+      return _LazyDirectoryReader(list(data), data.__getitem__)
     else:  # pragma: no cover
+      assert isinstance(self._backing_dir, str)
       all_paths = set()
       for dir_path, _, files in os.walk(self._backing_dir):
         for filename in files:
